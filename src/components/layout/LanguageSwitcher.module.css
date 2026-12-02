@@ -1,0 +1,20 @@
+.switcher {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  min-block-size: 44px;
+  padding-inline: 10px;
+  border-radius: var(--radius-button);
+  color: var(--color-text);
+  font-size: var(--text-nav);
+  font-weight: var(--fw-medium);
+  text-decoration: none;
+  transition:
+    background-color var(--duration-fast) var(--ease-out),
+    color var(--duration-fast) var(--ease-out);
+}
+
+.switcher:hover {
+  background: rgba(36, 71, 53, 0.06);
+  color: var(--color-brand);
+}

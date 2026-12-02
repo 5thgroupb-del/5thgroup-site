@@ -1,8 +1,14 @@
 import type { Metadata, Viewport } from "next";
 import { Heebo, DM_Sans } from "next/font/google";
 import { localeDirection, locales } from "@/i18n/config";
+import { getDictionary } from "@/i18n/dictionaries";
 import { getLocale } from "@/i18n/server";
 import { siteConfig } from "@/config/site";
+import { prePaintScript } from "@/lib/accessibility";
+import { Header } from "@/components/layout/Header";
+import { Footer } from "@/components/layout/Footer";
+import { WhatsappButton } from "@/components/floating/WhatsappButton";
+import { AccessibilityPanel } from "@/components/floating/AccessibilityPanel";
 import "@/styles/globals.css";
 
 // Variable fonts, self-hosted by next/font, font-display: swap.
@@ -22,11 +28,15 @@ export function generateStaticParams() {
   return locales.map((locale) => ({ locale }));
 }
 
-// Page-level titles/descriptions per language are added in Phase 7 (SEO).
-export const metadata: Metadata = {
-  metadataBase: new URL(siteConfig.url),
-  title: { default: siteConfig.name, template: `%s | ${siteConfig.name}` },
-};
+// Full per-page / per-language SEO metadata is added in Phase 7.
+export async function generateMetadata(): Promise<Metadata> {
+  const locale = await getLocale();
+  return {
+    metadataBase: new URL(siteConfig.url),
+    title: { default: siteConfig.name, template: `%s | ${siteConfig.name}` },
+    description: getDictionary(locale).meta.siteDescription,
+  };
+}
 
 export const viewport: Viewport = {
   themeColor: "#F5F2EA",
@@ -34,20 +44,42 @@ export const viewport: Viewport = {
 
 export default async function LocaleLayout({ children }: LayoutProps<"/[locale]">) {
   const locale = await getLocale();
+  const dict = getDictionary(locale);
+  const otherLocale = locales.find((l) => l !== locale) ?? locale;
 
   return (
     <html
       lang={locale}
       dir={localeDirection[locale]}
       className={`${heebo.variable} ${dmSans.variable}`}
-      // The inline script below adds the `js` class before hydration.
+      // The pre-paint script adds the `js` class and saved accessibility attributes.
       suppressHydrationWarning
     >
       <head>
-        {/* Marks JS as available so scroll-reveal styles only apply when they can resolve. */}
-        <script dangerouslySetInnerHTML={{ __html: "document.documentElement.classList.add('js')" }} />
+        <script dangerouslySetInnerHTML={{ __html: prePaintScript }} />
       </head>
-      <body>{children}</body>
+      <body>
+        <a href="#main" className="skip-link">
+          {dict.a11y.skipToContent}
+        </a>
+        <Header
+          locale={locale}
+          nav={dict.nav}
+          language={dict.language}
+          otherLanguageShort={getDictionary(otherLocale).language.short}
+          homeLinkLabel={dict.a11y.homeLink}
+        />
+        <main id="main" tabIndex={-1}>
+          {children}
+        </main>
+        <Footer locale={locale} dict={dict} />
+        <WhatsappButton
+          locale={locale}
+          label={dict.whatsapp.buttonLabel}
+          newTabLabel={dict.a11y.opensInNewTab}
+        />
+        <AccessibilityPanel labels={dict.accessibility} />
+      </body>
     </html>
   );
 }

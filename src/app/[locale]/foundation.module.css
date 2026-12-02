@@ -1,10 +1,5 @@
 /* TEMPORARY — styles for the Phase 1 foundation preview page only. */
 
-.topbar {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-}
 
 .row {
   display: flex;

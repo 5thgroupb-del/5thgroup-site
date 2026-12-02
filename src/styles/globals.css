@@ -1,4 +1,5 @@
 @import "./tokens.css";
+@import "./accessibility.css";
 
 /* ==========================================================================
    Base / reset
@@ -197,6 +198,30 @@ ol[role="list"] {
 .divider {
   border: 0;
   border-block-start: var(--border-hairline);
+}
+
+/* Skip link — first focusable element, visible only on keyboard focus. */
+.skip-link {
+  position: fixed;
+  inset-block-start: 12px;
+  inset-inline-start: 12px;
+  z-index: calc(var(--z-overlay) + 10);
+  padding: 12px 20px;
+  border-radius: var(--radius-button);
+  background: var(--color-brand);
+  color: var(--color-on-brand);
+  font-weight: var(--fw-medium);
+  text-decoration: none;
+  transform: translateY(-200%);
+}
+
+.skip-link:focus-visible {
+  transform: none;
+  outline-color: var(--color-accent);
+}
+
+main:focus {
+  outline: none;
 }
 
 /* Hidden visually, available to screen readers. */

@@ -1,0 +1,72 @@
+/* ==========================================================================
+   Visitor-activated accessibility settings.
+   Every rule is scoped to a data-attribute on <html> that is ONLY set when
+   the visitor turns the option on in the accessibility panel.
+   Default design: untouched.
+   ========================================================================== */
+
+/* ---- Text size (rem-based type scales with the root size) ------------ */
+:root[data-a11y-text="-1"] { font-size: 87.5%; }
+:root[data-a11y-text="1"] { font-size: 112.5%; }
+:root[data-a11y-text="2"] { font-size: 125%; }
+:root[data-a11y-text="3"] { font-size: 137.5%; }
+
+/* ---- High contrast: darker text, stronger borders, white surfaces ---- */
+:root[data-a11y-contrast="high"] {
+  --color-bg: #ffffff;
+  --color-bg-alt: #f1efe9;
+  --color-surface: #ffffff;
+  --color-text: #000000;
+  --color-text-muted: #1f211d;
+  --color-text-subtle: #2b2d28;
+  --color-heading: #10291c;
+  --color-border: #242722;
+  --color-brand: #163022;
+  --color-brand-hover: #0c1d14;
+  --color-on-brand-muted: #ffffff;
+  --palette-sand: #f1efe9;
+  --palette-stone: #242722;
+}
+
+:root[data-a11y-contrast="high"] :focus-visible {
+  outline-width: 3px;
+}
+
+/* ---- Highlight links ------------------------------------------------- */
+:root[data-a11y-links="underline"] a {
+  text-decoration-line: underline !important;
+  text-decoration-thickness: 2px !important;
+  text-underline-offset: 0.22em !important;
+}
+
+/* ---- Readable font: system sans with generous spacing ----------------- */
+:root[data-a11y-font="readable"] {
+  --font-sans: Arial, "Helvetica Neue", Helvetica, sans-serif;
+  --tracking-display: 0;
+  --tracking-heading: 0;
+}
+
+:root[data-a11y-font="readable"] body {
+  letter-spacing: 0.02em;
+  word-spacing: 0.08em;
+  line-height: 1.85;
+}
+
+/* ---- Stop animations (same as OS reduced-motion) --------------------- */
+:root[data-a11y-motion="reduce"] {
+  scroll-behavior: auto;
+}
+
+:root[data-a11y-motion="reduce"] *,
+:root[data-a11y-motion="reduce"] *::before,
+:root[data-a11y-motion="reduce"] *::after {
+  animation-duration: 0.01ms !important;
+  animation-iteration-count: 1 !important;
+  transition-duration: 0.01ms !important;
+  transition-delay: 0ms !important;
+}
+
+:root[data-a11y-motion="reduce"].js [data-reveal] {
+  opacity: 1;
+  transform: none;
+}

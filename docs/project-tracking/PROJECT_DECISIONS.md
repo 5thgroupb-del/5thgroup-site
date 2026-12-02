@@ -1,6 +1,6 @@
 # 5THGROUP — Project Decisions
 
-_Last updated: 2026-12-02 (end of Phase 1). Source of truth: the "5THGROUP — Master Development Prompt" specification._
+_Last updated: 2026-12-02 (end of Phase 2). Source of truth: the "5THGROUP — Master Development Prompt" specification._
 
 Status legend: **Approved** = from the spec or confirmed by the user · **Proposed** = awaiting user approval.
 
@@ -20,15 +20,31 @@ With the above, technical decisions T1–T12 below are treated as **Approved**.
 
 | # | Decision | Status |
 |---|---|---|
-| D-1 | **Accessible secondary-text shade.** Warm Gray `#77786F` measures 3.99:1 on Ivory and 3.55:1 on Sand, below the WCAG AA 4.5:1 minimum for normal text. A darker shade of the same hue, `#64655D` (5.27:1 Ivory / 4.69:1 Sand / 5.90:1 White), is used for small secondary text (`--color-text-muted`). The original `#77786F` remains for large text and decorative use (`--color-text-subtle`). Sage and Olive are not used for text on light backgrounds (2.0–3.2:1). This is not a new hue. | **Proposed — needs user approval** |
-| D-2 | Functional error color `#9B2C1F` (6.6:1 on Ivory) for form validation only. Derived `--palette-forest-deep #1B3628` for button hover. Both are functional, not brand colors. | Proposed |
-| D-3 | Stock images are sourced per section in Phases 3–4 (where their context is known) rather than in bulk in Phase 1. Phase 1 delivers the registry (`src/config/images.ts`), the credits doc, and the missing-image fallback. | Proposed |
+| D-1 | **Accessible secondary-text shade.** Warm Gray `#77786F` measures 3.99:1 on Ivory and 3.55:1 on Sand, below the WCAG AA 4.5:1 minimum for normal text. A darker shade of the same hue, `#64655D` (5.27:1 Ivory / 4.69:1 Sand / 5.90:1 White), is used for small secondary text (`--color-text-muted`). The original `#77786F` remains for large text and decorative use (`--color-text-subtle`). Sage and Olive are not used for text on light backgrounds (2.0–3.2:1). This is not a new hue. | **Approved by user 2026-12-02** |
+| D-2 | Functional error color `#9B2C1F` (6.6:1 on Ivory) for form validation only. Derived `--palette-forest-deep #1B3628` for button hover. Both are functional, not brand colors. | Implemented (Phase 1 approved) |
+| D-3 | Stock images are sourced per section in Phases 3–4 (where their context is known) rather than in bulk in Phase 1. Phase 1 delivers the registry (`src/config/images.ts`), the credits doc, and the missing-image fallback. | Approved by user 2026-12-02 |
 | D-4 | Next.js 16.5 scaffold defaults kept: `cacheComponents` + `partialPrefetching`. Consequence: `dynamicParams` is unavailable, so every page and layout resolves the locale via `getLocale()` (`src/i18n/server.ts`), which calls `notFound()` for unknown locales. | Implemented |
-| D-5 | `/` → `/he` implemented as a `next.config.ts` redirect (307, temporary), so the default can change later without browsers caching it. No proxy/middleware needed so far. | Implemented |
+| D-5 | `/` → `/he` implemented as a `next.config.ts` redirect (307, temporary), so the default can change later without browsers caching it. No proxy/middleware needed so far. Extended in Phase 2 (D-13). | Implemented |
 | D-6 | Type weights: Hebrew 400/600/700 (display 700, headings 600); English 400/500/600 (display 500, headings 600). Negative letter-spacing only for English. | Implemented |
 | D-7 | Font sizes are fluid (`clamp`) between mobile and desktop values matching the spec scale (hero 40→72px, section 32→48px, card 20→24px, lead 17→20px). | Implemented |
 | D-8 | The scroll reveal is CSS-driven: the `Reveal` component sets `data-visible` via IntersectionObserver. Content is only hidden when `html.js` is present (inline script), and never under reduced motion. | Implemented |
 | D-9 | The placeholder logo is a DM Sans "5THGROUP" wordmark rendered as text. Setting `brandLogo.src` in `src/config/brand.ts` switches every logo instance to the real file. | Implemented |
+
+## 0b. Phase 2 decisions (implemented, awaiting Phase 2 approval)
+
+| # | Decision |
+|---|---|
+| D-10 | **Translations**: `src/i18n/dictionaries/he.ts` defines the shape; `en.ts` is typed as `Dictionary`, so a missing or extra key is a TypeScript error. No library and no extra validation tooling. Interface strings live there; page content goes in `src/content/` as `Localized` objects. |
+| D-11 | **Navigation**: header links (in order) are Home, Services (#services), Process (#process), Projects, Packages, About (#about). "Contact" is reached through the header **CTA button**, not repeated as a link. The footer navigation includes Contact. Section anchors are never marked "active"; pages are (`aria-current="page"` plus a thin underline). Paths are centralized in `src/config/navigation.ts`. |
+| D-12 | **Header breakpoints**: full navigation at ≥1200px (spec "desktop"). Below 1200px a hamburger menu is used, so tablet uses the hamburger. The CTA stays in the bar from 768px up; below 768px it is the last item in the menu. The header is a slightly rounded floating bar (12px radius), transparent at the top and solid ivory with a hairline border after 8px of scroll. Height is constant (88px mobile / 96px desktop, including outer spacing). |
+| D-13 | **Remembered language**: the switcher keeps the current path and `#anchor` (/he/projects ↔ /en/projects) and stores a `NEXT_LOCALE` cookie. `/` redirects to `/en` when that cookie is `en`, otherwise to `/he`. Implemented with `next.config.ts` redirects; still no proxy. |
+| D-14 | **Mobile menu**: full-height panel under the bar. Focus moves to the first link and is trapped inside the header while open. Escape closes it and returns focus to the toggle. Page scroll is locked. Any link click closes it. It auto-closes when resized to desktop. Floating buttons are hidden while it is open. |
+| D-15 | **404 handling**: `app/[locale]/not-found.tsx` is a localized 404 inside the normal layout. `app/[locale]/[...rest]` catches unknown paths under a valid locale. URLs whose first segment is not `he`/`en` (e.g. `/fr`) are rewritten (`afterFiles`) to the **Hebrew** 404 with status 404. `global-not-found` was tried and **rejected**: `/fr` matches the dynamic `[locale]` route, so it never triggers. |
+| D-16 | **Floating buttons**: WhatsApp at the bottom inline-end corner (left in Hebrew, right in English), accessibility at the bottom inline-start corner. The WhatsApp button uses **Forest Green** with a white glyph (not WhatsApp brand green), to stay on-palette. The glyph is from Simple Icons (CC0). Message templates live in `src/config/whatsapp.ts`; the number comes from `src/config/business.ts`. |
+| D-17 | **Accessibility panel options**: text size (87.5% · 100% · 112.5% · 125% · 137.5%), high contrast, highlight links, readable font (Arial with wider spacing), stop animations, and reset. Stored in localStorage (`5thgroup-a11y`), applied as `data-a11y-*` attributes on `<html>` by an inline pre-paint script (no flash). CSS lives only in `src/styles/accessibility.css`. **Nothing changes until the visitor turns an option on.** |
+| D-18 | **Placeholder routes**: `/projects`, `/packages`, `/contact`, `/terms`, `/privacy` exist now (so navigation, active state and language switching can be verified), each showing a temporary "in progress" body (`ComingSoon` component, noindex). They are replaced in Phases 4–7. |
+| D-19 | **Copyright year** comes from a `"use cache"` function, because Cache Components forbids raw `new Date()` during prerender. |
+| D-20 | Skip link ("skip to main content") is the first focusable element. `<main id="main">` is rendered by the layout, so pages must **not** render their own `<main>`. |
 
 ---
 
@@ -107,4 +123,6 @@ With the above, technical decisions T1–T12 below are treated as **Approved**.
 | Date | Change | Reason |
 |---|---|---|
 | 2026-12-02 | Phase 0 plan approved; decisions 1–6 confirmed (section 0) | User review |
+| 2026-12-02 | Phase 1 approved, including D-1 (#64655D for small secondary text; #77786F for large/decorative) and D-3 | User review |
+| 2026-12-02 | Branded bilingual 404 scheduled into Phase 2 (implemented, D-15) | User review of Phase 1 |
 | 2026-12-02 | T7 dependency note: `lucide-react` installed at v1.86 (current major) | Latest stable at install time |

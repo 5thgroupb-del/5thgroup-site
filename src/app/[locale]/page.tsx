@@ -75,19 +75,9 @@ const alternating: CardTone[] = ["white", "sand", "white", "sand"];
 export default async function FoundationPreview() {
   const locale = await getLocale();
   const t = copy[locale];
-  const other = locale === "he" ? "en" : "he";
 
   return (
-    <main id="main">
-      <Section tone="ivory" spacing="compact">
-        <div className={styles.topbar}>
-          <Logo href={`/${locale}`} label={t.logoLabel} />
-          <a href={`/${other}`} className="t-caption" hrefLang={other} lang={other}>
-            {other === "en" ? "English" : "עברית"}
-          </a>
-        </div>
-      </Section>
-
+    <>
       <Section tone="ivory" spacing="compact">
         <Reveal>
           <SectionHeading level={1} eyebrow={t.eyebrow} title={t.title} intro={t.lead} />
@@ -162,6 +152,6 @@ export default async function FoundationPreview() {
           <Logo href={`/${locale}`} label={t.logoLabel} onDark />
         </div>
       </Section>
-    </main>
+    </>
   );
 }

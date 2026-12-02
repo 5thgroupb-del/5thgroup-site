@@ -1,0 +1,118 @@
+.footer {
+  background: var(--color-brand);
+  color: var(--color-on-brand-muted);
+  padding-block: var(--space-9) var(--space-6);
+  font-size: var(--text-caption);
+}
+
+.grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: var(--space-7);
+}
+
+.brand {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: var(--space-4);
+}
+
+.description {
+  max-inline-size: 34ch;
+  font-size: var(--text-body);
+  line-height: 1.7;
+}
+
+.column {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-4);
+}
+
+.title {
+  color: var(--palette-ivory);
+  font-size: var(--text-body);
+  font-weight: var(--fw-medium);
+  letter-spacing: 0;
+}
+
+.list {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+}
+
+.link,
+.contactLink {
+  color: var(--color-on-brand-muted);
+  text-decoration: none;
+  transition: color var(--duration-fast) var(--ease-out);
+}
+
+.link {
+  display: inline-block;
+  padding-block: 4px;
+}
+
+.contactLink {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-2);
+  padding-block: 4px;
+}
+
+.contactLink svg {
+  flex-shrink: 0;
+  color: var(--palette-sage);
+}
+
+.link:hover,
+a.contactLink:hover {
+  color: var(--palette-ivory);
+  text-decoration: underline;
+}
+
+.socials {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-4);
+}
+
+/* Bottom row — subtle separator */
+.bottom {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+  margin-block-start: var(--space-8);
+  padding-block-start: var(--space-5);
+  border-block-start: 1px solid rgba(245, 242, 234, 0.16);
+}
+
+.legal {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-5);
+}
+
+/* Tablet: 2×2 */
+@media (min-width: 768px) {
+  .grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: var(--space-7) var(--space-6);
+  }
+
+  .bottom {
+    flex-direction: row;
+    justify-content: space-between;
+    align-items: center;
+  }
+}
+
+/* Desktop: four columns, brand column wider */
+@media (min-width: 1200px) {
+  .grid {
+    grid-template-columns: 1.6fr 1fr 1.2fr 1.2fr;
+    gap: var(--grid-gap);
+  }
+}

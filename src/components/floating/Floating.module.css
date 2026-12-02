@@ -1,0 +1,216 @@
+/* --------------------------------------------------------------------------
+   Floating action buttons.
+   WhatsApp → bottom, inline-end corner (left in Hebrew, right in English).
+   Accessibility → bottom, inline-start corner.
+   Hidden while the mobile menu is open so they never cover it.
+   -------------------------------------------------------------------------- */
+
+.fab {
+  position: fixed;
+  inset-block-end: max(20px, env(safe-area-inset-bottom));
+  z-index: var(--z-floating);
+  display: grid;
+  place-items: center;
+  inline-size: 56px;
+  block-size: 56px;
+  border-radius: 50%;
+  border: 1px solid transparent;
+  box-shadow: var(--shadow-float);
+  transition:
+    background-color var(--duration-base) var(--ease-out),
+    transform var(--duration-base) var(--ease-out);
+}
+
+.fab:hover {
+  transform: translateY(-2px);
+}
+
+:global(html:has([data-menu-open])) .fab,
+:global(html:has([data-menu-open])) .panel {
+  display: none;
+}
+
+/* WhatsApp: Forest Green (on-palette) with white glyph */
+.whatsapp {
+  inset-inline-end: max(20px, env(safe-area-inset-right));
+  background: var(--color-brand);
+  color: var(--palette-white);
+}
+
+.whatsapp:hover {
+  background: var(--color-brand-hover);
+}
+
+/* Accessibility button: white with forest icon and hairline border */
+.a11yButton {
+  inset-inline-start: max(20px, env(safe-area-inset-left));
+  background: var(--palette-white);
+  border-color: var(--color-border);
+  color: var(--color-brand);
+}
+
+.a11yButton[aria-expanded="true"] {
+  border-color: var(--color-brand);
+}
+
+/* ---- Panel --------------------------------------------------------------- */
+
+.panel {
+  position: fixed;
+  inset-block-end: calc(max(20px, env(safe-area-inset-bottom)) + 68px);
+  inset-inline-start: max(20px, env(safe-area-inset-left));
+  z-index: var(--z-overlay);
+  inline-size: min(340px, calc(100vw - 40px));
+  max-block-size: calc(100dvh - 120px);
+  overflow-y: auto;
+  padding: var(--space-5);
+  background: var(--palette-white);
+  color: var(--palette-charcoal);
+  border: 1px solid var(--color-border);
+  border-radius: 12px;
+  box-shadow: var(--shadow-float);
+  font-size: 1rem;
+  animation: panel-in var(--duration-base) var(--ease-out);
+}
+
+@keyframes panel-in {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+}
+
+.panelHeader {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-3);
+}
+
+.panelTitle {
+  font-size: 1.125rem;
+  color: var(--color-heading);
+}
+
+.panelTitle:focus {
+  outline: none;
+}
+
+.panelTitle:focus-visible {
+  outline: 2px solid var(--color-focus);
+}
+
+.panelIntro {
+  margin-block: var(--space-1) var(--space-4);
+  font-size: var(--text-caption);
+  color: var(--color-text-muted);
+}
+
+.row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-3);
+  padding-block: var(--space-3);
+  border-block: var(--border-hairline);
+}
+
+.stepper {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+}
+
+.stepValue {
+  min-inline-size: 4.5ch;
+  text-align: center;
+  font-variant-numeric: tabular-nums;
+  font-size: var(--text-caption);
+}
+
+.iconButton {
+  display: inline-grid;
+  place-items: center;
+  inline-size: 40px;
+  block-size: 40px;
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-button);
+  background: transparent;
+  color: var(--color-brand);
+}
+
+.iconButton:hover:not(:disabled) {
+  border-color: var(--color-brand);
+}
+
+.iconButton:disabled {
+  opacity: 0.4;
+  cursor: not-allowed;
+}
+
+.toggles {
+  display: flex;
+  flex-direction: column;
+}
+
+.toggleRow {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-3);
+  inline-size: 100%;
+  min-block-size: 52px;
+  padding: 0;
+  border: 0;
+  border-block-end: var(--border-hairline);
+  background: transparent;
+  text-align: start;
+}
+
+/* Visual switch */
+.switch {
+  position: relative;
+  flex-shrink: 0;
+  inline-size: 40px;
+  block-size: 22px;
+  border-radius: var(--radius-pill);
+  background: var(--palette-stone);
+  transition: background-color var(--duration-fast) var(--ease-out);
+}
+
+.switchThumb {
+  position: absolute;
+  inset-block-start: 3px;
+  inset-inline-start: 3px;
+  inline-size: 16px;
+  block-size: 16px;
+  border-radius: 50%;
+  background: var(--palette-white);
+  transition: inset-inline-start var(--duration-fast) var(--ease-out);
+}
+
+.toggleRow[aria-checked="true"] .switch {
+  background: var(--color-brand);
+}
+
+.toggleRow[aria-checked="true"] .switchThumb {
+  inset-inline-start: 21px;
+}
+
+.reset {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-2);
+  margin-block-start: var(--space-4);
+  padding: 8px 0;
+  border: 0;
+  background: transparent;
+  color: var(--color-brand);
+  font-weight: var(--fw-medium);
+  text-decoration: underline;
+  text-underline-offset: 0.2em;
+}
+
+.a11yWrapper {
+  display: contents;
+}
