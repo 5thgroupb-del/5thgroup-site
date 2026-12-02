@@ -79,6 +79,46 @@ export const en: Dictionary = {
     contact: "Contact us",
   },
 
+  contactForm: {
+    name: "Full name",
+    phone: "Phone",
+    email: "Email",
+    reason: "Topic",
+    reasonPlaceholder: "Choose a topic (optional)",
+    reasons: {
+      landing: "Landing page",
+      business: "Business website",
+      store: "Online store",
+      custom: "Custom digital solution",
+      packages: "Question about packages and pricing",
+      other: "Other",
+    },
+    message: "Message",
+    required: "required",
+    optional: "optional",
+    requiredNote: "Fields marked with * are required.",
+    honeypot: "Leave this field empty",
+    submit: "Send enquiry",
+    submitting: "Sending…",
+    reset: "Clear form",
+    errors: {
+      nameRequired: "Please enter your name.",
+      phoneRequired: "Please enter a phone number.",
+      phoneInvalid: "Please enter a valid phone number (digits only, 9–15 digits).",
+      emailInvalid: "This email address is not valid.",
+      messageRequired: "Please write a message.",
+      summary: "Please correct the highlighted fields before sending.",
+    },
+    success: {
+      title: "Your enquiry was sent.",
+      text: "Thank you! We received your message and will get back to you soon.",
+    },
+    failure: {
+      title: "We couldn't send your enquiry.",
+      text: "Your details are still in the form. You can try again, or contact us by phone or WhatsApp.",
+    },
+  },
+
   comingSoon: {
     eyebrow: "In progress",
     text: "This page is being built and will be available soon.",

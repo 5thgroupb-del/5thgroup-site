@@ -29,12 +29,17 @@ Requires Node.js 20.9+ (developed on Node 26).
 | Interface text (Hebrew / English) | `src/i18n/dictionaries/he.ts`, `en.ts` |
 | Navigation links and page paths | `src/config/navigation.ts` |
 | WhatsApp message templates (number is in business.ts) | `src/config/whatsapp.ts` |
-| Service categories | `src/content/services.ts` |
+| Homepage text (hero, process, about, contact) | `src/content/home.ts` |
+| Service categories (cards, footer, project types) | `src/content/services.ts` |
+| Projects (**demo data — replace before publishing**) | `src/content/projects.ts` |
+| Contact form labels and messages | `contactForm` in `src/i18n/dictionaries/he.ts`, `en.ts` |
 | Accessibility panel behaviour / styles | `src/lib/accessibility.ts`, `src/styles/accessibility.css` |
 | Colors, typography, spacing, motion | `src/styles/tokens.css` |
 | Global base styles & utilities | `src/styles/globals.css` |
 
-Projects, packages and SEO configuration are added in later phases and will be listed here.
+Packages and SEO configuration are added in later phases and will be listed here.
+
+The contact form sends to `/api/contact`, which is added in Phase 6. Until then every submission shows the failure message. The form never shows success without a confirmed delivery.
 
 ## Project structure
 
@@ -43,12 +48,14 @@ src/
   app/[locale]/        routes (/he, /en) — root layout lives here
   components/
     brand/             Logo
+    contact/           ContactForm (shared by the homepage and, from Phase 6, the Contact page)
     floating/          WhatsApp button, accessibility panel
+    home/              homepage sections (Hero, Process, Projects carousel, Services, About, Contact)
     layout/            Header, Footer, LanguageSwitcher, Container, Section, SectionHeading
     motion/            Reveal (scroll reveal)
     ui/                Button, Card, IconBadge, SiteImage
   config/              site, business, brand, images, navigation, whatsapp
-  content/             page content data (services; more in later phases)
+  content/             page content data (home, services, projects; packages later)
   i18n/                locale config, server helper, dictionaries
   lib/                 accessibility settings logic
   styles/              tokens.css, globals.css

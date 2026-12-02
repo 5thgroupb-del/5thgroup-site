@@ -28,7 +28,7 @@ export function Logo({ href, onDark = false, label, className }: LogoProps) {
       className={[styles.logo, onDark && styles.onDark, className].filter(Boolean).join(" ")}
     >
       {src ? (
-        <Image src={src} alt="" width={brandLogo.width} height={brandLogo.height} priority />
+        <Image src={src} alt="" width={brandLogo.width} height={brandLogo.height} preload />
       ) : (
         // PLACEHOLDER wordmark — replaced automatically once brandLogo.src is set.
         <span className={styles.wordmark} aria-hidden="true" dir="ltr">

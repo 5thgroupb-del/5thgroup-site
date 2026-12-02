@@ -1,0 +1,8 @@
+.section {
+  padding-block: var(--section-space);
+  background: var(--color-surface);
+}
+
+.footer {
+  margin-block-start: var(--space-7);
+}

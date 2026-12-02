@@ -4,7 +4,7 @@ _Last updated: 2026-12-02_
 
 ## Current phase
 
-**Phase 2 — Global Components and Multilingual Infrastructure: COMPLETE. Waiting for user approval before Phase 3.**
+**Phase 3 — Homepage: COMPLETE. Waiting for user approval before Phase 4.**
 
 ## Overall completion
 
@@ -12,40 +12,61 @@ _Last updated: 2026-12-02_
 |---|---|---|
 | 0 | Project audit and development plan | Completed · approved |
 | 1 | Foundation and global design system | Completed · approved (incl. D-1) |
-| 2 | Global components and multilingual infrastructure | Completed · awaiting approval |
-| 3 | Homepage | Not started |
+| 2 | Global components and multilingual infrastructure | Completed · approved |
+| 3 | Homepage | Completed · awaiting approval |
 | 4 | Projects and dynamic project pages | Not started |
 | 5 | Packages and pricing | Not started |
 | 6 | Contact and form integration | Not started |
-| 7 | SEO, legal pages, final content | Not started |
+| 7 | SEO, legal pages (incl. Accessibility Statement, D-31), final content | Not started |
 | 8 | Final polish and critical QA | Not started |
 
-## Completed in Phase 2
+## Completed in Phase 3
 
-- **Translations**: typed dictionaries `src/i18n/dictionaries/{he,en,index}.ts` covering nav, language switcher, footer, WhatsApp, accessibility panel, 404, page names, and the temporary "in progress" text. All interface strings exist in both languages.
-- **Route structure**: `/he` and `/en` with `/projects`, `/packages`, `/contact`, `/terms`, `/privacy` as **temporary placeholder pages** (D-18). Paths and anchors are centralized in `src/config/navigation.ts`.
-- **Header** (`src/components/layout/Header.tsx`): sticky, rounded floating bar; logo on the inline-start side (right in Hebrew); centered nav; CTA plus language switcher on the inline-end side; transparent → solid on scroll with no size change; active-page underline; hamburger menu below 1200px with focus trap, Escape, scroll lock, and close on navigation.
-- **Language switcher** (`LanguageSwitcher.tsx`): same page in the other language, keeps `#anchor`, remembers the choice (cookie), and `/` honours it (D-13).
-- **Footer** (`Footer.tsx`): Forest Green, 4 columns (brand · navigation · services · contact) → 2×2 on tablet → 1 column on mobile. Copyright, Terms and Privacy links. Contact details come from the placeholder config. Social links are hidden while empty.
-- **Floating WhatsApp button** (`src/components/floating/WhatsappButton.tsx`): on every page, general message template, opens a new tab. Templates for package/contact messages are prepared in `src/config/whatsapp.ts`.
-- **Floating accessibility button + panel** (`AccessibilityPanel.tsx`, `src/lib/accessibility.ts`, `src/styles/accessibility.css`): text size ±, high contrast, highlight links, readable font, stop animations, reset. Persisted, applied before paint. Default design unchanged.
-- **Branded 404**: localized inside the layout for `/he/*` and `/en/*`; unknown first segments (e.g. `/fr`) show the Hebrew 404 with status 404 (D-15).
-- Skip link plus a single `<main id="main">` in the layout. Layout metadata now includes a per-language site description.
-- `src/content/services.ts` created (titles of the 4 service categories, used by the footer; extended in Phase 3).
+The Phase 1 design preview at `/he` and `/en` is replaced by the real homepage (`src/app/[locale]/page.tsx`). The sections appear in the specified order, and the footer comes from the layout.
 
-## Verification performed (Phase 2)
+1. **Hero** (`src/components/home/Hero.tsx`): background photo with an ivory wash behind the copy, the spec's heading and supporting text, primary CTA → Contact, secondary CTA → Projects, and four feature cards (1 & 3 white, 2 & 4 Forest Green) with icons. The photo is mirrored in English so the copy stays over its quiet side (D-22).
+2. **Process** (`Process.tsx`): the spec's heading and subtitle, four numbered steps with icon, heading and text. Horizontal timeline on desktop, vertical below 1200px (D-23).
+3. **Projects carousel** (`ProjectsSection.tsx`, `ProjectCarousel.tsx`): 10 random projects per browser session, drag/swipe/scroll plus previous/next buttons, no autoplay. Each card has an image, product type, name and summary, and links to its project page. A link to all projects follows the carousel (D-24).
+4. **Services** (`Services.tsx`): four equal cards (white / sand alternating), each with title, description, purpose and benefit. 4 in a row on desktop, 2×2 on tablet, 1 column on mobile (D-26).
+5. **About** (`About.tsx`): image and text side by side; honest one-person framing (D-27). This is the target of every "About" link.
+6. **Contact** (`ContactSection.tsx`): phone, email, optional address (hidden while `null`), Call and WhatsApp buttons, all from `src/config/business.ts` (placeholders). Beside them is the **shared contact form** (`src/components/contact/ContactForm.tsx`) with validation, loading, failure, reset and a honeypot (D-28).
+
+Content and data:
+- `src/content/home.ts`: all homepage copy in Hebrew and English.
+- `src/content/services.ts`: extended with icon, product type, description, purpose and benefit.
+- `src/content/projects.ts`: **12 fictional demo projects** (`demo: true`), 3 per category (D-25).
+- `src/config/images.ts` + `docs/IMAGE_CREDITS.md`: 14 temporary Unsplash images with authors, sources and license (D-21).
+- Dictionaries: new `contactForm` section (labels, topics, errors, success and failure messages).
+
+Also added:
+- Temporary project-detail placeholder pages (`/he/projects/<slug>`, noindex), so carousel links work before Phase 4.
+- Unknown project slugs return a real 404 (`next.config.ts` rewrite, D-29).
+- `<Image priority>` replaced by `preload` (Next 16 deprecation, D-30).
+
+## Verification performed (Phase 3)
 
 | Check | Result |
 |---|---|
-| `tsc` / `eslint` / `next build` | Pass. All pages prerendered for `he` and `en` |
-| HTTP statuses (production server) | `/` 307 → `/he` (→ `/en` with `NEXT_LOCALE=en` cookie); all 12 placeholder/locale pages 200; `/he/nothing`, `/en/a/b`, `/fr`, `/abc/def`, `/english` 404; `/icon.svg` 200 |
-| Interactive checks via headless Chrome (DevTools protocol script) | **35/35 pass**: header height constant on scroll and becomes solid; sticky; RTL order (logo right, nav centre, CTA left); first Tab = skip link; language switch keeps page and `#anchor`, updates lang/dir, sets cookie; a11y panel opens with focus on title, text size works (16 → 20px), all 4 toggles apply, settings persist after reload, Escape and outside-click close, reset fully restores the default; mobile: no horizontal overflow, menu opens, focus moves in and is trapped (14 Tabs), Escape closes and refocuses toggle, scroll lock released, menu link navigates and closes menu, floating buttons hidden while menu open, a11y panel fits in a 390px viewport; localized 404 in he/en; `/fr` → Hebrew 404 in layout; footer 4 columns; tablet no overflow |
-| Screenshots reviewed | Desktop HE (top and scrolled), EN footer, EN a11y options all on, HE 404, tablet EN (820), mobile HE (closed, menu, a11y panel, placeholder page) |
-| Browser console | No JS errors or warnings. Only expected 404 responses for the 404 test URLs, plus `/favicon.ico` requested on 404 pages (see issue 3) |
+| `tsc` / `eslint` / `next build` | Pass. Homepage and all 24 project placeholder pages prerendered |
+| HTTP statuses (production server) | `/` 307; `/he`, `/en`, `/he/contact`, `/he/projects`, `/en/projects/still-yoga` 200; `/he/projects/nope`, `/he/projects/harbor-cafe/extra`, `/en/projects/harbor-cafe-x`, `/fr`, `/he/nothing` 404 |
+| Interactive checks via headless Chrome (DevTools protocol script) | **57/57 pass**. Section order; one `h1`; absolute page title; hero image preloaded and loaded; hero card shades (1=3, 2=4) and single row on desktop; CTA targets; process horizontal on desktop and vertical on mobile, numbered 01–04; carousel shows 10 unique projects, stored per session, same after reload, new selection in a new session; every card complete; previous/next buttons scroll and disable at the ends (RTL and LTR); mouse drag scrolls and does not open a card; card click opens its page; header "About" anchor scrolls to the section; services 4 equal cards with alternating shades, 2×2 on tablet, 1 column on mobile; About side by side; contact links (tel, mailto, WhatsApp new tab); form: empty submit flags name/phone/message, focus moves to the first invalid field, errors linked with `aria-describedby`, invalid phone/email rejected, loading state disables submit, **with no delivery endpoint the form shows the failure message and never success**, input kept after failure, honeypot hidden, reset clears; English direction and mirrored hero; no horizontal overflow on tablet (820) or mobile (390); mobile carousel card width; full-width mobile CTAs; no JS errors |
+| Accessibility settings on the new sections | All five options on at maximum (text 137.5%, contrast, links, readable font, stop animations): no horizontal overflow at 390px or 1440px; screenshots reviewed |
+| Screenshots reviewed | Desktop HE and EN (full page), tablet EN (full page), mobile HE (full page), carousel, form error and failure states, accessibility options on |
+| Browser console | No JS errors. One expected 404: `/api/contact` (the Phase 6 route does not exist yet) |
 
-Bugs found and fixed during verification: (1) focus did not move into the mobile menu (selector scoping); (2) the `/fr` 404 showed the unstyled default page (switched approach, D-15); (3) the first rewrite regex also caught `/en/projects` (lookahead anchored to the end of the path instead of the segment end). Each fix was re-verified.
+Bugs found and fixed during verification:
+1. The carousel started scrolled after the session selection was swapped in. The browser re-snapped to the previously first card; fixed by resetting the scroll position.
+2. The carousel's edge padding was overridden by the global list reset (specificity).
+3. Process steps were misaligned when one step's text was longer (grid rows stretched).
+4. Unknown project slugs returned 200 (soft 404) because of Cache Components streaming; fixed with the rewrite in D-29.
 
-Not verified: real mobile devices and screen readers (NVDA/VoiceOver); the WhatsApp link opening a real chat (the number is a placeholder); the dev server (production server used).
+Each fix was re-verified.
+
+Not verified:
+- Real mobile devices, Safari/iOS and Firefox, and screen readers.
+- A real WhatsApp chat or phone call (placeholder number).
+- Actual email delivery (Phase 6).
+- The dev server (the production server was used).
 
 ## In progress
 
@@ -53,17 +74,23 @@ Not verified: real mobile devices and screen readers (NVDA/VoiceOver); the Whats
 
 ## Pending
 
-- User approval of Phase 2.
-- Phases 3–8.
+- User approval of Phase 3.
+- Phases 4–8.
 
 ## Known issues / notes
 
-1. **Placeholder pages and the Phase 1 preview page are temporary.** The preview at `/he` and `/en` is replaced by the homepage in Phase 3. Its `<title>` does not use the site title template because the template only applies to child routes; the Phase 3 homepage will set an absolute title.
-2. Homepage anchors (`#services`, `#process`, `#about`) have no targets until the Phase 3 sections exist.
-3. On 404 pages the browser additionally requests `/favicon.ico` (404). This is harmless; a `.ico` can be added with the final logo.
-4. **For the user to consider:** Israeli accessibility regulations commonly require an accessibility statement page (הצהרת נגישות). It is not in the specification, so it was not added. Should it be added alongside the legal pages in Phase 7?
-5. Stock images are still pending (Phases 3–4, approved).
+1. **Contact form delivery is not connected yet (Phase 6).** Every valid submission currently shows the failure message ("we couldn't send your enquiry… contact us by phone or WhatsApp"). This is intentional: success is never shown without delivery.
+2. **All 12 projects and all 14 images are temporary demo content.** The projects are fictional businesses. They must be replaced (or removed) before publication.
+3. The Projects, Packages, Contact, Terms and Privacy pages and the project detail pages are still temporary placeholders (Phases 4–7).
+4. On 404 pages the browser additionally requests `/favicon.ico` (404). This is harmless; a `.ico` can be added with the final logo.
+5. Hero copy and the Process heading/subtitle use the spec's suggested texts (marked in the spec as initial texts that may be refined). Other homepage copy was written in Phase 3 and is open to the user's edits in `src/content/home.ts`.
+6. On mobile, the floating WhatsApp and accessibility buttons can overlap content edges while scrolling (inherent to floating buttons; they stay small and in the corners).
 
 ## Exact next recommended action
 
-The user reviews Phase 2 (`npm run dev`, then try the header, mobile menu, language switch, accessibility panel, and a 404 URL) and approves it. Then **Phase 3 — Homepage**: Hero (background image, 2 CTAs, 4 feature cards), Process timeline, Projects carousel (with a minimal project data stub; full data in Phase 4), Services (4 cards), About, Contact section (UI only; delivery in Phase 6). Select and document the stock images.
+The user reviews Phase 3: run `npm run dev`, then open `/he` and `/en`. Try the carousel (drag, buttons, swipe on a phone), the header anchors, and the form's validation and failure message. Then approve it.
+
+Then **Phase 4 — Projects and dynamic project pages**:
+- Projects page with category filter and empty state.
+- The reusable detail template (industry, hero visual, description, challenge, goals, solution, gallery, technologies, contact CTA), replacing the placeholder route.
+- Optional detail fields added to the 12 demo projects.

@@ -12,7 +12,7 @@ type SiteImageProps = {
   /** Responsive `sizes` hint — keep accurate so the right file size is served. */
   sizes?: string;
   /** Above-the-fold images only (hero). Everything else lazy-loads. */
-  priority?: boolean;
+  preload?: boolean;
   /** Gentle zoom on hover of the closest `.group-hover` ancestor / self. */
   zoomOnHover?: boolean;
   /** Use when the image is purely decorative (alt=""). */
@@ -30,7 +30,7 @@ export function SiteImage({
   locale,
   ratio = "4 / 3",
   sizes = "(max-width: 767px) 100vw, (max-width: 1199px) 50vw, 600px",
-  priority = false,
+  preload = false,
   zoomOnHover = false,
   decorative = false,
   rounded = true,
@@ -61,7 +61,8 @@ export function SiteImage({
         alt={decorative ? "" : image.alt[locale]}
         fill
         sizes={sizes}
-        priority={priority}
+        preload={preload}
+        loading={preload ? "eager" : "lazy"}
         className={styles.img}
       />
     </div>

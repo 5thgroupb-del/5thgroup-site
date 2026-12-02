@@ -1,6 +1,6 @@
 # 5THGROUP — Project Decisions
 
-_Last updated: 2026-12-02 (end of Phase 2). Source of truth: the "5THGROUP — Master Development Prompt" specification._
+_Last updated: 2026-12-02 (end of Phase 3). Source of truth: the "5THGROUP — Master Development Prompt" specification._
 
 Status legend: **Approved** = from the spec or confirmed by the user · **Proposed** = awaiting user approval.
 
@@ -30,7 +30,7 @@ With the above, technical decisions T1–T12 below are treated as **Approved**.
 | D-8 | The scroll reveal is CSS-driven: the `Reveal` component sets `data-visible` via IntersectionObserver. Content is only hidden when `html.js` is present (inline script), and never under reduced motion. | Implemented |
 | D-9 | The placeholder logo is a DM Sans "5THGROUP" wordmark rendered as text. Setting `brandLogo.src` in `src/config/brand.ts` switches every logo instance to the real file. | Implemented |
 
-## 0b. Phase 2 decisions (implemented, awaiting Phase 2 approval)
+## 0b. Phase 2 decisions (approved with Phase 2, 2026-12-02)
 
 | # | Decision |
 |---|---|
@@ -45,6 +45,22 @@ With the above, technical decisions T1–T12 below are treated as **Approved**.
 | D-18 | **Placeholder routes**: `/projects`, `/packages`, `/contact`, `/terms`, `/privacy` exist now (so navigation, active state and language switching can be verified), each showing a temporary "in progress" body (`ComingSoon` component, noindex). They are replaced in Phases 4–7. |
 | D-19 | **Copyright year** comes from a `"use cache"` function, because Cache Components forbids raw `new Date()` during prerender. |
 | D-20 | Skip link ("skip to main content") is the first focusable element. `<main id="main">` is rendered by the layout, so pages must **not** render their own `<main>`. |
+
+## 0c. Phase 3 decisions (implemented, awaiting Phase 3 approval)
+
+| # | Decision |
+|---|---|
+| D-21 | **Stock images**: 14 Unsplash photos (hero, About, 12 demo projects), chosen for the Natural Premium direction (architecture, interiors, natural materials, daylight). Each photo page was checked and states "Free to use under the Unsplash License"; no Unsplash+ (paid) images. Stored locally as WebP under `public/images/` (hero 2400px, others ≤1400px long side, about 1.2 MB in total), registered in `src/config/images.ts` with `demo: true` and credits, and listed in `docs/IMAGE_CREDITS.md`. Sponsored search results were not used. |
+| D-22 | **Hero**: a rounded photo frame under the header (same 12px inset as the header bar). The copy sits on the photo's quiet side over an ivory wash that guarantees text contrast. In English the photo is mirrored, so the copy is again over the quiet side. Four feature cards at the bottom: cards 1 & 3 white, cards 2 & 4 Forest Green. Each card has a one-line explanation (spec required title + icon only). In one row on desktop, 2×2 on tablet and mobile. The eyebrow shows the positioning "Creative Technology" in English in both languages. |
+| D-23 | **Process**: ordered list of four steps (number, icon, heading, text). A horizontal timeline at ≥1200px; vertical timeline below 1200px (tablet too, so the step text stays readable). Numbers use Warm Gray `#77786F`, allowed because they are large text (D-1). |
+| D-24 | **Projects carousel**: native horizontal scroll with scroll-snap (touch, trackpad, keyboard via focusing card links), mouse drag, and previous/next buttons that disable at either end. No autoplay, no library. **Random selection** of up to 10 projects happens once per browser session (stored in `sessionStorage`), so the order stays stable while the visitor browses and changes in a new session. The server renders the first 10 in data order; the client swaps in the session selection after hydration and resets the scroll position. A drag never counts as a click on a card. |
+| D-25 | **Demo projects**: 12 **fictional** businesses in `src/content/projects.ts` (3 per category), all `demo: true`. A project's category is one of the four service ids, so the "product type" label comes from `services.ts`. Phase 3 holds only card fields; Phase 4 adds the optional detail fields. No visible "demo" label is shown on the site; the data file and docs mark them as temporary (spec: identified in data and documentation). |
+| D-26 | **Services**: four equal cards. Each answers "what it is", "what it's for" and "how it helps" in plain language. Cards 1 & 3 white, 2 & 4 Soft Sand. Four in a row at ≥1200px, 2×2 on tablet, one column on mobile. Custom Digital Solutions lists CMS, CRM, booking, databases, hosting and integrations. |
+| D-27 | **About**: image beside text (two columns from 768px). The copy states that the studio is personally run and that the client works directly with the person who plans, designs and builds the site, so the business does not appear larger than it is. Wording avoids gendered Hebrew forms for the owner. A secondary CTA links to Packages. |
+| D-28 | **Contact form (shared component, `src/components/contact/ContactForm.tsx`)**: name*, phone*, email, topic (optional select), message*, honeypot, submit, reset. Client-side validation with inline messages linked by `aria-describedby`; focus moves to the first invalid field; phone accepts 9–15 digits with spaces, dashes, brackets or "+". The form POSTs JSON to `/api/contact` and shows **success only when the response is 2xx with `{ ok: true }`**. Any other outcome shows the failure message and keeps the visitor's input. **Until the Phase 6 route exists, every valid submission shows the failure state** (honest, never a false success). Form strings live in the dictionaries (`contactForm`) because the Contact page (Phase 6) reuses them. |
+| D-29 | **Project detail URLs before Phase 4**: a temporary placeholder route `/[locale]/projects/[slug]` (noindex) so carousel links resolve. Unknown slugs get a **real 404** through a `next.config.ts` rewrite generated from the project list. Reason: with Cache Components, `notFound()` inside the page runs after a 200 shell has been sent (Next.js docs, "Status codes"). Still no proxy/middleware. |
+| D-30 | Next.js 16 deprecated `<Image priority>`; `SiteImage` and `Logo` use `preload` instead (hero image preloaded and eager, all others lazy). |
+| D-31 | **Accessibility statement (approved by the user, 2026-12-02)**: a dedicated Accessibility Statement page will be added in Phase 7 alongside the legal pages, with a footer link. Content must be based only on implemented features and verified information; **no claim of WCAG compliance, a conformance level, or completed accessibility testing** unless independently verified; unknown business/contact details remain clearly marked placeholders. |
 
 ---
 
@@ -104,7 +120,7 @@ With the above, technical decisions T1–T12 below are treated as **Approved**.
 - All content is bilingual from the start (Approved).
 - Demo projects, packages, and prices are flagged `demo: true` and listed in docs as temporary (Approved).
 - Hebrew suggested copy from the spec is used as initial text (Approved).
-- **Proposed**: around 10–12 demo projects spread across the 4 categories, so the carousel's "10 random" behaviour is visible.
+- 12 fictional demo projects, 3 per category, so the carousel's "10 random" behaviour is visible (implemented in Phase 3, D-25).
 
 ## 6. Rejected alternatives
 
@@ -126,3 +142,5 @@ With the above, technical decisions T1–T12 below are treated as **Approved**.
 | 2026-12-02 | Phase 1 approved, including D-1 (#64655D for small secondary text; #77786F for large/decorative) and D-3 | User review |
 | 2026-12-02 | Branded bilingual 404 scheduled into Phase 2 (implemented, D-15) | User review of Phase 1 |
 | 2026-12-02 | T7 dependency note: `lucide-react` installed at v1.86 (current major) | Latest stable at install time |
+| 2026-12-02 | Phase 2 approved | User review |
+| 2026-12-02 | Accessibility Statement page added to Phase 7 scope, with footer link and strict no-unverified-claims rule (D-31) | User decision |

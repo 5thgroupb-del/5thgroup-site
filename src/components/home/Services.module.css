@@ -1,0 +1,67 @@
+.grid {
+  display: grid;
+  gap: var(--grid-gap);
+}
+
+.item {
+  display: flex; /* equal-height cards */
+}
+
+.card {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: var(--space-4);
+  inline-size: 100%;
+}
+
+.description {
+  color: var(--color-text);
+}
+
+.details {
+  display: grid;
+  gap: var(--space-4);
+  margin-block-start: auto; /* keep purpose/benefit aligned along the bottom */
+  padding-block-start: var(--space-4);
+  border-block-start: var(--border-hairline);
+  inline-size: 100%;
+}
+
+.details dt {
+  font-size: var(--text-micro);
+  font-weight: var(--fw-medium);
+  color: var(--color-brand);
+}
+
+:lang(en) .details dt {
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+}
+
+.details dd {
+  margin: var(--space-1) 0 0;
+  font-size: var(--text-caption);
+  line-height: 1.55;
+  color: var(--color-text-muted);
+}
+
+@media (min-width: 768px) {
+  .grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .grid .card {
+    padding: var(--space-6);
+  }
+}
+
+@media (min-width: 1200px) {
+  .grid {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+
+  .grid .card {
+    padding: var(--space-6) var(--space-5);
+  }
+}

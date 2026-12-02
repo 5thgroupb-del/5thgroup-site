@@ -83,6 +83,47 @@ export const he = {
     contact: "צרו קשר",
   },
 
+  /** Shared contact form (homepage Contact section; Contact page in Phase 6). */
+  contactForm: {
+    name: "שם מלא",
+    phone: "טלפון",
+    email: "אימייל",
+    reason: "נושא הפנייה",
+    reasonPlaceholder: "בחרו נושא (לא חובה)",
+    reasons: {
+      landing: "דף נחיתה",
+      business: "אתר תדמית",
+      store: "חנות אונליין",
+      custom: "פתרון דיגיטלי מותאם",
+      packages: "שאלה על חבילות ומחירים",
+      other: "אחר",
+    },
+    message: "הודעה",
+    required: "שדה חובה",
+    optional: "לא חובה",
+    requiredNote: "שדות המסומנים ב-* הם שדות חובה.",
+    honeypot: "אין למלא שדה זה",
+    submit: "שליחת פנייה",
+    submitting: "שולח…",
+    reset: "ניקוי הטופס",
+    errors: {
+      nameRequired: "נא למלא שם.",
+      phoneRequired: "נא למלא מספר טלפון.",
+      phoneInvalid: "נא למלא מספר טלפון תקין (ספרות בלבד, 9–15 ספרות).",
+      emailInvalid: "כתובת האימייל אינה תקינה.",
+      messageRequired: "נא לכתוב הודעה.",
+      summary: "יש לתקן את השדות המסומנים לפני השליחה.",
+    },
+    success: {
+      title: "הפנייה נשלחה.",
+      text: "תודה! קיבלנו את ההודעה ונחזור אליכם בהקדם.",
+    },
+    failure: {
+      title: "לא הצלחנו לשלוח את הפנייה.",
+      text: "הפרטים שמילאתם נשמרו בטופס. אפשר לנסות שוב, או לפנות אלינו בטלפון או בוואטסאפ.",
+    },
+  },
+
   /** TEMPORARY — shown on pages that are built in later phases. */
   comingSoon: {
     eyebrow: "בבנייה",

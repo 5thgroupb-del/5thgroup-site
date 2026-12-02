@@ -1,0 +1,100 @@
+/* Mobile / tablet: vertical timeline — number and a hairline on the
+   inline-start side, content beside it. */
+.timeline {
+  display: grid;
+  gap: 0;
+}
+
+.step {
+  display: grid;
+  grid-template-columns: 56px minmax(0, 1fr);
+  align-content: start; /* equal-height steps must not stretch their rows */
+  column-gap: var(--space-4);
+}
+
+.marker {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--space-3);
+}
+
+.number {
+  font-size: 1.75rem;
+  font-weight: var(--fw-display);
+  line-height: 1;
+  color: var(--color-text-subtle); /* large text: Warm Gray is allowed */
+  font-variant-numeric: tabular-nums;
+}
+
+
+.line {
+  flex: 1;
+  inline-size: 1px;
+  min-block-size: var(--space-6);
+  background: var(--color-border);
+}
+
+.step:last-child .line {
+  display: none;
+}
+
+.body {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: var(--space-3);
+  padding-block-end: var(--space-7);
+}
+
+.step:last-child .body {
+  padding-block-end: 0;
+}
+
+.text {
+  color: var(--color-text-muted);
+  max-inline-size: 40ch;
+}
+
+/* Desktop: horizontal timeline — numbers on one line joined by a hairline. */
+@media (min-width: 1200px) {
+  .timeline {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: var(--grid-gap);
+  }
+
+  .step {
+    grid-template-columns: minmax(0, 1fr);
+    row-gap: var(--space-5);
+  }
+
+  .marker {
+    flex-direction: row;
+    gap: var(--space-4);
+  }
+
+  .number {
+    font-size: 2.5rem;
+  }
+
+  .line {
+    inline-size: auto;
+    block-size: 1px;
+    min-block-size: 0;
+  }
+
+  /* The last line stays as a short closing stroke on desktop. */
+  .step:last-child .line {
+    display: block;
+    background: linear-gradient(to var(--line-end, left), var(--color-border), transparent);
+  }
+
+  .body {
+    padding-block-end: 0;
+    padding-inline-end: var(--space-4);
+  }
+}
+
+[dir="ltr"] .step:last-child .line {
+  --line-end: right;
+}
