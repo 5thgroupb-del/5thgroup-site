@@ -1,0 +1,36 @@
+.section {
+  position: relative;
+}
+
+.space-default {
+  padding-block: var(--section-space);
+}
+
+.space-compact {
+  padding-block: calc(var(--section-space) * 0.6);
+}
+
+.space-none {
+  padding-block: 0;
+}
+
+.ivory {
+  background: var(--color-bg);
+}
+
+.sand {
+  background: var(--color-bg-alt);
+}
+
+.white {
+  background: var(--color-surface);
+}
+
+.forest {
+  background: var(--color-brand);
+  color: var(--color-on-brand);
+}
+
+.forest :is(h1, h2, h3, h4) {
+  color: var(--color-on-brand);
+}

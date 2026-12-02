@@ -1,0 +1,31 @@
+.frame {
+  position: relative;
+  inline-size: 100%;
+  overflow: hidden;
+  background: var(--color-bg-alt);
+}
+
+.rounded {
+  border-radius: var(--radius-card);
+}
+
+.img {
+  object-fit: cover;
+  transition: scale var(--duration-slow) var(--ease-out);
+}
+
+.zoom:hover .img,
+:global(.group-hover):hover .zoom .img,
+:global(.group-hover):focus-within .zoom .img {
+  scale: 1.035;
+}
+
+/* Missing-image fallback: quiet sand block with a line icon. */
+.placeholder {
+  display: grid;
+  place-items: center;
+  color: var(--color-text-subtle);
+  background:
+    linear-gradient(135deg, transparent 49.6%, var(--color-border) 49.6%, var(--color-border) 50.4%, transparent 50.4%),
+    var(--color-bg-alt);
+}

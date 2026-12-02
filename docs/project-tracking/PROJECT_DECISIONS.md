@@ -1,0 +1,110 @@
+# 5THGROUP — Project Decisions
+
+_Last updated: 2026-12-02 (end of Phase 1). Source of truth: the "5THGROUP — Master Development Prompt" specification._
+
+Status legend: **Approved** = from the spec or confirmed by the user · **Proposed** = awaiting user approval.
+
+## 0. User-approved decisions (Phase 0 review, 2026-12-02)
+
+1. Language routes `/he` and `/en`; `/` redirects to `/he`. **Approved.**
+2. Hosting: Vercel. **Approved.**
+3. Email: Resend, configured in Phase 6. **Approved.**
+4. Git: local repo initialized in Phase 1, meaningful commits at milestones, **no push without explicit approval**. **Approved.**
+5. Images: carefully selected, high-quality temporary stock images (Natural Premium direction), saved locally, sources and licenses documented, clearly marked replaceable. **Approved.**
+6. Business details: centralized, clearly marked placeholders. **Approved.**
+7. Additional user instructions: Next.js App Router; simple implementation; lightweight translations (no complex validation or testing system); the contact form never reports success unless delivery succeeded; accessibility settings change nothing until the visitor activates them; minimal testing.
+
+With the above, technical decisions T1–T12 below are treated as **Approved**.
+
+## 0a. Phase 1 decisions
+
+| # | Decision | Status |
+|---|---|---|
+| D-1 | **Accessible secondary-text shade.** Warm Gray `#77786F` measures 3.99:1 on Ivory and 3.55:1 on Sand, below the WCAG AA 4.5:1 minimum for normal text. A darker shade of the same hue, `#64655D` (5.27:1 Ivory / 4.69:1 Sand / 5.90:1 White), is used for small secondary text (`--color-text-muted`). The original `#77786F` remains for large text and decorative use (`--color-text-subtle`). Sage and Olive are not used for text on light backgrounds (2.0–3.2:1). This is not a new hue. | **Proposed — needs user approval** |
+| D-2 | Functional error color `#9B2C1F` (6.6:1 on Ivory) for form validation only. Derived `--palette-forest-deep #1B3628` for button hover. Both are functional, not brand colors. | Proposed |
+| D-3 | Stock images are sourced per section in Phases 3–4 (where their context is known) rather than in bulk in Phase 1. Phase 1 delivers the registry (`src/config/images.ts`), the credits doc, and the missing-image fallback. | Proposed |
+| D-4 | Next.js 16.5 scaffold defaults kept: `cacheComponents` + `partialPrefetching`. Consequence: `dynamicParams` is unavailable, so every page and layout resolves the locale via `getLocale()` (`src/i18n/server.ts`), which calls `notFound()` for unknown locales. | Implemented |
+| D-5 | `/` → `/he` implemented as a `next.config.ts` redirect (307, temporary), so the default can change later without browsers caching it. No proxy/middleware needed so far. | Implemented |
+| D-6 | Type weights: Hebrew 400/600/700 (display 700, headings 600); English 400/500/600 (display 500, headings 600). Negative letter-spacing only for English. | Implemented |
+| D-7 | Font sizes are fluid (`clamp`) between mobile and desktop values matching the spec scale (hero 40→72px, section 32→48px, card 20→24px, lead 17→20px). | Implemented |
+| D-8 | The scroll reveal is CSS-driven: the `Reveal` component sets `data-visible` via IntersectionObserver. Content is only hidden when `html.js` is present (inline script), and never under reduced motion. | Implemented |
+| D-9 | The placeholder logo is a DM Sans "5THGROUP" wordmark rendered as text. Setting `brandLogo.src` in `src/config/brand.ts` switches every logo instance to the real file. | Implemented |
+
+---
+
+## 1. Approved requirements (summary of spec)
+
+- A premium, responsive, bilingual (Hebrew RTL / English LTR) business website for 5THGROUP. The business offers web development and digital solutions for SMBs. Positioning: "Creative Technology". It is operated by **one person**, and the site must not imply a larger business.
+- Primary pages: Home, Projects, Packages, Contact. Also a dynamic project detail page, Terms of Use, and Privacy Policy. "About" is a homepage section only.
+- Homepage order is fixed: Hero → Process → Projects carousel → Services (4 cards) → About → Contact → Footer.
+- "Natural Premium / Modern Editorial / Digital Craftsmanship" design system with the fixed palette and typography (Heebo / DM Sans).
+- Global sticky header (stable on scroll), footer, floating WhatsApp button, and a floating accessibility button with a working settings panel.
+- Centralized data: business info, translations, services, projects, packages, WhatsApp messages, SEO, legal.
+- Contact form: validation, real states (idle / submitting / success / failure / validation), honeypot, no secrets in the frontend.
+- SEO: per-page/per-language titles and descriptions, sitemap, robots, canonical, hreflang, Open Graph, Schema.org.
+- Phased development with approval between phases. Tracking docs in `docs/project-tracking/` must be kept current.
+- Minimal, purposeful testing.
+
+## 2. Explicit exclusions (Approved)
+
+- **No analytics, Google Analytics, conversion tracking, or performance measurement systems** (final).
+- No backend database, CMS, authentication, or user accounts.
+- No fabricated clients, testimonials, results, certifications, phone numbers, social accounts, domain, or legal facts.
+- No autoplay carousel.
+- No separate "Who We Are" page.
+- No extra homepage sections without approval.
+- No heavy animation libraries unless genuinely needed.
+- No complex testing infrastructure or per-component automated tests.
+
+## 3. Technical / architectural decisions (Approved 2026-12-02)
+
+| # | Decision | Rationale |
+|---|---|---|
+| T1 | **Next.js (latest stable, App Router) + TypeScript + React** | The spec prefers TS + React. It provides static generation for all pages, a built-in metadata API (titles, canonical, hreflang, OG), `sitemap.ts` / `robots.ts`, `next/font` (self-hosted, `display: swap`), `next/image` (AVIF/WebP, lazy loading), and a route handler for the contact form without a separate backend. |
+| T2 | **Styling: CSS Modules + global CSS custom properties (design tokens)**. No Tailwind or UI kit. | The design is bespoke. Tokens map 1:1 to the spec. CSS logical properties (`margin-inline-start` etc.) give automatic RTL/LTR. No extra dependency. |
+| T3 | **i18n: `app/[locale]/...` route segment plus a lightweight in-house dictionary** (`src/i18n/he.ts`, `en.ts`, typed by a shared interface). No i18n library. | Two languages and static content do not justify a library. A typed dictionary means a missing translation becomes a build error, which prevents partial translation. |
+| T4 | **Language routing: `/he/...` and `/en/...`; `/` redirects to `/he`**. Language choice is remembered via a cookie and the URL. | Separate routes support hreflang and canonical. **Approved.** |
+| T5 | **Content in typed TS data files** under `src/content/` (projects, packages, services, process, business config, WhatsApp, SEO, legal). Each entry is bilingual (`{ he, en }`) and has a `demo: true` flag where temporary. | Easy to edit. Adding a project = adding one object; detail pages are generated with `generateStaticParams`. |
+| T6 | **Contact form delivery: Next.js Route Handler (`/api/contact`) → Resend email API**, configured via env vars `RESEND_API_KEY`, `CONTACT_TO_EMAIL`, `CONTACT_FROM_EMAIL`. Without credentials, the endpoint returns an explicit "not configured" error (dev mode can simulate via `CONTACT_DEV_MODE=simulate`, clearly labelled in UI/console). | Keeps secrets server-side. Never shows a false success. Requires hosting with serverless support (Vercel recommended). |
+| T7 | **Dependencies kept minimal**: `next`, `react`, `react-dom`, `typescript`, `lucide-react` (tree-shaken line icons), `resend` (Phase 6 only). Nothing else unless justified. | Spec principle: avoid unnecessary dependencies. |
+| T8 | **Carousel: native horizontal scroll + CSS scroll-snap + pointer-drag, with prev/next buttons**. No library. | Works with touch, trackpad, mouse drag, and keyboard. Light JS. Random selection of 10 projects happens once per session (sessionStorage seed) on the client to avoid hydration mismatch. |
+| T9 | **Animations: CSS transitions + a single small `IntersectionObserver` reveal hook**. Everything is disabled under `prefers-reduced-motion`. | No animation library needed. |
+| T10 | **Accessibility panel state: local React state + `localStorage`, applied as `data-*` attributes / CSS variables on `<html>`** (text scale, high contrast, underline links, readable font, reduce motion). Defaults leave the design untouched. | Real, working controls. No global state library. |
+| T11 | **Placeholders**: one `src/config/business.ts` holds logo path, phone, WhatsApp, email, address, socials, and domain. All are marked `PLACEHOLDER`. The domain comes from env `NEXT_PUBLIC_SITE_URL`. | One place to replace. Nothing is invented. |
+| T12 | **Hosting: Vercel (recommended)**. GitHub repo for version control. | Native Next.js support, serverless form route, env var management. **Approved.** |
+
+## 4. UX/UI decisions (Approved from spec unless noted)
+
+- Palette, typography scale, layout widths (1440 / 1200), paddings (64 / 32 / 20), section spacing 112–144px, buttons (6px radius), cards (8px radius, Light Stone border, no heavy shadows).
+- Breakpoints: mobile ≤767, tablet 768–1199, desktop ≥1200.
+- Header: logo on the right in RTL, centered nav, CTA on the left, language switcher, sticky, background becomes solid on scroll with no height change.
+- Hero: background image with the text, primary CTA → Contact, secondary CTA → Projects, 4 feature cards (1 and 3 / 2 and 4 alternate shades).
+- Process: horizontal timeline on desktop, vertical on mobile.
+- Services: 4 equal cards, alternating shades, 2×2 on tablet. Proposed grouping: (1) Landing pages, (2) Business websites, (3) Online stores, (4) Custom digital solutions (CMS, CRM, databases, booking, hosting, integrations).
+- Images: local, optimized placeholder imagery (architecture, interiors, natural materials). Final images are to be supplied by the user. Temporary stock images approved (decision 5); sourced in Phases 3–4 (D-3).
+
+## 5. Content and language decisions
+
+- All content is bilingual from the start (Approved).
+- Demo projects, packages, and prices are flagged `demo: true` and listed in docs as temporary (Approved).
+- Hebrew suggested copy from the spec is used as initial text (Approved).
+- **Proposed**: around 10–12 demo projects spread across the 4 categories, so the carousel's "10 random" behaviour is visible.
+
+## 6. Rejected alternatives
+
+| Alternative | Reason rejected |
+|---|---|
+| Astro + React islands | Also a good fit, but the spec prefers React components throughout. Next.js covers metadata, i18n routing, and the serverless form route in one tool. |
+| Tailwind / component libraries (shadcn, MUI) | Bespoke editorial design. Tokens in CSS variables are simpler to keep faithful to the spec. |
+| next-intl / i18next | Overkill for 2 static-content languages. |
+| Swiper / Embla carousel | Native scroll-snap meets every requirement. |
+| Framer Motion / GSAP | Not needed for subtle reveals. |
+| Headless CMS / database | Explicitly excluded; content lives in code. |
+| Formspree / client-side form keys | A server route keeps credentials out of the frontend and gives full control over states. |
+
+## 7. Approved changes log
+
+| Date | Change | Reason |
+|---|---|---|
+| 2026-12-02 | Phase 0 plan approved; decisions 1–6 confirmed (section 0) | User review |
+| 2026-12-02 | T7 dependency note: `lucide-react` installed at v1.86 (current major) | Latest stable at install time |

@@ -1,0 +1,72 @@
+.card {
+  position: relative;
+  border-radius: var(--radius-card);
+  border: 1px solid transparent;
+  transition:
+    border-color var(--duration-base) var(--ease-out),
+    background-color var(--duration-base) var(--ease-out);
+}
+
+.bordered {
+  border-color: var(--color-border);
+}
+
+.pad-none {
+  padding: 0;
+  overflow: hidden;
+}
+
+.pad-md {
+  padding: var(--space-5);
+}
+
+.pad-lg {
+  padding: var(--space-6);
+}
+
+@media (min-width: 1200px) {
+  .pad-lg {
+    padding: var(--space-7) var(--space-6);
+  }
+}
+
+/* ---- Tones ---------------------------------------------------------- */
+.white {
+  background: var(--color-surface);
+}
+
+.ivory {
+  background: var(--color-bg);
+}
+
+.sand {
+  background: var(--color-bg-alt);
+}
+
+/* Sage: charcoal text (4.81:1). Headings stay charcoal, not forest (3.29:1). */
+.sage {
+  background: var(--palette-sage);
+  color: var(--palette-charcoal);
+}
+
+.sage :is(h2, h3, h4) {
+  color: var(--palette-charcoal);
+}
+
+.forest {
+  background: var(--color-brand);
+  color: var(--color-on-brand);
+}
+
+.forest :is(h2, h3, h4) {
+  color: var(--color-on-brand);
+}
+
+/* ---- Interaction ---------------------------------------------------- */
+.interactive:hover {
+  border-color: var(--palette-sage);
+}
+
+.interactive:focus-within {
+  border-color: var(--color-brand);
+}

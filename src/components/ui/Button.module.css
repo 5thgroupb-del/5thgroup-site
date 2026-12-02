@@ -1,0 +1,126 @@
+.button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--space-2);
+  min-block-size: 48px; /* comfortable touch target */
+  padding: 14px 24px;
+  border: 1px solid transparent;
+  border-radius: var(--radius-button);
+  font-size: var(--text-body);
+  font-weight: var(--fw-medium);
+  line-height: 1.2;
+  text-decoration: none;
+  white-space: nowrap;
+  cursor: pointer;
+  transition:
+    background-color var(--duration-base) var(--ease-out),
+    border-color var(--duration-base) var(--ease-out),
+    color var(--duration-base) var(--ease-out);
+}
+
+/* Hebrew primary weight per spec (600). */
+:lang(he) .button {
+  font-weight: 600;
+}
+
+/* ---- Primary: Forest Green ------------------------------------------- */
+.primary {
+  background: var(--color-brand);
+  color: var(--color-on-brand);
+}
+
+.primary:hover {
+  background: var(--color-brand-hover);
+}
+
+/* ---- Secondary: outlined --------------------------------------------- */
+.secondary {
+  background: transparent;
+  border-color: var(--color-brand);
+  color: var(--color-brand);
+}
+
+.secondary:hover {
+  background: rgba(36, 71, 53, 0.06);
+}
+
+/* ---- On dark / photo backgrounds ------------------------------------- */
+.primary.onDark {
+  background: var(--palette-ivory);
+  color: var(--color-brand);
+}
+
+.primary.onDark:hover {
+  background: var(--palette-white);
+}
+
+.secondary.onDark {
+  border-color: rgba(245, 242, 234, 0.7);
+  color: var(--palette-ivory);
+}
+
+.secondary.onDark:hover {
+  background: rgba(245, 242, 234, 0.1);
+  border-color: var(--palette-ivory);
+}
+
+.onDark:focus-visible {
+  outline-color: var(--color-focus-on-dark);
+}
+
+/* ---- Disabled / loading ---------------------------------------------- */
+.button:disabled {
+  cursor: not-allowed;
+  opacity: 0.55;
+}
+
+.button[data-loading] {
+  cursor: progress;
+  opacity: 0.85;
+}
+
+.spinner {
+  inline-size: 16px;
+  block-size: 16px;
+  border: 2px solid currentColor;
+  border-inline-end-color: transparent;
+  border-radius: 50%;
+  animation: spin 800ms linear infinite;
+}
+
+@keyframes spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+/* ---- Icons ----------------------------------------------------------- */
+.icon {
+  display: inline-flex;
+}
+
+.icon svg {
+  inline-size: 18px;
+  block-size: 18px;
+}
+
+/* Arrow nudges forward on hover (direction-aware). */
+.arrow {
+  transition: translate var(--duration-base) var(--ease-out);
+}
+
+.button:hover .arrow {
+  translate: 3px 0;
+}
+
+[dir="rtl"] .button:hover .arrow {
+  translate: -3px 0;
+}
+
+/* ---- Mobile full width ----------------------------------------------- */
+@media (max-width: 767px) {
+  .fullWidthOnMobile {
+    inline-size: 100%;
+  }
+}

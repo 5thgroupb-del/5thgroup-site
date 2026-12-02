@@ -1,0 +1,147 @@
+/* ==========================================================================
+   5THGROUP — Design tokens ("Natural Premium")
+   All colors, type, spacing and motion values live here.
+   Components use the semantic tokens (--color-*, --text-*, --space-*),
+   not raw hex values.
+   ========================================================================== */
+
+:root {
+  /* ---- Approved palette (raw) ------------------------------------------ */
+  --palette-ivory: #f5f2ea;      /* Primary background  (~55%) */
+  --palette-sand: #eae5d9;       /* Secondary background */
+  --palette-forest: #244735;     /* Primary brand (~15%) */
+  --palette-sage: #82977d;       /* Secondary brand */
+  --palette-olive: #b2ad79;      /* Accent (~3%) — never for small text on light bg */
+  --palette-charcoal: #242722;   /* Primary text */
+  --palette-warm-gray: #77786f;  /* Secondary text — large text / non-text only */
+  --palette-stone: #d8d4c9;      /* Borders */
+  --palette-white: #ffffff;
+
+  /* Derived (not new hues): accessible shade of Warm Gray for small text.
+     #77786F is 3.99:1 on Ivory / 3.55:1 on Sand (fails WCAG AA for body text).
+     #64655D is the same hue darkened: 5.27:1 Ivory / 4.69:1 Sand / 5.90:1 White. */
+  --palette-warm-gray-text: #64655d;
+  /* Derived: slightly deeper forest for hover/pressed states. */
+  --palette-forest-deep: #1b3628;
+
+  /* ---- Semantic colors ------------------------------------------------- */
+  --color-bg: var(--palette-ivory);
+  --color-bg-alt: var(--palette-sand);
+  --color-surface: var(--palette-white);
+  --color-surface-muted: var(--palette-ivory);
+  --color-brand: var(--palette-forest);
+  --color-brand-hover: var(--palette-forest-deep);
+  --color-brand-secondary: var(--palette-sage);
+  --color-accent: var(--palette-olive);
+  --color-text: var(--palette-charcoal);
+  --color-text-muted: var(--palette-warm-gray-text); /* small secondary text */
+  --color-text-subtle: var(--palette-warm-gray);     /* large text, decorative */
+  --color-heading: var(--palette-forest);
+  --color-border: var(--palette-stone);
+  --color-on-brand: var(--palette-white);
+  --color-on-brand-muted: rgba(245, 242, 234, 0.78);  /* ivory on forest, ≥ 6:1 */
+  --color-focus: var(--palette-forest);
+  --color-focus-on-dark: var(--palette-ivory);
+  --color-error: #9b2c1f;   /* functional only (form errors) — 6.6:1 on ivory */
+  --color-success: var(--palette-forest);
+
+  /* ---- Typography ------------------------------------------------------ */
+  /* Font families are injected by next/font as --font-heebo / --font-dm-sans.
+     The active family switches with the document language (see below). */
+  --font-sans: var(--font-heebo), "Heebo", system-ui, sans-serif;
+
+  /* Fluid sizes: mobile → desktop, per the spec scale. */
+  --text-display: clamp(2.5rem, 1.55rem + 3.1vw, 4.5rem);    /* 40 → 72px  hero */
+  --text-h2: clamp(2rem, 1.55rem + 1.5vw, 3rem);             /* 32 → 48px  section */
+  --text-h3: clamp(1.25rem, 1.15rem + 0.35vw, 1.5rem);       /* 20 → 24px  card */
+  --text-h4: 1.125rem;                                       /* 18px */
+  --text-lead: clamp(1.0625rem, 1rem + 0.25vw, 1.25rem);     /* 17 → 20px */
+  --text-body: 1rem;                                         /* 16px */
+  --text-nav: 0.9375rem;                                     /* 15px */
+  --text-caption: 0.875rem;                                  /* 14px */
+  --text-micro: 0.8125rem;                                   /* 13px */
+
+  /* Three weights per family (spec). Hebrew: 400 / 600 / 700. */
+  --fw-regular: 400;
+  --fw-medium: 600;
+  --fw-heading: 600;
+  --fw-display: 700;
+
+  --lh-display: 1.15;
+  --lh-heading: 1.25;
+  --lh-body: 1.7;
+  --tracking-display: 0;
+  --tracking-heading: 0;
+
+  --measure: 62ch;        /* readable line length */
+  --measure-narrow: 46ch;
+
+  /* ---- Layout ---------------------------------------------------------- */
+  --width-max: 1440px;
+  --width-content: 1200px;
+  --gutter: 20px;              /* mobile   (≤767)   */
+  --grid-gap: 16px;
+  --section-space: 72px;
+
+  /* ---- Spacing scale (4px base) ---------------------------------------- */
+  --space-1: 0.25rem;  /* 4  */
+  --space-2: 0.5rem;   /* 8  */
+  --space-3: 0.75rem;  /* 12 */
+  --space-4: 1rem;     /* 16 */
+  --space-5: 1.5rem;   /* 24 */
+  --space-6: 2rem;     /* 32 */
+  --space-7: 3rem;     /* 48 */
+  --space-8: 4rem;     /* 64 */
+  --space-9: 6rem;     /* 96 */
+
+  /* ---- Shape ----------------------------------------------------------- */
+  --radius-button: 6px;
+  --radius-card: 8px;
+  --radius-pill: 999px;
+  --border-hairline: 1px solid var(--color-border);
+  /* Only shadow in the system — barely-there, for floating elements. */
+  --shadow-float: 0 1px 2px rgba(36, 39, 34, 0.06), 0 8px 24px rgba(36, 39, 34, 0.08);
+
+  /* ---- Motion ---------------------------------------------------------- */
+  --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
+  --duration-fast: 200ms;
+  --duration-base: 350ms;
+  --duration-slow: 650ms;
+
+  /* ---- Layering -------------------------------------------------------- */
+  --z-header: 50;
+  --z-floating: 60;
+  --z-overlay: 80;
+}
+
+/* Tablet (768–1199) */
+@media (min-width: 768px) {
+  :root {
+    --gutter: 32px;
+    --grid-gap: 20px;
+    --section-space: 96px;
+  }
+}
+
+/* Desktop (≥1200) */
+@media (min-width: 1200px) {
+  :root {
+    --gutter: 64px;
+    --grid-gap: 24px;
+    --section-space: clamp(112px, 9vw, 144px);
+  }
+}
+
+/* English: DM Sans, weights 400 / 500 / 600, slight negative tracking on large type.
+   (Negative tracking is not applied to Hebrew.) */
+:root:lang(en) {
+  --font-sans: var(--font-dm-sans), "DM Sans", system-ui, sans-serif;
+  --fw-medium: 500;
+  --fw-heading: 600;
+  --fw-display: 500;
+  --lh-display: 1.06;
+  --lh-heading: 1.18;
+  --lh-body: 1.65;
+  --tracking-display: -0.025em;
+  --tracking-heading: -0.015em;
+}

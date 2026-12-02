@@ -1,0 +1,42 @@
+.badge {
+  display: inline-grid;
+  place-items: center;
+  flex-shrink: 0;
+  border-radius: 50%;
+  border: 1px solid transparent;
+}
+
+.md {
+  inline-size: 52px;
+  block-size: 52px;
+}
+
+.md svg {
+  inline-size: 24px;
+  block-size: 24px;
+}
+
+.sm {
+  inline-size: 40px;
+  block-size: 40px;
+}
+
+.sm svg {
+  inline-size: 20px;
+  block-size: 20px;
+}
+
+.outline {
+  border-color: var(--color-border);
+  color: var(--color-brand);
+}
+
+.soft {
+  background: rgba(130, 151, 125, 0.16);
+  color: var(--color-brand);
+}
+
+.onDark {
+  border-color: rgba(245, 242, 234, 0.35);
+  color: var(--palette-ivory);
+}
