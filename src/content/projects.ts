@@ -1,7 +1,6 @@
-// Type-only imports: next.config.ts loads this file (project slugs for the 404 rewrite).
 import type { Localized } from "@/i18n/config";
 import type { ImageKey } from "@/config/images";
-import type { ServiceId } from "./services";
+import { services, type ServiceId } from "./services";
 
 /**
  * ============================================================================
@@ -13,27 +12,33 @@ import type { ServiceId } from "./services";
  *  replaced with real projects (or removed) before publication. Nothing here
  *  states measured results.
  *
- *  Add a project = add one object to `projects`. The homepage carousel, the
- *  Projects page (and its filter) and the project detail page all read from
- *  this list; no layout code needs to change.
+ *  Add a project = add one object to `projects`. The homepage carousel and the
+ *  Projects page (and its filter) read from this list; no layout code needs to
+ *  change. Each card links to the project's own website (`websiteUrl`).
  *
- *  Required: slug, demo, category, name, industry, summary, image.
- *  Optional (detail page): description, challenge, goals, solution, gallery,
- *  technologies. A section is shown only when its field is filled in.
+ *  Required: slug, demo, category, status, name, industry, summary, image,
+ *  websiteUrl.
+ *  Optional: description, challenge, goals, solution, gallery, technologies.
+ *  These were shown on the former project detail pages (removed) and are not
+ *  displayed anywhere at the moment.
  * ============================================================================
  */
 export type Project = {
-  /** URL segment: /he/projects/<slug>. Lowercase, hyphens, unique. */
+  /** Unique id (lowercase, hyphens). */
   slug: string;
   demo: boolean;
-  /** Product type — one of the four service categories (used by the filter). */
-  category: ServiceId;
+  /** Main category: the service type (card label and the Projects page filter). */
+  category: ProjectCategory;
+  /** Secondary label on the card: live website or conceptual project. Not a filter. */
+  status: ProjectStatus;
   name: Localized;
   industry: Localized;
   /** One or two sentences for cards and the detail page intro. */
   summary: Localized;
   /** Main visual: key in src/config/images.ts. */
   image: ImageKey;
+  /** The project's live website. The card's "Visit Website" link opens it in a new tab. */
+  websiteUrl: string;
   /** Short business / project description. */
   description?: Localized;
   /** The requirement or challenge the project addressed. */
@@ -52,6 +57,7 @@ export const projects: Project[] = [
     slug: "harbor-cafe",
     demo: true,
     category: "landing",
+    status: "conceptual",
     name: { he: "קפה הנמל", en: "Harbor Café" },
     industry: { he: "בית קפה", en: "Café" },
     summary: {
@@ -59,6 +65,7 @@ export const projects: Project[] = [
       en: "A landing page for a new branch opening, with menu, opening hours and table booking.",
     },
     image: "projectCafe",
+    websiteUrl: "https://5thgroup.co.il",
     description: {
       he: "בית קפה שכונתי שפותח סניף שני ליד הנמל, ורצה עמוד אחד שמספר על הסניף החדש ומזמין לבוא.",
       en: "A neighbourhood café opening a second branch by the harbour, looking for one page that introduces the new branch and invites people in.",
@@ -88,6 +95,7 @@ export const projects: Project[] = [
     slug: "north-roastery",
     demo: true,
     category: "landing",
+    status: "conceptual",
     name: { he: "בית הקלייה צפון", en: "North Roastery" },
     industry: { he: "בית קלייה", en: "Coffee roastery" },
     summary: {
@@ -95,6 +103,7 @@ export const projects: Project[] = [
       en: "A landing page for a monthly coffee-bean subscription, with a simple explanation and a short sign-up form.",
     },
     image: "projectRoastery",
+    websiteUrl: "https://5thgroup.co.il",
     description: {
       he: "בית קלייה קטן שהשיק מינוי חודשי לפולי קפה טריים, ורצה להסביר אותו בפשטות ולאסוף נרשמים.",
       en: "A small roastery launching a monthly fresh-bean subscription, wanting to explain it simply and collect sign-ups.",
@@ -117,6 +126,7 @@ export const projects: Project[] = [
     slug: "long-table",
     demo: true,
     category: "landing",
+    status: "conceptual",
     name: { he: "השולחן הארוך", en: "The Long Table" },
     industry: { he: "מסעדה", en: "Restaurant" },
     summary: {
@@ -124,6 +134,7 @@ export const projects: Project[] = [
       en: "A landing page for tasting evenings, with upcoming dates and booking requests.",
     },
     image: "projectRestaurant",
+    websiteUrl: "https://5thgroup.co.il",
     description: {
       he: "מסעדה שמארחת ערבי טעימות סביב שולחן אחד ארוך, ורצתה עמוד שמציג את הערבים הקרובים.",
       en: "A restaurant hosting tasting evenings around one long table, wanting a page that presents the upcoming evenings.",
@@ -144,16 +155,55 @@ export const projects: Project[] = [
 
   /* ---- Business websites ------------------------------------------------ */
   {
-    slug: "lumen-dental",
-    demo: true,
+    slug: "menu",
+    demo: false,
     category: "business",
-    name: { he: "מרפאת שיניים לומן", en: "Lumen Dental" },
-    industry: { he: "רפואת שיניים", en: "Dental clinic" },
+    status: "live",
+    name: { he: "La Pastria", en: "Lumen Dental" },
+    industry: { he: "בעת קפה", en: "Dental clinic" },
     summary: {
       he: "אתר תדמית רגוע וברור, עם פירוט טיפולים, צוות ודרכי הגעה.",
       en: "A calm, clear clinic website with treatments, team and directions.",
     },
-    image: "projectDental",
+    image: "projectlapatsiar",
+    websiteUrl: "https://screenshot-to-site-mauve.vercel.app/",
+    description: {
+      he: "LA PATSIAR — בית קפה ופטיסרי בהשראה צרפתית.",
+      en: "A family dental clinic wanting a website that puts new patients at ease and answers common questions in advance.",
+    },
+    challenge: {
+      he: "לקוחות התקשרו שוב ושוב כדי לשאול על טיפולים, שעות וחניה. האתר הקודם היה ישן וקשה לקריאה בנייד.",
+      en: "Patients kept calling to ask about treatments, hours and parking. The old website was dated and hard to read on a phone.",
+    },
+    goals: [
+      { he: "להציג את התפריט בשפה פשוטה", en: "Explain treatments in plain language" },
+      { he: "להפחית שיחות על שאלות חוזרות", en: "Reduce calls about repeat questions" },
+      { he: "קביעת תור בקלות מכל מכשיר", en: "Make booking easy from any device" },
+    ],
+    solution: {
+      he: "אתר תדמית עם עמוד לכל טיפול, היכרות עם הצוות, שאלות נפוצות, דרכי הגעה וחניה, וכפתורי התקשרות ווואטסאפ בכל עמוד.",
+      en: "A business website with a page per treatment, a team introduction, FAQs, directions and parking, and call and WhatsApp buttons on every page.",
+    },
+    technologies: [
+      { he: "אתר רב-עמודי", en: "Multi-page website" },
+      { he: "עיצוב נגיש וקריא", en: "Accessible, readable design" },
+      { he: "קידום אורגני בסיסי (SEO)", en: "Basic SEO" },
+      { he: "כפתורי התקשרות ווואטסאפ", en: "Call and WhatsApp buttons" },
+    ],
+  },
+  {
+    slug: "projects",
+    demo: false,
+    category: "business",
+    status: "conceptual",
+    name: { he: "ארזים - פרגולות ועץ", en: "Arazem - pergulot & wood" },
+    industry: { he: "עבודות עץ", en: "wood jobs" },
+    summary: {
+      he: "אתר תדמית רגוע וברור, עם פירוט עבודות, צוות ודרכי יצירת קשר.",
+      en: "A calm, clear clinic website with treatments, team and directions.",
+    },
+    image: "projectarzem",
+    websiteUrl: "https://arazemwood.vercel.app/#",
     description: {
       he: "מרפאת שיניים משפחתית שרצתה אתר שמרגיע מטופלים חדשים ועונה מראש על השאלות הנפוצות.",
       en: "A family dental clinic wanting a website that puts new patients at ease and answers common questions in advance.",
@@ -182,6 +232,7 @@ export const projects: Project[] = [
     slug: "line-architects",
     demo: true,
     category: "business",
+    status: "conceptual",
     name: { he: "קו אדריכלים", en: "Line Architects" },
     industry: { he: "אדריכלות", en: "Architecture" },
     summary: {
@@ -189,6 +240,7 @@ export const projects: Project[] = [
       en: "A business website that lets the work speak, with a large project gallery.",
     },
     image: "projectArchitects",
+    websiteUrl: "https://5thgroup.co.il",
     description: {
       he: "משרד אדריכלים קטן שרצה אתר שקט, שבו העבודות הן מרכז העניין.",
       en: "A small architecture practice wanting a quiet website where the work is the focus.",
@@ -217,6 +269,7 @@ export const projects: Project[] = [
     slug: "arch-interiors",
     demo: true,
     category: "business",
+    status: "conceptual",
     name: { he: "קשת עיצוב פנים", en: "Arch Interiors" },
     industry: { he: "עיצוב פנים", en: "Interior design" },
     summary: {
@@ -224,6 +277,7 @@ export const projects: Project[] = [
       en: "A website for an interior design studio, with its process and portfolio.",
     },
     image: "projectInteriors",
+    websiteUrl: "https://5thgroup.co.il",
     description: {
       he: "סטודיו לעיצוב פנים שרצה להסביר ללקוחות חדשים איך נראה תהליך העבודה, עוד לפני הפגישה הראשונה.",
       en: "An interior design studio wanting to show new clients what working together looks like, before the first meeting.",
@@ -248,6 +302,7 @@ export const projects: Project[] = [
     slug: "morning-bakery",
     demo: true,
     category: "store",
+    status: "conceptual",
     name: { he: "מאפיית הבוקר", en: "Morning Bakery" },
     industry: { he: "מאפייה", en: "Bakery" },
     summary: {
@@ -255,6 +310,7 @@ export const projects: Project[] = [
       en: "A pre-order store with pickup time selection and secure checkout.",
     },
     image: "projectBakery",
+    websiteUrl: "https://5thgroup.co.il",
     description: {
       he: "מאפייה שכונתית שרצתה לקבל הזמנות לסוף השבוע מראש, במקום ברשימות טלפוניות.",
       en: "A neighbourhood bakery wanting to take weekend orders in advance, instead of keeping phone lists.",
@@ -283,6 +339,7 @@ export const projects: Project[] = [
     slug: "shelf-ceramics",
     demo: true,
     category: "store",
+    status: "conceptual",
     name: { he: "מדף קרמיקה", en: "Shelf Ceramics" },
     industry: { he: "קרמיקה בעבודת יד", en: "Handmade ceramics" },
     summary: {
@@ -290,6 +347,7 @@ export const projects: Project[] = [
       en: "An online store for handmade tableware, with a catalogue that is easy to update.",
     },
     image: "projectCeramics",
+    websiteUrl: "https://5thgroup.co.il",
     description: {
       he: "קדרית שמוכרת כלים בעבודת יד ורצתה חנות משלה, לצד הדוכן בשוק.",
       en: "A potter selling handmade tableware, wanting a store of her own alongside the market stall.",
@@ -318,6 +376,7 @@ export const projects: Project[] = [
     slug: "green-corner",
     demo: true,
     category: "store",
+    status: "conceptual",
     name: { he: "פינה ירוקה", en: "Green Corner" },
     industry: { he: "חנות צמחים", en: "Plant shop" },
     summary: {
@@ -325,6 +384,7 @@ export const projects: Project[] = [
       en: "A plant shop with local delivery, light-condition filters and care guides.",
     },
     image: "projectPlants",
+    websiteUrl: "https://5thgroup.co.il",
     description: {
       he: "חנות צמחים שכונתית שרצתה למכור גם ברשת, ולעזור ללקוחות לבחור צמח שמתאים לבית שלהם.",
       en: "A neighbourhood plant shop wanting to sell online too, and to help customers choose a plant that suits their home.",
@@ -350,6 +410,7 @@ export const projects: Project[] = [
     slug: "clay-workshop",
     demo: true,
     category: "custom",
+    status: "conceptual",
     name: { he: "סדנת החומר", en: "Clay Workshop" },
     industry: { he: "סדנאות קרמיקה", en: "Ceramics workshops" },
     summary: {
@@ -357,6 +418,7 @@ export const projects: Project[] = [
       en: "A workshop booking system with seat management and participant reminders.",
     },
     image: "projectPottery",
+    websiteUrl: "https://5thgroup.co.il",
     description: {
       he: "סטודיו לקרמיקה שמעביר סדנאות קטנות, ורצה להפסיק לנהל הרשמות בטבלה ידנית.",
       en: "A ceramics studio running small workshops, wanting to stop managing sign-ups in a manual spreadsheet.",
@@ -385,6 +447,7 @@ export const projects: Project[] = [
     slug: "still-yoga",
     demo: true,
     category: "custom",
+    status: "conceptual",
     name: { he: "סטודיו שקט", en: "Still Studio" },
     industry: { he: "סטודיו ליוגה", en: "Yoga studio" },
     summary: {
@@ -392,6 +455,7 @@ export const projects: Project[] = [
       en: "Class scheduling and class-pass management, connected to the studio's website.",
     },
     image: "projectYoga",
+    websiteUrl: "https://5thgroup.co.il",
     description: {
       he: "סטודיו ליוגה עם מערכת שעות קבועה, שרצה לאפשר למתאמנים להירשם לשיעורים ולנהל כרטיסיות בעצמם.",
       en: "A yoga studio with a weekly timetable, wanting members to book classes and manage class passes themselves.",
@@ -420,6 +484,7 @@ export const projects: Project[] = [
     slug: "clear-advisory",
     demo: true,
     category: "custom",
+    status: "conceptual",
     name: { he: "קלירו ייעוץ", en: "Clearo Advisory" },
     industry: { he: "ייעוץ עסקי", en: "Business consulting" },
     summary: {
@@ -427,6 +492,7 @@ export const projects: Project[] = [
       en: "A client area and enquiry management system that keeps everything in one place.",
     },
     image: "projectAdvisory",
+    websiteUrl: "https://5thgroup.co.il",
     description: {
       he: "משרד ייעוץ קטן שרצה לרכז את הפניות, המסמכים והעדכונים ללקוחות במקום אחד ומסודר.",
       en: "A small consulting firm wanting to keep enquiries, documents and client updates in one organized place.",
@@ -447,10 +513,36 @@ export const projects: Project[] = [
   },
 ];
 
-export const getProject = (slug: string) => projects.find((project) => project.slug === slug);
+/* ============================================================================
+ *  Main categories = the four service categories. The Projects page filter
+ *  shows only categories that have projects.
+ * ========================================================================= */
+export type ProjectCategory = ServiceId;
+
+export const projectCategories: {
+  id: ProjectCategory;
+  /** Filter button label. */
+  title: Localized;
+  /** Singular label on the project card. */
+  productType: Localized;
+}[] = [
+  ...services.map(({ id, title, productType }) => ({ id, title, productType })),
+];
+
+export const projectCategoryById = (id: ProjectCategory) => projectCategories.find((category) => category.id === id)!;
 
 /* ============================================================================
- *  Projects page + project detail page labels (Hebrew + English)
+ *  Project status — secondary card label (not part of the filter).
+ * ========================================================================= */
+export type ProjectStatus = "live" | "conceptual";
+
+export const projectStatusLabels: Record<ProjectStatus, Localized> = {
+  live: { he: "אתר באוויר", en: "Live Website" },
+  conceptual: { he: "אתר קונספטואלי", en: "Conceptual Project" },
+};
+
+/* ============================================================================
+ *  Projects page labels (Hebrew + English)
  * ========================================================================= */
 export const projectsContent = {
   page: {
@@ -466,7 +558,8 @@ export const projectsContent = {
     countOne: { he: "פרויקט אחד", en: "1 project" },
     countMany: { he: "{count} פרויקטים", en: "{count} projects" },
     listLabel: { he: "רשימת הפרויקטים", en: "Project list" },
-    viewProject: { he: "לפרטי הפרויקט", en: "View project" },
+    /** Card link to the project's website. */
+    visitWebsite: { he: "כניסה לאתר", en: "Visit Website" },
     emptyTitle: { he: "אין עדיין פרויקטים בקטגוריה הזו", en: "No projects in this category yet" },
     emptyText: {
       he: "אפשר לחזור לכל הפרויקטים, או לספר לנו מה אתם צריכים.",
@@ -474,24 +567,5 @@ export const projectsContent = {
     },
     emptyShowAll: { he: "הצגת כל הפרויקטים", en: "Show all projects" },
     emptyContact: { he: "צרו קשר", en: "Contact us" },
-  },
-  detail: {
-    back: { he: "לכל הפרויקטים", en: "All projects" },
-    detailsLabel: { he: "פרטי הפרויקט", en: "Project details" },
-    industry: { he: "תחום", en: "Industry" },
-    type: { he: "סוג פתרון", en: "Product type" },
-    about: { he: "על הפרויקט", en: "About the project" },
-    challenge: { he: "האתגר", en: "The challenge" },
-    goals: { he: "מטרות", en: "Goals" },
-    solution: { he: "הפתרון", en: "The solution" },
-    gallery: { he: "גלריה", en: "Gallery" },
-    technologies: { he: "טכנולוגיות ויכולות", en: "Technologies & capabilities" },
-    ctaTitle: { he: "רוצים משהו דומה לעסק שלכם?", en: "Want something similar for your business?" },
-    ctaText: {
-      he: "ספרו לנו מה אתם צריכים, ונחזור אליכם עם הצעה מותאמת.",
-      en: "Tell us what you need, and we'll get back to you with a tailored proposal.",
-    },
-    ctaContact: { he: "בואו נדבר", en: "Let's talk" },
-    ctaWhatsapp: { he: "כתבו בוואטסאפ", en: "Message on WhatsApp" },
   },
 };

@@ -1,5 +1,8 @@
 /* Borderless, floating card: image + text (homepage carousel, Projects page). */
 .card {
+  /* Containing block for the screen-reader-only "new tab" note, so it stays
+     inside the carousel's scroll area instead of widening the page. */
+  position: relative;
   display: flex;
   flex-direction: column;
   gap: var(--space-4);
@@ -31,9 +34,22 @@
   gap: var(--space-2);
 }
 
+/* Main category, with the project status under it (smaller, lighter). */
+.meta {
+  display: flex;
+  flex-direction: column;
+  gap: 0.125rem;
+}
+
 .type {
   font-size: var(--text-caption);
   font-weight: var(--fw-medium);
+  color: var(--color-text-muted);
+}
+
+.status {
+  font-size: var(--text-micro);
+  font-weight: var(--fw-regular);
   color: var(--color-text-muted);
 }
 

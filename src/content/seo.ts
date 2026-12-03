@@ -5,8 +5,7 @@ import type { Localized } from "@/i18n/config";
  *  SEO — page titles and meta descriptions (Hebrew / English)
  * ============================================================================
  *  One entry per page. `title` is shown as "<title> | 5THGROUP", except the
- *  homepage, whose title is used as is. Project detail pages take their title
- *  and description from src/content/projects.ts (name + summary).
+ *  homepage, whose title is used as is.
  *
  *  Canonical URLs, hreflang, Open Graph and robots rules are built from these
  *  by src/lib/seo.ts. The domain comes from NEXT_PUBLIC_SITE_URL

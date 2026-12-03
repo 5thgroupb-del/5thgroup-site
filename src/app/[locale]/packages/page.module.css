@@ -52,6 +52,26 @@
   gap: var(--space-3);
 }
 
+/* Icon at the inline start; the optional "Popular" label at the inline end. */
+.topRow {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-3);
+  align-self: stretch;
+}
+
+.popular {
+  padding: 0.25em 0.85em;
+  border: 1px solid var(--color-brand);
+  border-radius: var(--radius-pill);
+  font-size: var(--text-micro);
+  font-weight: var(--fw-medium);
+  line-height: 1.4;
+  letter-spacing: 0.02em;
+  color: var(--color-brand);
+}
+
 .top h2 {
   margin-block-start: var(--space-2);
 }
@@ -80,6 +100,11 @@
   font-weight: var(--fw-heading);
   line-height: 1.1;
   font-variant-numeric: tabular-nums;
+}
+
+/* Annual price, under the starting price. */
+.yearly {
+  margin-block-start: var(--space-4);
 }
 
 .previous {

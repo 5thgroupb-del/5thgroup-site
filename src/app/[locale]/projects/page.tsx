@@ -1,10 +1,10 @@
 import type { Metadata } from "next";
+import { getDictionary } from "@/i18n/dictionaries";
 import { getLocale } from "@/i18n/server";
 import { href, routes } from "@/config/navigation";
-import { projects, projectsContent } from "@/content/projects";
+import { projectCategories, projects, projectsContent } from "@/content/projects";
 import { seo } from "@/content/seo";
 import { pageMetadata } from "@/lib/seo";
-import { services } from "@/content/services";
 import { Section } from "@/components/layout/Section";
 import { SectionHeading } from "@/components/layout/SectionHeading";
 import { projectCardData } from "@/components/projects/ProjectCard";
@@ -18,13 +18,15 @@ export async function generateMetadata(): Promise<Metadata> {
 export default async function ProjectsPage() {
   const locale = await getLocale();
   const t = projectsContent.page;
+  // Filter buttons only for categories that actually have projects ("All" is always shown).
+  const categories = projectCategories.filter((category) => projects.some((project) => project.category === category.id));
 
   return (
     <Section spacing="default">
       <SectionHeading level={1} eyebrow={t.eyebrow[locale]} title={t.title[locale]} intro={t.intro[locale]} />
       <ProjectFilter
         items={projects.map((project) => projectCardData(project, locale))}
-        categories={services.map((service) => ({ id: service.id, label: service.title[locale] }))}
+        categories={categories.map((category) => ({ id: category.id, label: category.title[locale] }))}
         locale={locale}
         contactHref={href(locale, routes.contact)}
         labels={{
@@ -33,7 +35,8 @@ export default async function ProjectsPage() {
           countOne: t.countOne[locale],
           countMany: t.countMany[locale],
           list: t.listLabel[locale],
-          viewProject: t.viewProject[locale],
+          visitWebsite: t.visitWebsite[locale],
+          newTab: getDictionary(locale).a11y.opensInNewTab,
           emptyTitle: t.emptyTitle[locale],
           emptyText: t.emptyText[locale],
           emptyShowAll: t.emptyShowAll[locale],

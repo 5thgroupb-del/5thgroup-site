@@ -56,7 +56,7 @@ export const images = {
     src: "/images/hero/architecture.webp",
     width: 2400,
     height: 1600,
-    alt: { he: "מבנה אדריכלי לבן ומעוגל באור יום", en: "White curved modern architecture in daylight" },
+    alt: { he: "5th group סטודיו", en: "5thgroup studio" },
     demo: true,
     credit: unsplash("Kimon Maritz", "worms-eye-view-photography-of-concrete-building-mQiZnKwGXW0"),
   },
@@ -65,7 +65,7 @@ export const images = {
     src: "/images/og/default.jpg",
     width: 1200,
     height: 630,
-    alt: { he: "5THGROUP — מבנה אדריכלי לבן ומעוגל באור יום", en: "5THGROUP — white curved modern architecture in daylight" },
+    alt: { he: "5th group סטודיו", en: "5thgroup studio" },
     demo: true,
     credit: unsplash("Kimon Maritz", "worms-eye-view-photography-of-concrete-building-mQiZnKwGXW0"),
   },
@@ -101,6 +101,14 @@ export const images = {
     demo: true,
     credit: unsplash("Alexandra Slo", "a-potters-wheel-surrounded-by-pottery-and-other-items-ZBJhixjB2XY"),
   },
+  projectlapatsiar: {
+    src: "/images/projects/download.webp",
+    width: 933,
+    height: 1400,
+    alt: { he: "בית קפה ", en: "La Patsiar coffe shop" },
+    demo: false,
+    credit: unsplash("Alexandra Slo", "a-potters-wheel-surr7"),
+  },
   projectCeramics: {
     src: "/images/projects/ceramics.webp",
     width: 1400,
@@ -117,8 +125,8 @@ export const images = {
     demo: true,
     credit: unsplash("eran design", "modern-yoga-studio-with-minimalist-decor-and-artwork-5Io0sH2XEdk"),
   },
-  projectDental: {
-    src: "/images/projects/dental.webp",
+  projectarzem: {
+    src: "/images/projects/arzemwood.webp",
     width: 1400,
     height: 934,
     alt: { he: "חדר טיפולים במרפאת שיניים", en: "Treatment room in a dental clinic" },

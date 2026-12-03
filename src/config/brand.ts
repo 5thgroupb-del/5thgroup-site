@@ -13,9 +13,11 @@
  * ============================================================================
  */
 export const brandLogo = {
-  src: null as string | null,
+  // Official logo (transparent PNG, 1756×424). width/height = desktop display
+  // size with the file's aspect ratio; mobile size is set in Logo.module.css.
+  src: "/brand/5thgroup-logo.png" as string | null,
   srcOnDark: null as string | null,
-  width: 160,
-  height: 32,
+  width: 141,
+  height: 34,
   alt: "5THGROUP",
 };

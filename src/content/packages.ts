@@ -41,10 +41,16 @@ export type Package = {
   price: number;
   /** Previous / reference price, shown smaller and crossed out. */
   previousPrice?: number;
+  /** Starting price ("from"), in `currency`for year fee. */
+  yprice: number;
+  /** Previous / reference price, shown smaller and crossed out. */
+  ypreviousPrice?: number;
   /** What the starting price includes. */
   included: Localized[];
   /** Optional extras and their additional cost. */
   addOns?: PackageAddOn[];
+  /** Shows the "Popular" label on the card. */
+  popular?: boolean;
 };
 
 export const packages: Package[] = [
@@ -57,10 +63,13 @@ export const packages: Package[] = [
       he: "עמוד ממוקד אחד להשקה, לקמפיין או לאיסוף פניות.",
       en: "One focused page for a launch, a campaign or collecting enquiries.",
     },
-    price: 2400,
-    previousPrice: 2900,
+    price: 499,
+    previousPrice: 1999,
+    yprice: 399,
+    ypreviousPrice: 700,
     included: [
       { he: "עיצוב מותאם למותג", en: "Design tailored to your brand" },
+      { he: "עיצוב לוגו מותאם ללקוח", en: "logo design" },
       { he: "התאמה למובייל, לטאבלט ולמחשב", en: "Adapted for mobile, tablet and desktop" },
       { he: "טופס יצירת קשר וכפתור וואטסאפ", en: "Contact form and WhatsApp button" },
       { he: "הגדרות SEO בסיסיות", en: "Basic SEO settings" },
@@ -73,16 +82,19 @@ export const packages: Package[] = [
   {
     id: "business-website",
     demo: true,
+    popular: true,
     service: "business",
     name: { he: "אתר תדמית", en: "Business Website" },
     description: {
       he: "אתר מלא שמציג את העסק, השירותים והדרך ליצור קשר.",
       en: "A complete website that presents your business, services and how to get in touch.",
     },
-    price: 4900,
-    previousPrice: 5900,
+    price: 1199,
+    previousPrice: 4500,
+    yprice: 499,
+    ypreviousPrice: 700,
     included: [
-      { he: "עד 5 עמודים", en: "Up to 5 pages" },
+      { he: "עד 10 עמודים", en: "Up to 10 pages" },
       { he: "עיצוב מותאם למותג", en: "Design tailored to your brand" },
       { he: "התאמה למובייל, לטאבלט ולמחשב", en: "Adapted for mobile, tablet and desktop" },
       { he: "טופס יצירת קשר וכפתור וואטסאפ", en: "Contact form and WhatsApp button" },
@@ -103,8 +115,10 @@ export const packages: Package[] = [
       he: "חנות עם קטלוג מוצרים, סל קניות ותשלום מאובטח.",
       en: "A store with a product catalogue, shopping cart and secure checkout.",
     },
-    price: 8900,
+    price: 1599,
     previousPrice: 10500,
+    yprice: 999,
+    ypreviousPrice: 2400,
     included: [
       { he: "קטלוג מוצרים וקטגוריות", en: "Product catalogue and categories" },
       { he: "סל קניות וחיבור לסליקה", en: "Shopping cart and payment integration" },
@@ -127,6 +141,8 @@ export const packages: Package[] = [
     },
     price: 6500,
     previousPrice: 7900,
+    yprice: 2800,
+    ypreviousPrice: 4800,
     included: [
       { he: "אפיון הצורך והתהליך", en: "Mapping the need and the process" },
       { he: "פיתוח המערכת", en: "Building the system" },
@@ -150,18 +166,22 @@ export const packagesContent = {
     },
     /** Shown while any package has `demo: true`. */
     demoNotice: {
-      he: "החבילות והמחירים בעמוד זה הם דוגמה זמנית בלבד, ואינם הצעת מחיר.",
+      he: "המחירים המוצגים בעמוד זה הם מחירים ראשוניים לצורך התרשמות בלבד, ואינם מהווים הצעת מחיר רשמית או התחייבות למחיר סופי. המחיר הסופי ייקבע בהתאם לדרישות הלקוח, היקף הפרויקט ומורכבותו, ועשוי להשתנות בהתאם לכך.",
       en: "The packages and prices on this page are temporary examples only, not a price offer.",
     },
     listLabel: { he: "רשימת החבילות", en: "Package list" },
   },
   card: {
     /** Before the starting price. */
-    from: { he: "החל מ-", en: "From" },
+    from: { he: "דמי הקמה חד פעמיים החל מ - ", en: "From" },
     /** Before the previous price. */
     insteadOf: { he: "במקום", en: "Instead of" },
+    yfrom: { he: "דמי דומיין, אחסון ושירות שנתי מ - ", en: "From" },
+    yinsteadOf: { he: "במקום", en: "Instead of" },
     included: { he: "כלול במחיר", en: "Included in the starting price" },
     addOns: { he: "תוספות לבחירה", en: "Optional add-ons" },
+    /** Label on packages with `popular: true`. */
+    popular: { he: "פופולרי", en: "Popular" },
     whatsapp: { he: "כתבו בוואטסאפ", en: "Message on WhatsApp" },
     contact: { he: "צרו קשר", en: "Contact us" },
   },

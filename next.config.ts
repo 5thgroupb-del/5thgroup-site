@@ -1,8 +1,4 @@
 import type { NextConfig } from "next";
-import { projects } from "./src/content/projects";
-
-// Slugs are lowercase letters, digits and hyphens, so they are safe inside a regex.
-const projectSlugs = projects.map((project) => project.slug).join("|");
 
 const nextConfig: NextConfig = {
   cacheComponents: true,
@@ -22,13 +18,6 @@ const nextConfig: NextConfig = {
       // supported locale (e.g. /fr, /abc/def) is served by the localized 404 page in
       // the default language (via the [locale]/[...rest] catch-all) with a 404 status.
       afterFiles: [
-        // Unknown project slugs → localized 404 with a real 404 status. (With Cache
-        // Components a notFound() inside the page streams after a 200 shell, so the
-        // check has to happen here, before rendering.) Built from src/content/projects.ts.
-        {
-          source: `/:locale(he|en)/projects/:slug((?!(?:${projectSlugs})$)[^/]+)/:rest*`,
-          destination: "/:locale/page-not-found",
-        },
         {
           source: "/:first((?!(?:he|en|_next|api)(?:/|$))[^/]+)/:rest*",
           destination: "/he/page-not-found",

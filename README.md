@@ -32,8 +32,8 @@ Requires Node.js 20.9+ (developed on Node 26).
 | WhatsApp message templates (number is in business.ts) | `src/config/whatsapp.ts` |
 | Homepage text (hero, process, about, contact); the Contact page reuses the contact text | `src/content/home.ts` |
 | Service categories (cards, footer, project types) | `src/content/services.ts` |
-| Projects (**demo data — replace before publishing**): add/edit/remove a project; detail sections appear only for filled-in fields | `src/content/projects.ts` (`projects`) |
-| Projects page and project detail labels | `projectsContent` in `src/content/projects.ts` |
+| Projects (**demo data — replace before publishing**): add/edit/remove a project; `websiteUrl` = the site the card's "Visit Website" link opens; `category` = the service type (filter); `status` = `"live"` / `"conceptual"` (card label only) | `src/content/projects.ts` (`projects`) |
+| Projects page labels and project categories (`projectCategories`) | `projectsContent` in `src/content/projects.ts` |
 | Project images and gallery images | `src/config/images.ts` + `docs/IMAGE_CREDITS.md` |
 | Packages and prices (**demo data — replace before publishing**): add/edit/remove a package, change prices, included features and add-ons | `src/content/packages.ts` (`packages`, `currency`) |
 | Packages page labels and the temporary-prices notice | `packagesContent` in `src/content/packages.ts` |

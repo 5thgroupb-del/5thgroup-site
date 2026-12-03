@@ -6,6 +6,19 @@
   flex-shrink: 0;
 }
 
+/* Logo image: 30px tall below 1200px, 34px on desktop; width follows the aspect ratio. */
+.logo img {
+  display: block;
+  block-size: 30px;
+  inline-size: auto;
+}
+
+@media (min-width: 1200px) {
+  .logo img {
+    block-size: 34px;
+  }
+}
+
 .onDark {
   color: var(--palette-ivory);
 }

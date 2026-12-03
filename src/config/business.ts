@@ -18,15 +18,15 @@ export const business = {
   name: "5THGROUP",
 
   /** PLACEHOLDER — Display format of the phone number. */
-  phoneDisplay: "050-000-0000",
+  phoneDisplay: "052-251-2546",
   /** PLACEHOLDER — E.164 format used for `tel:` links. */
-  phoneE164: "+972500000000",
+  phoneE164: "+972522512546",
 
   /** PLACEHOLDER — WhatsApp number in international format, digits only (no +, no spaces). */
-  whatsappNumber: "972500000000",
+  whatsappNumber: "972522512546",
 
   /** PLACEHOLDER — Public business email. */
-  email: "hello@example.com",
+  email: "support@5thgroup.co.il",
 
   /** PLACEHOLDER — Optional physical address. `null` hides it everywhere. */
   address: null as Localized | null,

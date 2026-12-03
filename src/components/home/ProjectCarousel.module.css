@@ -33,6 +33,14 @@
   color: var(--color-on-brand);
 }
 
+/* Pause / play: same style, a little smaller, set slightly apart from the arrows. */
+.playback {
+  inline-size: 40px;
+  block-size: 40px;
+  align-self: center;
+  margin-inline-end: var(--space-2);
+}
+
 .control:disabled {
   opacity: 0.35;
   cursor: default;

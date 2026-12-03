@@ -116,7 +116,10 @@ export const homeContent = {
     carouselLabel: { he: "קרוסלת פרויקטים", en: "Projects carousel" },
     previous: { he: "הפרויקט הקודם", en: "Previous project" },
     next: { he: "הפרויקט הבא", en: "Next project" },
-    viewProject: { he: "לפרטי הפרויקט", en: "View project" },
+    pause: { he: "השהה קרוסלה", en: "Pause carousel" },
+    play: { he: "הפעל קרוסלה", en: "Play carousel" },
+    /** Card link to the project's website. */
+    visitWebsite: { he: "כניסה לאתר", en: "Visit Website" },
     allProjects: { he: "לכל הפרויקטים", en: "All projects" },
   },
 

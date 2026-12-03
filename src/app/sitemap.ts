@@ -2,7 +2,6 @@ import type { MetadataRoute } from "next";
 import { defaultLocale, localeTag, locales } from "@/i18n/config";
 import { routes } from "@/config/navigation";
 import { siteConfig } from "@/config/site";
-import { projects } from "@/content/projects";
 
 /**
  * /sitemap.xml — every page in both languages, with hreflang alternates.
@@ -13,7 +12,6 @@ export default function sitemap(): MetadataRoute.Sitemap {
   const paths = [
     routes.home,
     routes.projects,
-    ...projects.map((project) => `${routes.projects}/${project.slug}`),
     routes.packages,
     routes.contact,
     routes.terms,

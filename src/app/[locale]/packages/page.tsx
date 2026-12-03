@@ -60,7 +60,10 @@ export default async function PackagesPage() {
             <li key={item.id} className={styles.item}>
               <Card tone={index % 2 === 0 ? "white" : "sand"} padding="lg" className={styles.card}>
                 <div className={styles.top}>
-                  <IconBadge icon={serviceById(item.service).icon} tone={index % 2 === 0 ? "soft" : "outline"} />
+                  <div className={styles.topRow}>
+                    <IconBadge icon={serviceById(item.service).icon} tone={index % 2 === 0 ? "soft" : "outline"} />
+                    {item.popular ? <span className={styles.popular}>{c.popular[locale]}</span> : null}
+                  </div>
                   <h2 id={titleId} className="t-h3">
                     {name}
                   </h2>
@@ -77,6 +80,17 @@ export default async function PackagesPage() {
                   {item.previousPrice ? (
                     <p className={styles.previous}>
                       {c.insteadOf[locale]} <s>{formatPrice(locale, item.previousPrice)}</s>
+                    </p>
+                  ) : null}
+                  {/* Annual price (yprice / ypreviousPrice), same presentation as the price above. */}
+                  <p className={`${styles.price} ${styles.yearly}`}>
+                    <span className={styles.from}>{c.yfrom[locale]}</span>
+                    {locale === "en" ? " " : null}
+                    <span className={styles.amount}>{formatPrice(locale, item.yprice)}</span>
+                  </p>
+                  {item.ypreviousPrice ? (
+                    <p className={styles.previous}>
+                      {c.yinsteadOf[locale]} <s>{formatPrice(locale, item.ypreviousPrice)}</s>
                     </p>
                   ) : null}
                 </div>

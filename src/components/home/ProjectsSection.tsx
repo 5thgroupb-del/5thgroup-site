@@ -1,4 +1,5 @@
 import type { Locale } from "@/i18n/config";
+import { getDictionary } from "@/i18n/dictionaries";
 import { homeSections, href, routes } from "@/config/navigation";
 import { homeContent } from "@/content/home";
 import { projects } from "@/content/projects";
@@ -34,7 +35,10 @@ export function ProjectsSection({ locale }: { locale: Locale }) {
           region: t.carouselLabel[locale],
           previous: t.previous[locale],
           next: t.next[locale],
-          viewProject: t.viewProject[locale],
+          pause: t.pause[locale],
+          play: t.play[locale],
+          visitWebsite: t.visitWebsite[locale],
+          newTab: getDictionary(locale).a11y.opensInNewTab,
         }}
       />
 

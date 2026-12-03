@@ -9,7 +9,7 @@ _Last updated: 2026-12-03 · Current state: Phase 8 complete (all phases impleme
 ## 2. Key requirements and constraints
 
 - Pages: Home, Projects (filter + dynamic detail pages), Packages, Contact, Terms, Privacy, and an Accessibility Statement (Phase 7, approved D-31: footer link; based only on implemented features; no WCAG/conformance/testing claims unless independently verified). "About" is a homepage section only.
-- Homepage order: Hero → Process → Projects carousel (10 random, drag/scroll, no autoplay) → Services (4 cards) → About → Contact → Footer.
+- Homepage order: Hero → Process → Projects carousel (10 random, drag/scroll, autoplay every 4 s, D-53) → Services (4 cards) → About → Contact → Footer.
 - Design: "Natural Premium / Modern Editorial". Palette: Ivory #F5F2EA, Sand #EAE5D9, Forest #244735, Sage #82977D, Olive #B2AD79, Charcoal #242722, Warm Gray #77786F (large/decorative only), **#64655D for small secondary text (approved D-1)**, Stone #D8D4C9, White. Fonts: Heebo (HE), DM Sans (EN).
 - Contact form: Resend via the server route `/api/contact` (Phase 6). **Never show success unless delivery actually succeeded.**
 - **Excluded**: any analytics or tracking, DB/CMS/auth, fabricated business facts, testimonials, clients, numbers, or domain.
@@ -40,7 +40,7 @@ _Last updated: 2026-12-03 · Current state: Phase 8 complete (all phases impleme
 **Phase 3 (approved 2026-12-03)**: real homepage at `src/app/[locale]/page.tsx`, sections in `src/components/home/`:
 - Hero: photo with an ivory wash, spec copy, CTAs to Contact and Projects, 4 feature cards (1 & 3 white, 2 & 4 forest); the photo is mirrored in English.
 - Process: horizontal timeline ≥1200px, vertical below.
-- Projects carousel: 10 random projects per session via sessionStorage; native scroll-snap, mouse drag, prev/next buttons; no autoplay.
+- Projects carousel: 10 random projects per session via sessionStorage; native scroll-snap, mouse drag, prev/next buttons; autoplay every 4 s with pauses and a pause/play button (D-53).
 - Services: 4 equal cards, white/sand, each with what/purpose/benefit.
 - About: image + text, honest one-person framing.
 - Contact: details and Call/WhatsApp buttons from `business.ts`, plus the **shared form** `src/components/contact/ContactForm.tsx` (the section itself moved to `src/components/contact/ContactSection.tsx` in Phase 6).

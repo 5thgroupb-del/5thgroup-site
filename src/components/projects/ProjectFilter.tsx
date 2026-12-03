@@ -2,14 +2,14 @@
 
 import { useRef, useSyncExternalStore } from "react";
 import type { Locale } from "@/i18n/config";
-import type { ServiceId } from "@/content/services";
+import type { ProjectCategory } from "@/content/projects";
 import { Button } from "@/components/ui/Button";
 import { ProjectCard, type ProjectCardData } from "./ProjectCard";
 import styles from "./ProjectFilter.module.css";
 
 type ProjectFilterProps = {
   items: ProjectCardData[];
-  categories: { id: ServiceId; label: string }[];
+  categories: { id: ProjectCategory; label: string }[];
   locale: Locale;
   contactHref: string;
   labels: {
@@ -18,7 +18,8 @@ type ProjectFilterProps = {
     countOne: string;
     countMany: string;
     list: string;
-    viewProject: string;
+    visitWebsite: string;
+    newTab: string;
     emptyTitle: string;
     emptyText: string;
     emptyShowAll: string;
@@ -27,8 +28,9 @@ type ProjectFilterProps = {
 };
 
 /* ----------------------------------------------------------------------------
- * The selected category lives in the URL (?type=store), so it survives going
- * to a project and back, and a filtered list can be shared. The server always
+ * The selected category lives in the URL (?type=store), so it survives a
+ * reload and a filtered list can be shared. Only categories that have projects
+ * are passed in (see the Projects page). The server always
  * renders "All"; the client applies the URL value right after hydration.
  * ------------------------------------------------------------------------- */
 const PARAM = "type";
@@ -45,7 +47,7 @@ function subscribe(listener: () => void) {
 
 const readParam = () => new URLSearchParams(window.location.search).get(PARAM);
 
-function writeParam(value: ServiceId | null) {
+function writeParam(value: ProjectCategory | null) {
   const url = new URL(window.location.href);
   if (value) url.searchParams.set(PARAM, value);
   else url.searchParams.delete(PARAM);
@@ -57,12 +59,12 @@ function writeParam(value: ServiceId | null) {
 export function ProjectFilter({ items, categories, locale, contactHref, labels }: ProjectFilterProps) {
   const param = useSyncExternalStore(subscribe, readParam, () => null);
   // Unknown values (e.g. a mistyped link) fall back to "All".
-  const active = categories.some((category) => category.id === param) ? (param as ServiceId) : null;
+  const active = categories.some((category) => category.id === param) ? (param as ProjectCategory) : null;
   const visible = active ? items.filter((item) => item.category === active) : items;
   const allButton = useRef<HTMLButtonElement>(null);
 
   const count = visible.length === 1 ? labels.countOne : labels.countMany.replace("{count}", String(visible.length));
-  const options: { id: ServiceId | null; label: string }[] = [{ id: null, label: labels.all }, ...categories];
+  const options: { id: ProjectCategory | null; label: string }[] = [{ id: null, label: labels.all }, ...categories];
 
   return (
     <>
@@ -93,8 +95,10 @@ export function ProjectFilter({ items, categories, locale, contactHref, labels }
               <ProjectCard
                 project={project}
                 locale={locale}
-                viewLabel={labels.viewProject}
+                viewLabel={labels.visitWebsite}
+                newTabLabel={labels.newTab}
                 headingLevel={2}
+                ratio="3 / 2"
                 sizes="(max-width: 767px) 100vw, (max-width: 1199px) 50vw, 384px"
               />
             </li>
