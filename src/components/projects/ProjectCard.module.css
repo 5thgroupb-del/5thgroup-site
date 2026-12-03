@@ -13,8 +13,16 @@
   -webkit-user-drag: none;
 }
 
+/* The image is the card's only surface, so it carries the shared card shadow. */
 .image {
   background: var(--color-bg-alt);
+  box-shadow: var(--shadow-card);
+  transition: box-shadow var(--duration-base) var(--ease-out);
+}
+
+.card:hover .image,
+.card:focus-visible .image {
+  box-shadow: var(--shadow-card-hover);
 }
 
 .body {

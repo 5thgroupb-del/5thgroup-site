@@ -12,14 +12,14 @@ type CardProps = {
   tone?: CardTone;
   /** Thin Light Stone border (default on light tones). */
   bordered?: boolean;
-  /** Subtle hover: border darkens, no lift/shadow. Use when the card is a link. */
+  /** Subtle hover: border darkens and the shadow deepens slightly (no lift). Use when the card is a link. */
   interactive?: boolean;
   padding?: "none" | "md" | "lg";
   as?: ElementType;
   className?: string;
 };
 
-/** Base card surface: 8px radius, hairline border, no heavy shadow. */
+/** Base card surface: 8px radius, hairline border, soft card shadow. */
 export function Card({
   children,
   tone = "white",

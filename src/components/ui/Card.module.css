@@ -2,9 +2,11 @@
   position: relative;
   border-radius: var(--radius-card);
   border: 1px solid transparent;
+  box-shadow: var(--shadow-card);
   transition:
     border-color var(--duration-base) var(--ease-out),
-    background-color var(--duration-base) var(--ease-out);
+    background-color var(--duration-base) var(--ease-out),
+    box-shadow var(--duration-base) var(--ease-out);
 }
 
 .bordered {
@@ -65,6 +67,7 @@
 /* ---- Interaction ---------------------------------------------------- */
 .interactive:hover {
   border-color: var(--palette-sage);
+  box-shadow: var(--shadow-card-hover);
 }
 
 .interactive:focus-within {
