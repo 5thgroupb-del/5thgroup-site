@@ -1,6 +1,6 @@
 # 5THGROUP — Project Decisions
 
-_Last updated: 2026-12-03 (end of Phase 6, awaiting approval). Source of truth: the "5THGROUP — Master Development Prompt" specification._
+_Last updated: 2026-12-03 (end of Phase 6, awaiting approval; handoff review). The specification is not stored in the repository; these documents summarize it. Source of truth: the "5THGROUP — Master Development Prompt" specification._
 
 Status legend: **Approved** = from the spec or confirmed by the user · **Proposed** = awaiting user approval.
 
@@ -87,7 +87,7 @@ With the above, technical decisions T1–T12 below are treated as **Approved**.
 | D-39 | **Package data** (`src/content/packages.ts`): `packages` (required: id, demo, service, name, description, price, included; optional: previousPrice, addOns) plus `currency` ("ILS") and the page labels (`packagesContent`). Prices are stored as plain numbers and formatted per language with `Intl.NumberFormat` (`he-IL` / `en-IL`), e.g. "‏2,400 ₪" in Hebrew and "₪2,400" in English. The card markup lives in the route file, because only this page uses it (D-32). |
 | D-40 | **Package CTAs**: the WhatsApp button uses the existing `package` template with the package name, opens in a new tab and has an accessible name "Message on WhatsApp: <package> (opens in a new tab)". The Contact button links to `/<locale>/contact` with the accessible name "Contact us: <package>", so the four cards' buttons are distinguishable for screen-reader users. Both accessible names start with the visible text. The Contact page does not receive the package name; that would need Phase 6 form changes and is not in the spec. |
 
-## 0g. Phase 6 decisions (implemented, awaiting Phase 6 approval)
+## 0g. Phase 6 decisions (implemented in commit `30d7da5`, awaiting Phase 6 approval)
 
 | # | Decision |
 |---|---|

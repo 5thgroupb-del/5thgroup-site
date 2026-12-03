@@ -1,6 +1,6 @@
 # 5THGROUP — Project Status
 
-_Last updated: 2026-12-03 (end of Phase 6)_
+_Last updated: 2026-12-03 (end of Phase 6; handoff review)_
 
 ## Current phase
 
@@ -10,7 +10,7 @@ Real email delivery is implemented but **not active**: it needs the Resend detai
 
 Git:
 - Local repository with no remote. Nothing has been pushed; pushing requires explicit approval.
-- Commits: `6148518` Phase 1, `9de5fc3` Phase 2, `5109245` Phase 3, `ba359c7` Phase 4, `20b5ba7` Phase 5, then the Phase 6 commit. Its hash is reported in the Phase 6 completion report and is visible with `git log`.
+- Commits: `6148518` Phase 1, `9de5fc3` Phase 2, `5109245` Phase 3, `ba359c7` Phase 4, `20b5ba7` Phase 5, `30d7da5` Phase 6. Working tree clean at handoff.
 
 ## Overall completion
 
@@ -88,6 +88,8 @@ The Phase 6 browser checks cover:
 - **Accessibility settings**: every option at maximum (with validation errors shown at 390px), no overflow at 390, 820 and 1440px.
 - No JS errors (the expected 503/500 network messages from the tests are excluded).
 
+Test tooling note: the headless-Chrome check scripts (`p3`–`p6`) live in the session's temporary scratchpad, **not in the repository** (per the minimal-testing rule). They are not available to a new session; the results above are the record.
+
 Issues found and fixed during Phase 6 (all in the test scripts, not the product):
 1. The honeypot check measured the input instead of its 1px clipped wrapper.
 2. After client-side navigation Next keeps the previous page hidden in the DOM, so the h1 check now counts visible headings only.
@@ -101,7 +103,7 @@ Not verified:
 
 ## In progress
 
-- None.
+- None. No code was changed after commit `30d7da5`; only this handoff review of the docs.
 
 ## Pending
 

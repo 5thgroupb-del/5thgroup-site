@@ -1,6 +1,6 @@
 # 5THGROUP — ChatGPT Handoff
 
-_Last updated: 2026-12-03 · Current state: Phase 6 complete, awaiting user approval before Phase 7_
+_Last updated: 2026-12-03 · Current state: Phase 6 complete (commit `30d7da5`), awaiting user approval before Phase 7_
 
 ## 1. Project overview
 
@@ -75,7 +75,7 @@ _Last updated: 2026-12-03 · Current state: Phase 6 complete, awaiting user appr
   - The card markup lives in the route file (single use, D-32).
 - **Data** `src/content/packages.ts` (D-39): 4 illustrative demo packages (one per service category), all `demo: true`; `currency` ("ILS"); prices as numbers, formatted with `Intl.NumberFormat`; labels in `packagesContent`.
 
-**Phase 6 (awaiting approval)**:
+**Phase 6 (commit `30d7da5`, awaiting approval)**:
 - **Contact page** `src/app/[locale]/contact/page.tsx` reuses `src/components/contact/ContactSection.tsx` with `level={1}` (h1 heading, h2 form title); the homepage uses level 2 (D-41). Text in `src/content/home.ts` (`contact`, incl. `pageDescription`).
 - **Delivery** `src/app/api/contact/route.ts` (D-42, D-43):
   - Validates, then sends a plain-text email via the Resend REST API with `fetch` (no `resend` package).
@@ -106,7 +106,9 @@ _Last updated: 2026-12-03 · Current state: Phase 6 complete, awaiting user appr
 
 See PROJECT_DECISIONS.md. Most relevant: T1–T12 (stack), D-1 (text shade, approved), D-10–D-20 (Phase 2 infrastructure), D-21–D-30 (Phase 3: images, hero, process, carousel randomness, demo projects, services, about, contact-form success rule, project 404s, `preload`), D-31 (Accessibility Statement in Phase 7), D-32 (lean architecture, standing rule), D-33–D-36 (Phase 4: detail template, URL-backed filter and empty state, shared card / type-only imports, demo detail content and gallery images), D-37–D-40 (Phase 5: visibly marked demo prices, packages layout, package data and price formatting, package CTAs), D-41–D-44 (Phase 6: Contact page reuses the section, Resend via fetch, no simulate mode, shared validation and spam prevention).
 
-Git: local only, no remote. Commits `6148518` (Phase 1), `9de5fc3` (Phase 2), `5109245` (Phase 3), `ba359c7` (Phase 4), `20b5ba7` (Phase 5), then the Phase 6 commit (see `git log`). Nothing has been pushed.
+Git: local only, no remote. Commits `6148518` (Phase 1), `9de5fc3` (Phase 2), `5109245` (Phase 3), `ba359c7` (Phase 4), `20b5ba7` (Phase 5), `30d7da5` (Phase 6). Working tree clean. Nothing has been pushed.
+
+Sources: the original "5THGROUP — Master Development Prompt" is **not stored in the repository**; sections 1–2 of PROJECT_DECISIONS.md summarize it, and its Phase 7 list is copied in section 10 below. The browser check scripts used for verification are not in the repository either (minimal-testing rule); section 7 records their results.
 
 ## 7. Verification actually performed
 
@@ -143,7 +145,7 @@ Git: local only, no remote. Commits `6148518` (Phase 1), `9de5fc3` (Phase 2), `5
 - Terms/Privacy are still placeholders (Phase 7). The Contact page does not know which package or project the visitor came from.
 - Opening a `?type=` link briefly shows All before the filter applies (static page). The language switcher does not keep `?type=`.
 - `/favicon.ico` 404 on 404 pages (harmless).
-- In progress: nothing.
+- In progress: nothing (handoff review only; no code changed after `30d7da5`).
 - Blockers for later phases:
   - Real delivery needs a Resend API key, the recipient inbox, and a sender on a Resend-verified domain (configuration only).
   - Launch needs the real business details, logo, projects and images.
@@ -166,7 +168,7 @@ After user approval: **Phase 7 — SEO, legal pages and final content** (spec li
 ```
 I'm building the 5THGROUP business website: Next.js 16.5 App Router (Cache Components enabled) + TypeScript + CSS Modules, bilingual Hebrew RTL (default, /he) and English LTR (/en). Work proceeds in approved phases (0–8); I approve each phase before the next. Hosting: Vercel. Email: Resend (Phase 6). Local git only — no pushing without my approval.
 
-Below are the three tracking documents (PROJECT_STATUS.md, PROJECT_DECISIONS.md, CHATGPT_HANDOFF.md). They are the source of truth for what is implemented, decided and next.
+Below are the three tracking documents (PROJECT_STATUS.md, PROJECT_DECISIONS.md, CHATGPT_HANDOFF.md). They are the source of truth for what is implemented, decided and next. The original Master Development Prompt is not in the repository; the documents summarize it (I may paste it separately).
 
 Rules:
 - Follow approved decisions and never change them silently.
@@ -175,6 +177,9 @@ Rules:
 - Minimal dependencies; minimal, purposeful testing.
 - The contact form must never show success unless delivery succeeded.
 - Accessibility settings change nothing until the visitor activates them.
+- Demo content (projects, packages, prices, images) stays clearly marked temporary; #64655D for small secondary text, #77786F only for large/decorative (D-1).
+- The Accessibility Statement (Phase 7) makes no WCAG, conformance or testing claims (D-31).
+- Each phase ends with: tsc, eslint, build and browser checks in HE/EN and responsive; update all three docs; a local commit; a report; then wait for my approval.
 - Documentation must reflect the actual, verified state.
 - Keep the architecture lean and proportional (D-32): no single-use components for trivial elements; no new abstractions, hooks, providers, utilities or libraries without a concrete need; keep content and configuration centralized; split files only when it clearly helps.
 
@@ -183,10 +188,12 @@ Code conventions:
 - Pages don't render <main>; the layout does.
 - Interface strings go in src/i18n/dictionaries (he.ts defines the shape; en.ts must match).
 - Page content goes in src/content/.
+- src/content/projects.ts keeps type-only imports (next.config.ts loads it); unknown project slugs get real 404s via a next.config.ts rewrite.
+- Contact form rules live in src/lib/contact.ts (shared by the form and /api/contact); Resend settings are server-only environment variables.
 
 Current state:
 - Phases 0–5 are approved.
-- Phase 6 (Contact page reusing the shared contact section and form; /api/contact sending through the Resend REST API with server-only environment variables; shared validation, honeypot and limits; success only when Resend accepted the email) is complete and committed locally. It is awaiting my approval. Real delivery is inactive until the Resend API key, recipient inbox and a verified sending address are set.
+- Phase 6 (commit 30d7da5; Contact page reusing the shared contact section and form; /api/contact sending through the Resend REST API with server-only environment variables; shared validation, honeypot and limits; success only when Resend accepted the email) is complete and committed locally. It is awaiting my approval. Real delivery is inactive until the Resend API key, recipient inbox and a verified sending address are set.
 - Nothing is in progress.
 
 Next, only after I approve Phase 6: Phase 7, SEO (metadata, sitemap, robots, canonical, hreflang, Open Graph, structured data), Terms of Use, Privacy Policy and the Accessibility Statement, and a final content/placeholder review — without inventing business or legal facts.
