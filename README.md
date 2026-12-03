@@ -3,7 +3,8 @@
 Bilingual (Hebrew RTL / English LTR) business website for 5THGROUP.
 Next.js 16 (App Router, Cache Components) · TypeScript · CSS Modules.
 
-> Development is in progress and proceeds in approved phases.
+> All development phases (0–8) are implemented. The site still runs on placeholder
+> business details and demo content; see "Before publication" below.
 > Current status: see [`docs/project-tracking/PROJECT_STATUS.md`](docs/project-tracking/PROJECT_STATUS.md).
 
 ## Run locally
@@ -42,7 +43,6 @@ Requires Node.js 20.9+ (developed on Node 26).
 | Accessibility panel behaviour / styles | `src/lib/accessibility.ts`, `src/styles/accessibility.css` |
 | Colors, typography, spacing, motion | `src/styles/tokens.css` |
 | Global base styles & utilities | `src/styles/globals.css` |
-
 | Page titles and meta descriptions (every page, both languages) | `src/content/seo.ts` |
 | Canonical / hreflang / Open Graph builder, homepage Schema.org data | `src/lib/seo.ts` |
 | Sitemap and robots rules | `src/app/sitemap.ts`, `src/app/robots.ts` |
@@ -54,7 +54,8 @@ Requires Node.js 20.9+ (developed on Node 26).
 Everything below is a placeholder or demo content and is marked as such in code:
 
 - `src/config/business.ts`: phone, WhatsApp number, email, address, social links; then set `isPlaceholder: false` (this also enables contact details in the Schema.org data).
-- `src/config/brand.ts` + `src/app/icon.svg`: final logo and favicon.
+- `src/config/brand.ts` + `src/app/icon.svg` + `src/app/favicon.ico`: final logo and favicon (both icon files are a placeholder "5" mark).
+- `public/images/og/default.jpg`: social-sharing image (currently a crop of the temporary hero photo).
 - `NEXT_PUBLIC_SITE_URL`: the confirmed production domain (enables indexing).
 - Resend variables: see "Contact form delivery" below.
 - `src/content/projects.ts`: 12 fictional demo projects (`demo: true`).
@@ -62,7 +63,7 @@ Everything below is a placeholder or demo content and is marked as such in code:
 - `src/config/images.ts`: all 23 images are temporary stock photos (`demo: true`; credits in `docs/IMAGE_CREDITS.md`).
 - `src/content/legal.ts`: complete every "[להשלמה: …]" / "[To be completed: …]", have the three documents reviewed, then set `legalContent.draft: false`.
 
-The contact form sends to `/api/contact`, which is added in Phase 6. Until then every submission shows the failure message. The form never shows success without a confirmed delivery.
+Until the Resend variables are set, every valid contact-form submission shows the failure message. The form never shows success without a confirmed delivery.
 
 ## Project structure
 
@@ -117,4 +118,19 @@ server-side validation with length limits, and plain-text email only.
 
 ## Deployment
 
-Planned host: Vercel. Not deployed yet.
+Planned host: Vercel. Not deployed yet, and the repository has no remote.
+
+To publish:
+
+1. Complete the "Before publication" list above. At minimum the site needs the
+   real business details; without them it shows placeholder phone and email.
+2. Push the repository to a Git host (GitHub) and import it in Vercel
+   (framework preset: Next.js; build command `npm run build`; no other settings needed).
+3. In Vercel → Project → Settings → Environment Variables, set:
+   - `NEXT_PUBLIC_SITE_URL` = the production domain, e.g. `https://www.your-domain.example`. **Until this is set, every page is `noindex` and robots.txt
+     blocks all crawling.** It is read at build time, so redeploy after changing it.
+   - `RESEND_API_KEY`, `CONTACT_TO_EMAIL`, `CONTACT_FROM_EMAIL` (see "Contact form delivery").
+4. Connect the domain in Vercel → Project → Settings → Domains, then redeploy.
+5. After deployment, check: `/robots.txt` allows crawling and lists the sitemap;
+   `/sitemap.xml` uses the real domain; send one test enquiry from `/he/contact` and
+   confirm it arrives; open a page in a social-preview debugger.

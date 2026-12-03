@@ -1,6 +1,6 @@
 # 5THGROUP — ChatGPT Handoff
 
-_Last updated: 2026-12-03 · Current state: Phase 7 complete, awaiting user approval before Phase 8_
+_Last updated: 2026-12-03 · Current state: Phase 8 complete (all phases implemented), awaiting user review. Not published._
 
 ## 1. Project overview
 
@@ -86,7 +86,7 @@ _Last updated: 2026-12-03 · Current state: Phase 7 complete, awaiting user appr
 - Setup steps: README → "Contact form delivery (Resend)" and `.env.example`.
 - **Real delivery is not active yet**: the Resend account/API key, recipient inbox and a verified sending domain/address are still needed.
 
-**Phase 7 (awaiting approval)**:
+**Phase 7 (approved 2026-12-03, commit `7120c6a`)**:
 - **SEO** (D-45–D-47):
   - Titles and descriptions for every page and language in `src/content/seo.ts`. Project pages use the name and summary.
   - `pageMetadata()` in `src/lib/seo.ts` adds canonical, hreflang (he-IL/en/x-default→he), Open Graph (1200×630 `public/images/og/default.jpg`) and a Twitter card.
@@ -100,16 +100,21 @@ _Last updated: 2026-12-03 · Current state: Phase 7 complete, awaiting user appr
   - Footer legal links: Terms, Privacy, Accessibility Statement.
 - **Cleanup** (D-49): `ComingSoon` and the unused dictionary keys removed; content reviewed in both languages; README "Before publication" checklist.
 
+**Phase 8 (awaiting review)**: a systematic review of the whole site. The one product issue it found was fixed:
+- **Problem:** 404 pages requested `/favicon.ico`, which returned 404.
+- **Fix:** `src/app/favicon.ico` generated from the placeholder mark (D-50). No other code changes (D-51).
+- **README:** stale text fixed and exact publishing steps added under "Deployment".
+
 ## 4. Not implemented
 
-- Phase 8 (final polish and critical QA). Not deployed.
+- Not deployed; no Git remote.
 - Real email delivery is configured but inactive until the Resend details exist.
 - Indexing is off until the production domain is set (by design, D-45).
 
 ## 5. Architecture and dependencies
 
 - Dependencies: `next` 16.5, `react` 19.3, `lucide-react` 1.86. Dev: `typescript`, `eslint`, `eslint-config-next`. No `resend` package (REST API via `fetch`, D-42).
-- 90 files under `src/` (components with their CSS Modules, routes, config, content, i18n, styles).
+- 91 files under `src/` (components with their CSS Modules, routes, config, content, i18n, styles).
 - `src/app/[locale]/` holds the routes; `src/app/api/contact/route.ts` is the form endpoint.
 - `src/components/{brand,layout,floating,motion,ui,home,contact,projects,legal}`
 - `src/config/` (site, business, brand, images, navigation, whatsapp)
@@ -120,9 +125,9 @@ _Last updated: 2026-12-03 · Current state: Phase 7 complete, awaiting user appr
 
 ## 6. Key decisions
 
-See PROJECT_DECISIONS.md. Most relevant: T1–T12 (stack), D-1 (text shade, approved), D-10–D-20 (Phase 2 infrastructure), D-21–D-30 (Phase 3: images, hero, process, carousel randomness, demo projects, services, about, contact-form success rule, project 404s, `preload`), D-31 (Accessibility Statement in Phase 7), D-32 (lean architecture, standing rule), D-33–D-36 (Phase 4: detail template, URL-backed filter and empty state, shared card / type-only imports, demo detail content and gallery images), D-37–D-40 (Phase 5: visibly marked demo prices, packages layout, package data and price formatting, package CTAs), D-41–D-44 (Phase 6: Contact page reuses the section, Resend via fetch, no simulate mode, shared validation and spam prevention), D-45–D-49 (Phase 7: no indexing until the domain is set, centralized SEO, homepage-only structured data without placeholders, draft legal pages and Accessibility Statement, cleanup).
+See PROJECT_DECISIONS.md. Most relevant: T1–T12 (stack), D-1 (text shade, approved), D-10–D-20 (Phase 2 infrastructure), D-21–D-30 (Phase 3: images, hero, process, carousel randomness, demo projects, services, about, contact-form success rule, project 404s, `preload`), D-31 (Accessibility Statement in Phase 7), D-32 (lean architecture, standing rule), D-33–D-36 (Phase 4: detail template, URL-backed filter and empty state, shared card / type-only imports, demo detail content and gallery images), D-37–D-40 (Phase 5: visibly marked demo prices, packages layout, package data and price formatting, package CTAs), D-41–D-44 (Phase 6: Contact page reuses the section, Resend via fetch, no simulate mode, shared validation and spam prevention), D-45–D-49 (Phase 7: no indexing until the domain is set, centralized SEO, homepage-only structured data without placeholders, draft legal pages and Accessibility Statement, cleanup), D-50–D-51 (Phase 8: `app/favicon.ico` for 404 pages; critical fixes only).
 
-Git: local only, no remote. Commits `6148518` (Phase 1), `9de5fc3` (Phase 2), `5109245` (Phase 3), `ba359c7` (Phase 4), `20b5ba7` (Phase 5), `30d7da5` (Phase 6), `4a7333e` (docs-only handoff review), then the Phase 7 commit (see `git log`). Nothing has been pushed.
+Git: local only, no remote. Commits `6148518` (Phase 1), `9de5fc3` (Phase 2), `5109245` (Phase 3), `ba359c7` (Phase 4), `20b5ba7` (Phase 5), `30d7da5` (Phase 6), `4a7333e` (docs-only handoff review), `7120c6a` (Phase 7), then the Phase 8 commit (see `git log`). Nothing has been pushed.
 
 Sources: the original "5THGROUP — Master Development Prompt" is **not stored in the repository**; sections 1–2 of PROJECT_DECISIONS.md summarize it, and its Phase 8 list is copied in section 10 below. The browser check scripts used for verification are not in the repository either (minimal-testing rule); section 7 records their results.
 
@@ -163,32 +168,41 @@ Sources: the original "5THGROUP — Master Development Prompt" is **not stored i
   - **Test B (`NEXT_PUBLIC_SITE_URL=https://example.com`, test build only):** robots allows crawling and lists the sitemap; pages indexable; **230/230**; regressions Phase 4 **61/61**, Phase 5 **84/84**, Phase 6 **51/51**.
   - Final build: Phase 3 **57/57**.
   - Screenshots reviewed.
-- Not verified: Google Rich Results / social preview debuggers (need a public URL), legal correctness of the drafts, a real successful email delivery (no credentials), real devices, Safari/Firefox, screen readers, real WhatsApp/phone, dev server, Vercel deployment.
+- Phase 8 (production build without a domain, the committed default):
+  - tsc, eslint and `next build` pass.
+  - The no-index safeguard is still active: every page `noindex`, robots `Disallow: /`.
+  - **Full-site crawl 271/271**, covering 13 pages × 2 languages × desktop and mobile:
+    - per page: no failed requests, no console errors, no overflow, one h1, skip link, no broken images, accessible names, no duplicate ids;
+    - across the site: all internal links resolve, external links well-formed, anchor targets exist;
+    - 404 pages: no failed assets, noindex;
+    - the skip link stays hidden until focused.
+  - Regressions: Phase 3 **57/57**, Phase 4 **61/61**, Phase 5 **84/84**, Phase 6 **51/51**, Phase 7 **230/230**. The Phase 3–6 suites were first corrected for an outdated selector and for the domain-dependent noindex.
+  - Dev server: key pages 200, 404s, and a form POST → 503 `not_configured`.
+  - Screenshots of all pages were reviewed.
+- Not verified: Google Rich Results / social preview debuggers (need a public URL), legal correctness of the drafts, a real successful email delivery (no credentials), real devices, Safari/Firefox, screen readers, real WhatsApp/phone, Vercel deployment.
 
 ## 8. Known issues / open questions
 
 - Real email delivery is inactive until `RESEND_API_KEY`, `CONTACT_TO_EMAIL` and `CONTACT_FROM_EMAIL` (verified domain) are set; until then every valid submission shows the failure state (intended; never a false success). No CAPTCHA or rate limiting (D-44).
-- All packages and prices (illustrative, visibly marked on the page), all 12 projects (fictional) and 22 images are temporary demo content.
+- All packages and prices (illustrative, visibly marked on the page), all 12 projects (fictional) and 23 images (including the share image) are temporary demo content. The logo, favicon files and share image are placeholders.
 - Legal pages are drafts (visible notice, 12 highlighted gaps per language) and need a qualified review. Nothing is indexable until the domain is set (D-45). The Contact page does not know which package or project the visitor came from.
 - Opening a `?type=` link briefly shows All before the filter applies (static page). The language switcher does not keep `?type=`.
-- `/favicon.ico` 404 on 404 pages (harmless).
-- In progress: nothing (handoff review only; no code changed after `30d7da5`).
-- Blockers for later phases:
-  - Real delivery needs a Resend API key, the recipient inbox, and a sender on a Resend-verified domain (configuration only).
-  - Launch needs the real business details, logo, projects and images.
+- On mobile, the floating WhatsApp and accessibility buttons can cover content edges while scrolling.
+- In progress: nothing.
 
-## 9. Remaining tasks
+## 9. Remaining tasks (launch prerequisites; external input, never invented)
 
-Phase 8 (see PROJECT_STATUS.md), then the README "Before publication" checklist (domain, business details, logo, Resend, real content, legal review).
+1. Production domain → `NEXT_PUBLIC_SITE_URL` (enables indexing).
+2. Real business details in `src/config/business.ts`, then `isPlaceholder: false`.
+3. Final logo (`src/config/brand.ts`, `public/brand/`) and favicon (`src/app/icon.svg`, `src/app/favicon.ico`).
+4. Resend: `RESEND_API_KEY`, `CONTACT_TO_EMAIL`, `CONTACT_FROM_EMAIL` on a verified domain.
+5. Real projects, packages, prices and images (or confirmation to keep specific stock images).
+6. Legal review of the three documents, gaps filled, then `legalContent.draft: false`.
+7. Approval to push and deploy; then follow README → "Deployment".
 
 ## 10. Exact next step
 
-After user approval: **Phase 8 — Final polish and critical QA** (spec list):
-- A focused final review of: visual consistency, responsive layouts, main navigation, RTL/LTR, the contact form, project filtering and detail pages, packages and WhatsApp links, accessibility controls, loading/success/failure/empty/disabled states, SEO essentials, broken assets and console errors, and the production build.
-- Fix critical problems only. No new design concepts and no unnecessary repeated testing.
-- Update README and guides, update all three tracking docs, and prepare the final ChatGPT handoff.
-- Final report: completed phases, features, important files and configuration locations, verification results, remaining placeholders, external services and credentials still required, known limitations, and exact instructions for continuing or publishing.
-- Commit locally, no push, and wait for approval.
+The user reviews Phase 8. After that, there is no further development phase. Remaining work is supplying the launch prerequisites (section 9) and publishing per README → "Deployment", only with explicit approval to push and deploy. Any new feature needs a new, explicitly approved scope.
 
 ## 11. Ready-to-copy prompt for a new ChatGPT conversation
 
@@ -220,11 +234,11 @@ Code conventions:
 - Page titles/descriptions live in src/content/seo.ts and every page builds metadata with pageMetadata() from src/lib/seo.ts; legal texts live in src/content/legal.ts.
 
 Current state:
-- Phases 0–6 are approved (real email delivery may stay inactive until the Resend details exist).
-- Phase 7 (SEO: centralized titles/descriptions, canonical, hreflang, Open Graph, sitemap, robots, homepage JSON-LD; nothing indexable until NEXT_PUBLIC_SITE_URL is set. Draft Terms, Privacy and Accessibility Statement with visible draft notices and highlighted missing facts; ComingSoon removed; content reviewed) is complete and committed locally. It is awaiting my approval.
-- Nothing is in progress.
+- Phases 0–7 are approved (real email delivery may stay inactive until the Resend details exist). Nothing is indexable until NEXT_PUBLIC_SITE_URL is set.
+- Phase 8 (final polish and critical QA) is complete and committed locally. Its only code change is src/app/favicon.ico, so 404 pages no longer request a missing favicon. It is awaiting my review.
+- Nothing is in progress. The site is not deployed and the repository has no remote.
 
-Next, only after I approve Phase 7: Phase 8, final polish and critical QA (fix critical problems only, no new design concepts), final docs and handoff, and a final report with remaining placeholders, required credentials and publishing instructions.
+Next: I supply the launch prerequisites (domain, business details, logo/favicon, Resend credentials, real projects/packages/prices/images, legal review). Then publish per README → "Deployment", only after I explicitly approve pushing and deploying. Any new feature needs a new scope that I approve.
 
 [paste the three documents here]
 ```

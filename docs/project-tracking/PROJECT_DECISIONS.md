@@ -1,6 +1,6 @@
 # 5THGROUP — Project Decisions
 
-_Last updated: 2026-12-03 (end of Phase 7, awaiting approval). The specification is not stored in the repository; these documents summarize it. Source of truth: the "5THGROUP — Master Development Prompt" specification._
+_Last updated: 2026-12-03 (end of Phase 8, awaiting review). The specification is not stored in the repository; these documents summarize it. Source of truth: the "5THGROUP — Master Development Prompt" specification._
 
 Status legend: **Approved** = from the spec or confirmed by the user · **Proposed** = awaiting user approval.
 
@@ -96,7 +96,7 @@ With the above, technical decisions T1–T12 below are treated as **Approved**.
 | D-43 | **No "simulate" mode.** T6 mentioned an optional `CONTACT_DEV_MODE=simulate`. It was **not implemented**, because a simulated success would show the visitor "sent" without delivery. Instead, while any of the three variables is missing, the route returns 503 `not_configured` and logs `[contact] NOT SENT — email delivery is not configured (missing: …)` on the server. The development configuration is documented in `.env.example` and README ("Contact form delivery"), including `onboarding@resend.dev` for a first test (Resend then delivers only to the Resend account's own address). Server logs never include the visitor's details. |
 | D-44 | **Validation and spam prevention.** The rules live in `src/lib/contact.ts` and are used by both the form and the route, so they cannot drift: name 2–100 characters on one line; phone 9–15 digits (spaces, dashes, brackets, "+" allowed, ≤30 characters); email optional but valid (≤254); message required (≤5000); reason must be one of the six options, otherwise ignored. Inputs carry matching `maxLength`. The route also rejects bodies over 20,000 characters (413), invalid JSON (400) and a filled **honeypot** (400 `rejected`). A filled honeypot is rejected honestly instead of faking success. No CAPTCHA and no rate limiting (no storage to count requests; would need a service): recorded as a known limitation. |
 
-## 0h. Phase 7 decisions (implemented, awaiting Phase 7 approval)
+## 0h. Phase 7 decisions (approved 2026-12-03, commit `7120c6a`)
 
 | # | Decision |
 |---|---|
@@ -105,6 +105,13 @@ With the above, technical decisions T1–T12 below are treated as **Approved**.
 | D-47 | **Structured data: homepage only.** A Schema.org `@graph` with `Organization` and `WebSite` (name, URL, description, language). `contactPoint` (phone/email), `logo` and `sameAs` are added automatically **only when real**: `business.isPlaceholder` false, `brandLogo.src` set, social links filled. No `LocalBusiness` (no address), and no schema for projects or packages (demo content). `<` is escaped in the JSON. |
 | D-48 | **Legal pages: Terms of Use, Privacy Policy, Accessibility Statement** (`/terms`, `/privacy`, `/accessibility`), all three linked in the footer's legal navigation.<br>• **Content:** in `src/content/legal.ts`. One shared component, `src/components/legal/LegalDocument.tsx`, has three uses (D-32).<br>• **Drafts:** they are drafts (`legalContent.draft: true`), and each page shows a visible notice that the text is an initial draft, not legally reviewed, not legal advice, and must be reviewed before publication (spec section 16).<br>• **Missing facts:** written as "[להשלמה: …]" / "[To be completed: …]" (12 per language) and highlighted on the page, e.g. legal entity and registration number, governing law, VAT, retention periods, hosting provider, accessibility contact person, last-updated date.<br>• **Business details:** come from `business.ts` via tokens, so they stay in sync.<br>• **The Privacy Policy describes only real behaviour:** the form fields and Resend delivery; WhatsApp hand-off; the `NEXT_LOCALE` cookie (1 year), accessibility settings in localStorage and the carousel order in sessionStorage; no analytics, ads or tracking; fonts and images self-hosted.<br>• **The Accessibility Statement follows D-31:** it lists only implemented features and the real panel options, states that no external professional accessibility review has been done and that not every screen reader or browser was tested, and makes no WCAG, conformance-level or legal-compliance claim. |
 | D-49 | **Cleanup.** `ComingSoon` was deleted, along with the now-unused dictionary keys `comingSoon`, `pages` and `meta`; every route is real. Stale "Phase N" source comments were updated. README gained a "Before publication — replace or confirm" checklist. |
+
+## 0i. Phase 8 decisions (implemented, awaiting review)
+
+| # | Decision |
+|---|---|
+| D-50 | **`app/favicon.ico` for 404 pages.** 404 pages do not get the `[locale]` layout's metadata, so they carry no icon link, and browsers fall back to requesting `/favicon.ico`. That request returned 404 and logged a console error. Fix: a `src/app/favicon.ico` (16/32/48 px) generated from the existing placeholder mark in `src/app/icon.svg` (Next.js file convention; no code). An explicit `icons` entry in the layout metadata was tried and reverted, because it did not reach 404 pages. Both icon files are placeholders and must be replaced together with the final logo. |
+| D-51 | **Phase 8 scope.** Only critical issues are fixed. The review found no other functional, visual, responsive, accessibility, SEO or content defect needing a code change. The known limitations (PROJECT_STATUS.md) are kept as documented rather than redesigned. |
 
 ---
 
@@ -193,3 +200,4 @@ With the above, technical decisions T1–T12 below are treated as **Approved**.
 | 2026-12-03 | Phase 4 approved (commit `ba359c7`); Phase 5 implemented (D-37–D-40) | User review |
 | 2026-12-03 | Phase 5 accepted (the user started Phase 6; commit `20b5ba7`); Phase 6 implemented (D-41–D-44). T7 changed: no `resend` package, the REST API is called with `fetch` (D-42). T6's optional simulate mode dropped (D-43) | User instruction / D-32 / never a false success |
 | 2026-12-03 | Phase 6 approved (commit `30d7da5`; delivery may stay inactive until credentials exist); Phase 7 implemented (D-45–D-49) | User review |
+| 2026-12-03 | Phase 7 approved (commit `7120c6a`); Phase 8 implemented (D-50, D-51) | User review |
