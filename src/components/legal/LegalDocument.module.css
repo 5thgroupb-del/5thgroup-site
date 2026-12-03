@@ -1,0 +1,69 @@
+.article {
+  max-inline-size: 760px;
+}
+
+.updated {
+  margin-block: calc(-1 * var(--space-3)) var(--space-5);
+  font-size: var(--text-caption);
+  color: var(--color-text-muted);
+}
+
+.notice {
+  display: flex;
+  align-items: flex-start;
+  gap: var(--space-3);
+  margin-block-end: var(--space-7);
+  padding: var(--space-4) var(--space-5);
+  border: var(--border-hairline);
+  border-inline-start: 3px solid var(--color-brand);
+  border-radius: var(--radius-card);
+  background: var(--color-surface);
+  font-size: var(--text-caption);
+  line-height: 1.6;
+}
+
+.notice svg {
+  flex-shrink: 0;
+  margin-block-start: 0.15em;
+  color: var(--color-brand);
+}
+
+.section {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+  padding-block: var(--space-6);
+  border-block-start: var(--border-hairline);
+}
+
+.section p,
+.list li {
+  line-height: 1.75;
+  overflow-wrap: anywhere;
+}
+
+.section a {
+  color: var(--color-brand);
+  text-decoration: underline;
+  text-underline-offset: 0.2em;
+}
+
+.list.list {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+  padding-inline-start: var(--space-5);
+  list-style: disc;
+}
+
+.list li::marker {
+  color: var(--color-brand);
+}
+
+/* Missing facts ("[To be completed: …]") stay visibly marked until replaced. */
+.placeholder {
+  padding: 0 0.25em;
+  border-radius: 3px;
+  background: var(--palette-olive);
+  color: var(--palette-charcoal);
+}

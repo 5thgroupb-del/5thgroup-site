@@ -453,12 +453,6 @@ export const getProject = (slug: string) => projects.find((project) => project.s
  *  Projects page + project detail page labels (Hebrew + English)
  * ========================================================================= */
 export const projectsContent = {
-  meta: {
-    description: {
-      he: "פרויקטים לדוגמה של 5THGROUP: דפי נחיתה, אתרי תדמית, חנויות אונליין ופתרונות דיגיטליים מותאמים.",
-      en: "Example projects by 5THGROUP: landing pages, business websites, online stores and custom digital solutions.",
-    },
-  },
   page: {
     eyebrow: { he: "עבודות", en: "Work" },
     title: { he: "פרויקטים", en: "Projects" },

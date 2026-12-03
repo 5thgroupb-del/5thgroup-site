@@ -7,6 +7,8 @@ import { href, routes } from "@/config/navigation";
 import { whatsappUrl } from "@/config/whatsapp";
 import { currency, packages, packagesContent } from "@/content/packages";
 import { serviceById } from "@/content/services";
+import { seo } from "@/content/seo";
+import { pageMetadata } from "@/lib/seo";
 import { Section } from "@/components/layout/Section";
 import { SectionHeading } from "@/components/layout/SectionHeading";
 import { Button } from "@/components/ui/Button";
@@ -22,10 +24,7 @@ import styles from "./page.module.css";
 
 export async function generateMetadata(): Promise<Metadata> {
   const locale = await getLocale();
-  return {
-    title: packagesContent.page.title[locale],
-    description: packagesContent.meta.description[locale],
-  };
+  return pageMetadata({ locale, path: routes.packages, title: seo.packages.title[locale], description: seo.packages.description[locale] });
 }
 
 function formatPrice(locale: Locale, amount: number, signed = false) {

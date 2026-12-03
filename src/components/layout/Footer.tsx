@@ -141,6 +141,11 @@ export async function Footer({ locale, dict }: FooterProps) {
                   {t.privacy}
                 </Link>
               </li>
+              <li>
+                <Link href={href(locale, routes.accessibility)} className={styles.link}>
+                  {t.accessibility}
+                </Link>
+              </li>
             </ul>
           </nav>
         </div>

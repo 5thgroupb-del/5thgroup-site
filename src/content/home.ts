@@ -28,13 +28,6 @@ type FeatureCard = { icon: LucideIcon; title: Localized; text: Localized };
 type ProcessStep = { icon: LucideIcon; title: Localized; text: Localized };
 
 export const homeContent = {
-  meta: {
-    title: {
-      he: "5THGROUP — עיצוב ופיתוח אתרים לעסקים",
-      en: "5THGROUP — Website Design & Development for Businesses",
-    },
-  },
-
   hero: {
     eyebrow: { he: "Creative Technology", en: "Creative Technology" },
     title: {
@@ -172,10 +165,5 @@ export const homeContent = {
     call: { he: "התקשרו עכשיו", en: "Call now" },
     whatsapp: { he: "כתבו בוואטסאפ", en: "Message on WhatsApp" },
     formTitle: { he: "שליחת פנייה", en: "Send an enquiry" },
-    /** Contact page meta description (the page reuses this section's text). */
-    pageDescription: {
-      he: "צרו קשר עם 5THGROUP: טלפון, אימייל, וואטסאפ או טופס פנייה, לגבי אתר, חנות או פתרון דיגיטלי לעסק.",
-      en: "Contact 5THGROUP by phone, email, WhatsApp or the enquiry form about a website, store or digital solution for your business.",
-    },
   },
 };

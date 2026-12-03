@@ -6,7 +6,7 @@ import type { Localized } from "@/i18n/config";
  * ============================================================================
  *  SERVICES — the four service categories
  * ============================================================================
- *  Used by the homepage Services section, the footer, and (Phase 4) the
+ *  Used by the homepage Services section, the footer, and the
  *  project filter. The ids double as project categories.
  *
  *  Each card answers three questions in plain language:

@@ -9,6 +9,7 @@ import { href, routes } from "@/config/navigation";
 import { whatsappUrl } from "@/config/whatsapp";
 import { getProject, projects, projectsContent } from "@/content/projects";
 import { serviceById } from "@/content/services";
+import { pageMetadata } from "@/lib/seo";
 import { Section } from "@/components/layout/Section";
 import { Button } from "@/components/ui/Button";
 import { Card } from "@/components/ui/Card";
@@ -29,7 +30,9 @@ export function generateStaticParams() {
 export async function generateMetadata({ params }: PageProps<"/[locale]/projects/[slug]">): Promise<Metadata> {
   const [locale, { slug }] = await Promise.all([getLocale(), params]);
   const project = getProject(slug);
-  return project ? { title: project.name[locale], description: project.summary[locale] } : {};
+  return project
+    ? pageMetadata({ locale, path: `${routes.projects}/${slug}`, title: project.name[locale], description: project.summary[locale] })
+    : {};
 }
 
 export default async function ProjectPage({ params }: PageProps<"/[locale]/projects/[slug]">) {

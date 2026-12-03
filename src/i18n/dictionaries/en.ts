@@ -2,10 +2,6 @@ import type { Dictionary } from "./he";
 
 /** English interface strings. Must match the shape of he.ts exactly. */
 export const en: Dictionary = {
-  meta: {
-    siteDescription: "5THGROUP — website design, development and digital solutions for small and medium-sized businesses.",
-  },
-
   a11y: {
     skipToContent: "Skip to main content",
     homeLink: "5THGROUP — home page",
@@ -48,6 +44,7 @@ export const en: Dictionary = {
     rights: "All rights reserved.",
     terms: "Terms of Use",
     privacy: "Privacy Policy",
+    accessibility: "Accessibility Statement",
     legalNav: "Legal links",
   },
 
@@ -117,19 +114,5 @@ export const en: Dictionary = {
       title: "We couldn't send your enquiry.",
       text: "Your details are still in the form. You can try again, or contact us by phone or WhatsApp.",
     },
-  },
-
-  comingSoon: {
-    eyebrow: "In progress",
-    text: "This page is being built and will be available soon.",
-    back: "Back to home",
-  },
-
-  pages: {
-    projects: "Projects",
-    packages: "Packages & Pricing",
-    contact: "Contact",
-    terms: "Terms of Use",
-    privacy: "Privacy Policy",
   },
 };

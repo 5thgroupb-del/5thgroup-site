@@ -5,12 +5,13 @@ Each entry mirrors the `credit` field in `src/config/images.ts`.
 
 - Source: Unsplash. Each photo page was checked (2026-12-02 for Phase 3, 2026-12-03 for the Phase 4 gallery images) and states "Free to use under the Unsplash License"; none is an Unsplash+ (paid) image.
 - The Unsplash License allows free commercial use without attribution. Credits are recorded here anyway.
-- Files were downloaded from the Unsplash CDN, resized (max 1400px on the long side; hero 2400px) and converted to WebP. Next.js serves AVIF/WebP variants at the needed sizes.
+- Files were downloaded from the Unsplash CDN, resized (max 1400px on the long side; hero 2400px) and converted to WebP (the Open Graph image is a JPG, which social networks support best). Next.js serves AVIF/WebP variants at the needed sizes.
 - Project images illustrate **fictional demo projects**. They do not show real clients or real work by 5THGROUP.
 
 | Key | File | Author | Source | License | Status |
 |---|---|---|---|---|---|
 | `hero` | `public/images/hero/architecture.webp` | Kimon Maritz | https://unsplash.com/photos/worms-eye-view-photography-of-concrete-building-mQiZnKwGXW0 | Unsplash License | Temporary demo |
+| `ogDefault` | `public/images/og/default.jpg` (1200×630 JPG crop of the hero photo, social-sharing image) | Kimon Maritz | https://unsplash.com/photos/worms-eye-view-photography-of-concrete-building-mQiZnKwGXW0 | Unsplash License | Temporary demo |
 | `about` | `public/images/about/workspace.webp` | Kari Shea | https://unsplash.com/photos/macbook-pro-on-top-of-brown-table-1SAnrIxw5OY | Unsplash License | Temporary demo |
 | `projectCafe` | `public/images/projects/cafe.webp` | Keghan Crossland | https://unsplash.com/photos/modern-coffee-shop-interior-with-curved-counter-ZZxmc66SjfM | Unsplash License | Temporary demo |
 | `projectBakery` | `public/images/projects/bakery.webp` | Yeh Xintong | https://unsplash.com/photos/breads-in-display-shelf-go3DT3PpIw4 | Unsplash License | Temporary demo |

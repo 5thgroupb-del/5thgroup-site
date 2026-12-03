@@ -52,6 +52,15 @@ export const images = {
     demo: true,
     credit: unsplash("Kimon Maritz", "worms-eye-view-photography-of-concrete-building-mQiZnKwGXW0"),
   },
+  /** Default social-sharing (Open Graph) image: a 1200×630 JPG crop of the hero photo. */
+  ogDefault: {
+    src: "/images/og/default.jpg",
+    width: 1200,
+    height: 630,
+    alt: { he: "5THGROUP — מבנה אדריכלי לבן ומעוגל באור יום", en: "5THGROUP — white curved modern architecture in daylight" },
+    demo: true,
+    credit: unsplash("Kimon Maritz", "worms-eye-view-photography-of-concrete-building-mQiZnKwGXW0"),
+  },
   about: {
     src: "/images/about/workspace.webp",
     width: 1600,
@@ -157,7 +166,7 @@ export const images = {
     credit: unsplash("Nafinia Putra", "black-kitchen-appliance-on-kitchen-island-with-pendant-lights-Kwdp-0pok-I"),
   },
 
-  /* ---- Project galleries (Phase 4; license checked 2026-12-03) ---------- */
+  /* ---- Project galleries (license checked 2026-12-03) ------------------- */
   galleryCafeCup: {
     src: "/images/projects/gallery/cafe-cup.webp",
     width: 1051,

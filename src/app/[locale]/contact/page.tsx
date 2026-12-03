@@ -1,7 +1,9 @@
 import type { Metadata } from "next";
 import { getDictionary } from "@/i18n/dictionaries";
 import { getLocale } from "@/i18n/server";
-import { homeContent } from "@/content/home";
+import { routes } from "@/config/navigation";
+import { seo } from "@/content/seo";
+import { pageMetadata } from "@/lib/seo";
 import { ContactSection } from "@/components/contact/ContactSection";
 
 /*
@@ -11,10 +13,7 @@ import { ContactSection } from "@/components/contact/ContactSection";
 
 export async function generateMetadata(): Promise<Metadata> {
   const locale = await getLocale();
-  return {
-    title: getDictionary(locale).pages.contact,
-    description: homeContent.contact.pageDescription[locale],
-  };
+  return pageMetadata({ locale, path: routes.contact, title: seo.contact.title[locale], description: seo.contact.description[locale] });
 }
 
 export default async function ContactPage() {

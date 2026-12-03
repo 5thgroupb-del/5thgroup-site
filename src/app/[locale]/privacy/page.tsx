@@ -1,16 +1,16 @@
-// TEMPORARY placeholder route — real page built in a later phase.
 import type { Metadata } from "next";
-import { getDictionary } from "@/i18n/dictionaries";
 import { getLocale } from "@/i18n/server";
-import { ComingSoon } from "@/components/layout/ComingSoon";
+import { routes } from "@/config/navigation";
+import { privacy } from "@/content/legal";
+import { seo } from "@/content/seo";
+import { pageMetadata } from "@/lib/seo";
+import { LegalDocument } from "@/components/legal/LegalDocument";
 
 export async function generateMetadata(): Promise<Metadata> {
-  const dict = getDictionary(await getLocale());
-  return { title: dict.pages.privacy, robots: { index: false, follow: true } };
+  const locale = await getLocale();
+  return pageMetadata({ locale, path: routes.privacy, title: seo.privacy.title[locale], description: seo.privacy.description[locale] });
 }
 
-export default async function Page() {
-  const locale = await getLocale();
-  const dict = getDictionary(locale);
-  return <ComingSoon locale={locale} dict={dict} title={dict.pages.privacy} />;
+export default async function PrivacyPage() {
+  return <LegalDocument doc={privacy} locale={await getLocale()} />;
 }

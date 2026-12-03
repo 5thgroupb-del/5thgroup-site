@@ -1,7 +1,8 @@
 import type { Metadata } from "next";
 import { getDictionary } from "@/i18n/dictionaries";
 import { getLocale } from "@/i18n/server";
-import { homeContent } from "@/content/home";
+import { seo } from "@/content/seo";
+import { homeJsonLd, pageMetadata } from "@/lib/seo";
 import { Hero } from "@/components/home/Hero";
 import { Process } from "@/components/home/Process";
 import { ProjectsSection } from "@/components/home/ProjectsSection";
@@ -9,13 +10,15 @@ import { Services } from "@/components/home/Services";
 import { About } from "@/components/home/About";
 import { ContactSection } from "@/components/contact/ContactSection";
 
-// Full per-page SEO (canonical, hreflang, Open Graph, schema) is added in Phase 7.
 export async function generateMetadata(): Promise<Metadata> {
   const locale = await getLocale();
-  return {
-    title: { absolute: homeContent.meta.title[locale] },
-    description: getDictionary(locale).meta.siteDescription,
-  };
+  return pageMetadata({
+    locale,
+    path: "",
+    title: seo.home.title[locale],
+    description: seo.home.description[locale],
+    absoluteTitle: true,
+  });
 }
 
 /** Homepage — section order fixed by the specification. Footer comes from the layout. */
@@ -25,6 +28,7 @@ export default async function HomePage() {
 
   return (
     <>
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: homeJsonLd(locale, seo.home.description[locale]) }} />
       <Hero locale={locale} />
       <Process locale={locale} />
       <ProjectsSection locale={locale} />

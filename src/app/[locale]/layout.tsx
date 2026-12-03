@@ -4,6 +4,7 @@ import { localeDirection, locales } from "@/i18n/config";
 import { getDictionary } from "@/i18n/dictionaries";
 import { getLocale } from "@/i18n/server";
 import { siteConfig } from "@/config/site";
+import { seo } from "@/content/seo";
 import { prePaintScript } from "@/lib/accessibility";
 import { Header } from "@/components/layout/Header";
 import { Footer } from "@/components/layout/Footer";
@@ -28,13 +29,17 @@ export function generateStaticParams() {
   return locales.map((locale) => ({ locale }));
 }
 
-// Full per-page / per-language SEO metadata is added in Phase 7.
+// Site-wide defaults. Each page adds its own title, description, canonical,
+// hreflang and Open Graph via pageMetadata() (src/lib/seo.ts).
 export async function generateMetadata(): Promise<Metadata> {
   const locale = await getLocale();
   return {
     metadataBase: new URL(siteConfig.url),
     title: { default: siteConfig.name, template: `%s | ${siteConfig.name}` },
-    description: getDictionary(locale).meta.siteDescription,
+    description: seo.home.description[locale],
+    // Until the production domain is confirmed (NEXT_PUBLIC_SITE_URL), canonical and
+    // hreflang URLs would point to a placeholder host, so nothing may be indexed.
+    robots: siteConfig.isDomainPlaceholder ? { index: false, follow: false } : undefined,
   };
 }
 

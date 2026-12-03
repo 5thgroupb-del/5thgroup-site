@@ -1,6 +1,6 @@
 # 5THGROUP — ChatGPT Handoff
 
-_Last updated: 2026-12-03 · Current state: Phase 6 complete (commit `30d7da5`), awaiting user approval before Phase 7_
+_Last updated: 2026-12-03 · Current state: Phase 7 complete, awaiting user approval before Phase 8_
 
 ## 1. Project overview
 
@@ -28,7 +28,7 @@ _Last updated: 2026-12-03 · Current state: Phase 6 complete (commit `30d7da5`),
 
 **Phase 2 (approved)**:
 - Typed dictionaries `src/i18n/dictionaries/{he,en}.ts` (en must match the he shape).
-- Routes: `/he`, `/en` + `/projects`, `/packages`, `/contact`, `/terms`, `/privacy` (placeholders using `ComingSoon`; Projects replaced in Phase 4, Packages in Phase 5, Contact in Phase 6; Terms and Privacy are still placeholders). Paths live in `src/config/navigation.ts`.
+- Routes: `/he`, `/en` + `/projects`, `/packages`, `/contact`, `/terms`, `/privacy` (placeholders at first; all replaced by real pages in Phases 4–7, `ComingSoon` deleted; `/accessibility` added in Phase 7). Paths live in `src/config/navigation.ts`.
 - Layout `src/app/[locale]/layout.tsx`: skip link, Header, `<main id="main">`, Footer, floating WhatsApp, accessibility panel, pre-paint script.
 - Header: sticky floating bar, transparent → solid on scroll (no size change), active underline, hamburger below 1200px (focus trap, Escape, scroll lock), CTA → Contact.
 - Language switcher: same path in the other language, keeps `#anchor`, `NEXT_LOCALE` cookie; `/` redirects to the remembered language (default `/he`).
@@ -75,7 +75,7 @@ _Last updated: 2026-12-03 · Current state: Phase 6 complete (commit `30d7da5`),
   - The card markup lives in the route file (single use, D-32).
 - **Data** `src/content/packages.ts` (D-39): 4 illustrative demo packages (one per service category), all `demo: true`; `currency` ("ILS"); prices as numbers, formatted with `Intl.NumberFormat`; labels in `packagesContent`.
 
-**Phase 6 (commit `30d7da5`, awaiting approval)**:
+**Phase 6 (approved 2026-12-03, commit `30d7da5`)**:
 - **Contact page** `src/app/[locale]/contact/page.tsx` reuses `src/components/contact/ContactSection.tsx` with `level={1}` (h1 heading, h2 form title); the homepage uses level 2 (D-41). Text in `src/content/home.ts` (`contact`, incl. `pageDescription`).
 - **Delivery** `src/app/api/contact/route.ts` (D-42, D-43):
   - Validates, then sends a plain-text email via the Resend REST API with `fetch` (no `resend` package).
@@ -86,29 +86,45 @@ _Last updated: 2026-12-03 · Current state: Phase 6 complete (commit `30d7da5`),
 - Setup steps: README → "Contact form delivery (Resend)" and `.env.example`.
 - **Real delivery is not active yet**: the Resend account/API key, recipient inbox and a verified sending domain/address are still needed.
 
+**Phase 7 (awaiting approval)**:
+- **SEO** (D-45–D-47):
+  - Titles and descriptions for every page and language in `src/content/seo.ts`. Project pages use the name and summary.
+  - `pageMetadata()` in `src/lib/seo.ts` adds canonical, hreflang (he-IL/en/x-default→he), Open Graph (1200×630 `public/images/og/default.jpg`) and a Twitter card.
+  - `src/app/sitemap.ts` (38 URLs, hreflang, no fake dates) and `src/app/robots.ts`.
+  - **Until `NEXT_PUBLIC_SITE_URL` is set: every page noindex + robots `Disallow: /`.**
+  - Homepage JSON-LD (Organization + WebSite) with contact, logo and socials only when real.
+- **Legal pages** (D-48): `/terms`, `/privacy`, `/accessibility`.
+  - Content in `src/content/legal.ts`, rendered by `src/components/legal/LegalDocument.tsx`.
+  - Visible draft notice while `legalContent.draft` is true; missing facts highlighted as "[To be completed: …]".
+  - Privacy describes only real behaviour. The Accessibility Statement follows D-31.
+  - Footer legal links: Terms, Privacy, Accessibility Statement.
+- **Cleanup** (D-49): `ComingSoon` and the unused dictionary keys removed; content reviewed in both languages; README "Before publication" checklist.
+
 ## 4. Not implemented
 
+- Phase 8 (final polish and critical QA). Not deployed.
 - Real email delivery is configured but inactive until the Resend details exist.
-- SEO files, legal pages and the Accessibility Statement (7), final QA (8). Not deployed.
+- Indexing is off until the production domain is set (by design, D-45).
 
 ## 5. Architecture and dependencies
 
 - Dependencies: `next` 16.5, `react` 19.3, `lucide-react` 1.86. Dev: `typescript`, `eslint`, `eslint-config-next`. No `resend` package (REST API via `fetch`, D-42).
-- 83 files under `src/` (components with their CSS Modules, routes, config, content, i18n, styles).
+- 90 files under `src/` (components with their CSS Modules, routes, config, content, i18n, styles).
 - `src/app/[locale]/` holds the routes; `src/app/api/contact/route.ts` is the form endpoint.
-- `src/components/{brand,layout,floating,motion,ui,home,contact,projects}`
+- `src/components/{brand,layout,floating,motion,ui,home,contact,projects,legal}`
 - `src/config/` (site, business, brand, images, navigation, whatsapp)
-- `src/content/` (home, services, projects, packages)
-- `src/i18n/` (config, server, dictionaries) · `src/lib/` (accessibility, contact rules) · `src/styles/`.
+- `src/content/` (home, services, projects, packages, seo, legal)
+- `src/i18n/` (config, server, dictionaries) · `src/lib/` (accessibility, contact rules, seo) · `src/styles/`.
+- `src/app/sitemap.ts`, `src/app/robots.ts`; page metadata always via `pageMetadata()`.
 - **Rules for new code**: every page/layout gets the locale via `getLocale()` (`src/i18n/server.ts`); pages must not render `<main>`; use `useId` for form field ids (Next keeps hidden routes in the DOM with Activity); avoid raw `new Date()`/`Math.random()` during server prerender (use `"use cache"` or client-only code); with Cache Components a `notFound()` after awaiting dynamic params streams a 200, so return real 404s by checking before render (rewrite, D-29); `<Image>` uses `preload`, not the deprecated `priority`; the global `ul[role="list"]` reset sets `padding: 0`, so list padding in modules needs higher specificity; `src/content/projects.ts` must keep type-only imports (`next.config.ts` loads it, D-35).
 
 ## 6. Key decisions
 
-See PROJECT_DECISIONS.md. Most relevant: T1–T12 (stack), D-1 (text shade, approved), D-10–D-20 (Phase 2 infrastructure), D-21–D-30 (Phase 3: images, hero, process, carousel randomness, demo projects, services, about, contact-form success rule, project 404s, `preload`), D-31 (Accessibility Statement in Phase 7), D-32 (lean architecture, standing rule), D-33–D-36 (Phase 4: detail template, URL-backed filter and empty state, shared card / type-only imports, demo detail content and gallery images), D-37–D-40 (Phase 5: visibly marked demo prices, packages layout, package data and price formatting, package CTAs), D-41–D-44 (Phase 6: Contact page reuses the section, Resend via fetch, no simulate mode, shared validation and spam prevention).
+See PROJECT_DECISIONS.md. Most relevant: T1–T12 (stack), D-1 (text shade, approved), D-10–D-20 (Phase 2 infrastructure), D-21–D-30 (Phase 3: images, hero, process, carousel randomness, demo projects, services, about, contact-form success rule, project 404s, `preload`), D-31 (Accessibility Statement in Phase 7), D-32 (lean architecture, standing rule), D-33–D-36 (Phase 4: detail template, URL-backed filter and empty state, shared card / type-only imports, demo detail content and gallery images), D-37–D-40 (Phase 5: visibly marked demo prices, packages layout, package data and price formatting, package CTAs), D-41–D-44 (Phase 6: Contact page reuses the section, Resend via fetch, no simulate mode, shared validation and spam prevention), D-45–D-49 (Phase 7: no indexing until the domain is set, centralized SEO, homepage-only structured data without placeholders, draft legal pages and Accessibility Statement, cleanup).
 
-Git: local only, no remote. Commits `6148518` (Phase 1), `9de5fc3` (Phase 2), `5109245` (Phase 3), `ba359c7` (Phase 4), `20b5ba7` (Phase 5), `30d7da5` (Phase 6). Working tree clean. Nothing has been pushed.
+Git: local only, no remote. Commits `6148518` (Phase 1), `9de5fc3` (Phase 2), `5109245` (Phase 3), `ba359c7` (Phase 4), `20b5ba7` (Phase 5), `30d7da5` (Phase 6), `4a7333e` (docs-only handoff review), then the Phase 7 commit (see `git log`). Nothing has been pushed.
 
-Sources: the original "5THGROUP — Master Development Prompt" is **not stored in the repository**; sections 1–2 of PROJECT_DECISIONS.md summarize it, and its Phase 7 list is copied in section 10 below. The browser check scripts used for verification are not in the repository either (minimal-testing rule); section 7 records their results.
+Sources: the original "5THGROUP — Master Development Prompt" is **not stored in the repository**; sections 1–2 of PROJECT_DECISIONS.md summarize it, and its Phase 8 list is copied in section 10 below. The browser check scripts used for verification are not in the repository either (minimal-testing rule); section 7 records their results.
 
 ## 7. Verification actually performed
 
@@ -136,13 +152,24 @@ Sources: the original "5THGROUP — Master Development Prompt" is **not stored i
   - **51/51** headless-Chrome checks: page structure, contact links, fields, honeypot, validation and focus, failure from the real route with input kept, mocked success/loading/duplicate prevention/failure variants/retry, reset, keyboard order, navigation, tablet/mobile, accessibility options at maximum; no JS errors.
   - Regressions: Phase 3 **57/57**, Phase 4 **61/61**, Phase 5 **84/84**.
   - Screenshots reviewed.
-- Not verified: a real successful email delivery (no credentials), real devices, Safari/Firefox, screen readers, real WhatsApp/phone, dev server, Vercel deployment.
+- Phase 7:
+  - tsc, eslint and `next build` pass. HTTP: robots.txt and sitemap.xml 200; legal pages 200 in both languages; their sub-paths 404.
+  - **Test A (no domain, committed default):** robots `Disallow: /`, all pages noindex, sitemap 38 URLs; **230/230** headless-Chrome checks:
+    - per page and language: title, description, one h1, lang/dir, self canonical, hreflang, Open Graph and Twitter, robots, alt attributes, no leftover dev text, no untranslated Hebrew sentences;
+    - all 18 titles and 18 descriptions unique;
+    - JSON-LD valid and placeholder-free;
+    - legal pages: structure, draft notice, highlighted gaps, tokens and links, no compliance claims, real panel options and limitations;
+    - footer links and language switch; no overflow at 390/820/1440 incl. accessibility options at maximum.
+  - **Test B (`NEXT_PUBLIC_SITE_URL=https://example.com`, test build only):** robots allows crawling and lists the sitemap; pages indexable; **230/230**; regressions Phase 4 **61/61**, Phase 5 **84/84**, Phase 6 **51/51**.
+  - Final build: Phase 3 **57/57**.
+  - Screenshots reviewed.
+- Not verified: Google Rich Results / social preview debuggers (need a public URL), legal correctness of the drafts, a real successful email delivery (no credentials), real devices, Safari/Firefox, screen readers, real WhatsApp/phone, dev server, Vercel deployment.
 
 ## 8. Known issues / open questions
 
 - Real email delivery is inactive until `RESEND_API_KEY`, `CONTACT_TO_EMAIL` and `CONTACT_FROM_EMAIL` (verified domain) are set; until then every valid submission shows the failure state (intended; never a false success). No CAPTCHA or rate limiting (D-44).
 - All packages and prices (illustrative, visibly marked on the page), all 12 projects (fictional) and 22 images are temporary demo content.
-- Terms/Privacy are still placeholders (Phase 7). The Contact page does not know which package or project the visitor came from.
+- Legal pages are drafts (visible notice, 12 highlighted gaps per language) and need a qualified review. Nothing is indexable until the domain is set (D-45). The Contact page does not know which package or project the visitor came from.
 - Opening a `?type=` link briefly shows All before the filter applies (static page). The language switcher does not keep `?type=`.
 - `/favicon.ico` 404 on 404 pages (harmless).
 - In progress: nothing (handoff review only; no code changed after `30d7da5`).
@@ -152,16 +179,16 @@ Sources: the original "5THGROUP — Master Development Prompt" is **not stored i
 
 ## 9. Remaining tasks
 
-Phases 7–8 (see PROJECT_STATUS.md), plus activating email delivery once the Resend details exist.
+Phase 8 (see PROJECT_STATUS.md), then the README "Before publication" checklist (domain, business details, logo, Resend, real content, legal review).
 
 ## 10. Exact next step
 
-After user approval: **Phase 7 — SEO, legal pages and final content** (spec list):
-- SEO metadata per page and language, sitemap, robots, canonical URLs, hreflang, Open Graph, structured data where appropriate. The domain is not confirmed: use `NEXT_PUBLIC_SITE_URL` and keep it a clearly marked placeholder.
-- Terms of Use and Privacy Policy pages, plus the Accessibility Statement (D-31: footer link; only implemented features; no WCAG/conformance/testing claims). No invented legal or business facts; unknown details stay marked placeholders.
-- Hebrew and English content completion, and a review of all demo content and placeholders.
-- Remove `ComingSoon` once no page uses it. Follow D-32.
-- At the end of Phase 7: verify (tsc, eslint, build, browser checks in HE/EN and responsive), update all three tracking docs, commit locally, report, and wait for approval.
+After user approval: **Phase 8 — Final polish and critical QA** (spec list):
+- A focused final review of: visual consistency, responsive layouts, main navigation, RTL/LTR, the contact form, project filtering and detail pages, packages and WhatsApp links, accessibility controls, loading/success/failure/empty/disabled states, SEO essentials, broken assets and console errors, and the production build.
+- Fix critical problems only. No new design concepts and no unnecessary repeated testing.
+- Update README and guides, update all three tracking docs, and prepare the final ChatGPT handoff.
+- Final report: completed phases, features, important files and configuration locations, verification results, remaining placeholders, external services and credentials still required, known limitations, and exact instructions for continuing or publishing.
+- Commit locally, no push, and wait for approval.
 
 ## 11. Ready-to-copy prompt for a new ChatGPT conversation
 
@@ -190,13 +217,14 @@ Code conventions:
 - Page content goes in src/content/.
 - src/content/projects.ts keeps type-only imports (next.config.ts loads it); unknown project slugs get real 404s via a next.config.ts rewrite.
 - Contact form rules live in src/lib/contact.ts (shared by the form and /api/contact); Resend settings are server-only environment variables.
+- Page titles/descriptions live in src/content/seo.ts and every page builds metadata with pageMetadata() from src/lib/seo.ts; legal texts live in src/content/legal.ts.
 
 Current state:
-- Phases 0–5 are approved.
-- Phase 6 (commit 30d7da5; Contact page reusing the shared contact section and form; /api/contact sending through the Resend REST API with server-only environment variables; shared validation, honeypot and limits; success only when Resend accepted the email) is complete and committed locally. It is awaiting my approval. Real delivery is inactive until the Resend API key, recipient inbox and a verified sending address are set.
+- Phases 0–6 are approved (real email delivery may stay inactive until the Resend details exist).
+- Phase 7 (SEO: centralized titles/descriptions, canonical, hreflang, Open Graph, sitemap, robots, homepage JSON-LD; nothing indexable until NEXT_PUBLIC_SITE_URL is set. Draft Terms, Privacy and Accessibility Statement with visible draft notices and highlighted missing facts; ComingSoon removed; content reviewed) is complete and committed locally. It is awaiting my approval.
 - Nothing is in progress.
 
-Next, only after I approve Phase 6: Phase 7, SEO (metadata, sitemap, robots, canonical, hreflang, Open Graph, structured data), Terms of Use, Privacy Policy and the Accessibility Statement, and a final content/placeholder review — without inventing business or legal facts.
+Next, only after I approve Phase 7: Phase 8, final polish and critical QA (fix critical problems only, no new design concepts), final docs and handoff, and a final report with remaining placeholders, required credentials and publishing instructions.
 
 [paste the three documents here]
 ```

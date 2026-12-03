@@ -6,10 +6,6 @@
  * Page content (services, projects, packages, legal) lives in src/content/.
  */
 export const he = {
-  meta: {
-    siteDescription: "5THGROUP — עיצוב ופיתוח אתרים ופתרונות דיגיטליים לעסקים קטנים ובינוניים.",
-  },
-
   a11y: {
     skipToContent: "דלג לתוכן הראשי",
     homeLink: "5THGROUP — לדף הבית",
@@ -52,6 +48,7 @@ export const he = {
     rights: "כל הזכויות שמורות.",
     terms: "תנאי שימוש",
     privacy: "מדיניות פרטיות",
+    accessibility: "הצהרת נגישות",
     legalNav: "קישורים משפטיים",
   },
 
@@ -83,7 +80,7 @@ export const he = {
     contact: "צרו קשר",
   },
 
-  /** Shared contact form (homepage Contact section; Contact page in Phase 6). */
+  /** Shared contact form (homepage Contact section and the Contact page). */
   contactForm: {
     name: "שם מלא",
     phone: "טלפון",
@@ -122,21 +119,6 @@ export const he = {
       title: "לא הצלחנו לשלוח את הפנייה.",
       text: "הפרטים שמילאתם נשמרו בטופס. אפשר לנסות שוב, או לפנות אלינו בטלפון או בוואטסאפ.",
     },
-  },
-
-  /** TEMPORARY — shown on pages that are built in later phases. */
-  comingSoon: {
-    eyebrow: "בבנייה",
-    text: "העמוד הזה נמצא בפיתוח ויושק בקרוב.",
-    back: "חזרה לדף הבית",
-  },
-
-  pages: {
-    projects: "פרויקטים",
-    packages: "חבילות ומחירים",
-    contact: "צור קשר",
-    terms: "תנאי שימוש",
-    privacy: "מדיניות פרטיות",
   },
 };
 

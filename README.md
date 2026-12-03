@@ -24,7 +24,7 @@ Requires Node.js 20.9+ (developed on Node 26).
 | Business details (phone, WhatsApp, email, address, socials) — **placeholders** | `src/config/business.ts` |
 | Logo | `src/config/brand.ts` (+ file in `public/brand/`) |
 | Images (paths, alt text, credits) | `src/config/images.ts` · credits in `docs/IMAGE_CREDITS.md` |
-| Production domain | env `NEXT_PUBLIC_SITE_URL` (see `.env.example`) |
+| Production domain (canonical, hreflang, sitemap, Open Graph). **Until it is set, every page is `noindex` and robots.txt blocks crawling** | env `NEXT_PUBLIC_SITE_URL` (see `.env.example`) |
 | Languages / text direction | `src/i18n/config.ts` |
 | Interface text (Hebrew / English) | `src/i18n/dictionaries/he.ts`, `en.ts` |
 | Navigation links and page paths | `src/config/navigation.ts` |
@@ -43,7 +43,24 @@ Requires Node.js 20.9+ (developed on Node 26).
 | Colors, typography, spacing, motion | `src/styles/tokens.css` |
 | Global base styles & utilities | `src/styles/globals.css` |
 
-SEO configuration is added in a later phase and will be listed here.
+| Page titles and meta descriptions (every page, both languages) | `src/content/seo.ts` |
+| Canonical / hreflang / Open Graph builder, homepage Schema.org data | `src/lib/seo.ts` |
+| Sitemap and robots rules | `src/app/sitemap.ts`, `src/app/robots.ts` |
+| Default social-sharing image (1200×630) | `public/images/og/default.jpg`, registered as `ogDefault` in `src/config/images.ts` |
+| Terms of Use, Privacy Policy, Accessibility Statement (**drafts — legal review required**; missing facts marked "[To be completed: …]") | `src/content/legal.ts` (`legalContent.draft`, `terms`, `privacy`, `accessibility`) |
+
+## Before publication — replace or confirm
+
+Everything below is a placeholder or demo content and is marked as such in code:
+
+- `src/config/business.ts`: phone, WhatsApp number, email, address, social links; then set `isPlaceholder: false` (this also enables contact details in the Schema.org data).
+- `src/config/brand.ts` + `src/app/icon.svg`: final logo and favicon.
+- `NEXT_PUBLIC_SITE_URL`: the confirmed production domain (enables indexing).
+- Resend variables: see "Contact form delivery" below.
+- `src/content/projects.ts`: 12 fictional demo projects (`demo: true`).
+- `src/content/packages.ts`: 4 illustrative packages and prices (`demo: true`; the page shows a "temporary examples" notice until all are `false`).
+- `src/config/images.ts`: all 23 images are temporary stock photos (`demo: true`; credits in `docs/IMAGE_CREDITS.md`).
+- `src/content/legal.ts`: complete every "[להשלמה: …]" / "[To be completed: …]", have the three documents reviewed, then set `legalContent.draft: false`.
 
 The contact form sends to `/api/contact`, which is added in Phase 6. Until then every submission shows the failure message. The form never shows success without a confirmed delivery.
 
@@ -53,9 +70,11 @@ The contact form sends to `/api/contact`, which is added in Phase 6. Until then 
 src/
   app/[locale]/        routes (/he, /en) — root layout lives here
   app/api/contact/     POST /api/contact — sends form submissions by email (Resend)
+  app/sitemap.ts, robots.ts
   components/
     brand/             Logo
     contact/           ContactSection + ContactForm (shared by the homepage and the Contact page)
+    legal/             LegalDocument (Terms, Privacy, Accessibility Statement)
     floating/          WhatsApp button, accessibility panel
     home/              homepage sections (Hero, Process, Projects carousel, Services, About)
     projects/          ProjectCard (shared by the carousel and the Projects page), ProjectFilter
@@ -63,9 +82,9 @@ src/
     motion/            Reveal (scroll reveal)
     ui/                Button, Card, IconBadge, SiteImage
   config/              site, business, brand, images, navigation, whatsapp
-  content/             page content data (home, services, projects, packages)
+  content/             page content data (home, services, projects, packages, seo, legal)
   i18n/                locale config, server helper, dictionaries
-  lib/                 accessibility settings logic, contact form rules
+  lib/                 accessibility settings logic, contact form rules, SEO metadata builder
   styles/              tokens.css, globals.css
 docs/project-tracking/ PROJECT_STATUS, PROJECT_DECISIONS, CHATGPT_HANDOFF
 ```

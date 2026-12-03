@@ -141,12 +141,6 @@ export const packages: Package[] = [
 ];
 
 export const packagesContent = {
-  meta: {
-    description: {
-      he: "חבילות ומחירים לדוגמה של 5THGROUP: דפי נחיתה, אתרי תדמית, חנויות אונליין ופתרונות דיגיטליים מותאמים.",
-      en: "Example packages and prices from 5THGROUP: landing pages, business websites, online stores and custom digital solutions.",
-    },
-  },
   page: {
     eyebrow: { he: "חבילות", en: "Packages" },
     title: { he: "חבילות ומחירים", en: "Packages & Pricing" },

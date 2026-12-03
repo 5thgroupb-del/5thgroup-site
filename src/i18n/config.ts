@@ -1,7 +1,7 @@
 /**
  * Locale configuration — the single source of truth for supported languages.
  * Routes are `/he/...` and `/en/...`; `/` redirects to `/he` (see next.config.ts).
- * The translation dictionaries themselves are added in Phase 2.
+ * Interface strings live in ./dictionaries; page content in src/content/.
  */
 export const locales = ["he", "en"] as const;
 export type Locale = (typeof locales)[number];

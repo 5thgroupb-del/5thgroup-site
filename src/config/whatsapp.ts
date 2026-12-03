@@ -15,17 +15,17 @@ export const whatsappMessages = {
     he: "היי 5THGROUP, הגעתי דרך האתר ואשמח לשמוע פרטים נוספים.",
     en: "Hi 5THGROUP, I found you through your website and would like to know more.",
   },
-  /** Used by package cards (Phase 5). */
+  /** Used by package cards. */
   package: {
     he: "היי 5THGROUP, אני מתעניין/ת בחבילת \"{package}\" ואשמח לקבל פרטים נוספים.",
     en: "Hi 5THGROUP, I'm interested in the \"{package}\" package and would like more details.",
   },
-  /** Used by project detail pages (Phase 4). `{project}` = project name. */
+  /** Used by project detail pages. `{project}` = project name. */
   project: {
     he: "היי 5THGROUP, ראיתי באתר את הפרויקט \"{project}\" ואשמח לשמוע על פתרון דומה לעסק שלי.",
     en: "Hi 5THGROUP, I saw the \"{project}\" project on your website and would like to hear about something similar for my business.",
   },
-  /** Used by the contact section (Phase 3/6). */
+  /** Used by the contact section (homepage and Contact page). */
   contact: {
     he: "היי 5THGROUP, אשמח לתאם שיחה קצרה לגבי פרויקט חדש.",
     en: "Hi 5THGROUP, I'd like to schedule a short call about a new project.",
