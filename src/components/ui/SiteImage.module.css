@@ -14,6 +14,11 @@
   transition: scale var(--duration-slow) var(--ease-out);
 }
 
+/* fit="contain": the whole picture, centred, on the frame's background. */
+.img.contain {
+  object-fit: contain;
+}
+
 .zoom:hover .img,
 :global(.group-hover):hover .zoom .img,
 :global(.group-hover):focus-within .zoom .img {

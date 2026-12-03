@@ -24,7 +24,7 @@ Requires Node.js 20.9+ (developed on Node 26).
 |---|---|
 | Business details (phone, WhatsApp, email, address, socials) — **placeholders** | `src/config/business.ts` |
 | Logo | `src/config/brand.ts` (+ file in `public/brand/`) |
-| Images (paths, alt text, credits) | `src/config/images.ts` · credits in `docs/IMAGE_CREDITS.md` |
+| Images (paths, alt text, credits). Any size or orientation: each component crops to its own frame and serves resized copies | `src/config/images.ts` · credits in `docs/IMAGE_CREDITS.md` |
 | Production domain (canonical, hreflang, sitemap, Open Graph). **Until it is set, every page is `noindex` and robots.txt blocks crawling** | env `NEXT_PUBLIC_SITE_URL` (see `.env.example`) |
 | Languages / text direction | `src/i18n/config.ts` |
 | Interface text (Hebrew / English) | `src/i18n/dictionaries/he.ts`, `en.ts` |

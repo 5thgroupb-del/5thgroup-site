@@ -11,6 +11,9 @@ const nextConfig: NextConfig = {
   images: {
     // Serve AVIF first, WebP as fallback.
     formats: ["image/avif", "image/webp"],
+    // Allowed `quality` values. Every site image uses 90 (SiteImage default);
+    // any other requested value is rounded to the nearest allowed one.
+    qualities: [90],
   },
 
   async rewrites() {

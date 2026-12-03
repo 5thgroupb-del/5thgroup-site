@@ -5,8 +5,15 @@ import type { Localized } from "@/i18n/config";
  *  IMAGE REGISTRY — every site image is declared here
  * ============================================================================
  *  Components reference images by key (e.g. `images.hero`), never by path.
- *  To replace an image: drop the new file in /public/images/ and update
- *  `src`, `width`, `height` and `alt` below. Nothing else needs to change.
+ *  To replace an image: drop the new file in /public/images/ and update `src`
+ *  (and `alt`) below. Nothing else needs to change: the file can be any size
+ *  or orientation. Each component keeps its own frame shape, crops the picture
+ *  to it without stretching, and serves resized copies for each screen width
+ *  (<SiteImage>, src/components/ui/SiteImage.tsx). Large originals are fine;
+ *  very small ones will look soft when shown large.
+ *
+ *  `width` / `height` are optional and only used for `ogDefault` (the social
+ *  sharing image, whose real size must be declared).
  *
  *  `demo: true` marks a TEMPORARY stock image that must be replaced or
  *  re-confirmed before publication. Source and license are recorded in
@@ -29,8 +36,9 @@ export type ImageCredit = {
 export type SiteImageAsset = {
   /** Path under /public, e.g. "/images/hero/studio.webp". `null` = not supplied yet. */
   src: string | null;
-  width: number;
-  height: number;
+  /** Intrinsic size. Not needed for on-page images; required in practice for `ogDefault`. */
+  width?: number;
+  height?: number;
   alt: Localized;
   demo: boolean;
   credit?: ImageCredit;

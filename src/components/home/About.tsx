@@ -22,7 +22,7 @@ export function About({ locale }: { locale: Locale }) {
             image={images.about}
             locale={locale}
             ratio="5 / 4"
-            sizes="(max-width: 1199px) 100vw, 560px"
+            sizes="(max-width: 767px) 100vw, (max-width: 1199px) 40vw, 600px"
           />
         </Reveal>
 
