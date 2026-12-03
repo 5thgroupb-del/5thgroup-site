@@ -1,6 +1,6 @@
 # 5THGROUP — Project Decisions
 
-_Last updated: 2026-12-03 (end of Phase 4, awaiting approval). Source of truth: the "5THGROUP — Master Development Prompt" specification._
+_Last updated: 2026-12-03 (end of Phase 5, awaiting approval). Source of truth: the "5THGROUP — Master Development Prompt" specification._
 
 Status legend: **Approved** = from the spec or confirmed by the user · **Proposed** = awaiting user approval.
 
@@ -69,7 +69,7 @@ With the above, technical decisions T1–T12 below are treated as **Approved**.
 | D-32 | **Keep the architecture lean.** Keep the architecture proportional to a simple business website:<br>• Prefer a few well-organized files.<br>• No separate component for a trivial element used once.<br>• Group closely related code.<br>• Keep content and configuration centralized.<br>• Reuse only where it has real benefit.<br>• No new abstraction layers, providers, hooks, utilities, libraries or state management without a concrete need.<br>• No files created only to look "professional".<br>• Before adding a file or dependency, check whether an existing file or native feature handles it cleanly.<br>• Do not minimize file count either: split when there is a clear technical or maintenance benefit.<br>Applies to all work from Phase 4 on. A review of the existing code against this rule was started and then interrupted by the user before any finding or change. No code was changed. At that time `src/` had 74 files (components with their CSS Modules, routes, config, content): mostly one component per file, and content and configuration centralized in `src/content/` and `src/config/`. |
 
 
-## 0e. Phase 4 decisions (implemented, awaiting Phase 4 approval)
+## 0e. Phase 4 decisions (approved with Phase 4, 2026-12-03, commit `ba359c7`)
 
 | # | Decision |
 |---|---|
@@ -77,6 +77,15 @@ With the above, technical decisions T1–T12 below are treated as **Approved**.
 | D-34 | **Projects filter**:<br>• Options: All plus the four service categories (spec names).<br>• Controls: toggle buttons (`aria-pressed`) in a labelled group, with the count in a polite live region.<br>• URL: the selection is kept as `?type=<serviceId>` (via `history.replaceState`, which Next.js supports), so it survives visiting a project and going back, and can be shared. Unknown values mean All.<br>• Rendering: the server always renders All, and the client applies the URL after hydration (a small `useSyncExternalStore` store). This keeps the page fully static, with no Suspense boundary and no server search params.<br>• Empty state: a message, a "Show all projects" button (focus returns to "All") and a contact link.<br>• Grid: 3 columns on desktop, 2 on tablet, 1 on mobile, with the same borderless card as the homepage carousel. |
 | D-35 | **Shared project card**: `src/components/projects/ProjectCard.tsx` (component + `projectCardData()` helper) is used by the homepage carousel and the Projects page, so there is one card design. `src/content/projects.ts` must keep **type-only imports**: `next.config.ts` loads it to build the slug list for the 404 rewrite, and the config loader cannot resolve runtime `@/` imports (verified: the build fails). |
 | D-36 | **Demo detail content and gallery images**:<br>• All 12 demo projects have detail fields written as briefs and goals; no results, numbers or client claims.<br>• Some fields are deliberately left out, to show the optional sections.<br>• 8 temporary Unsplash gallery images (2 each for 4 projects), with licenses checked on each photo page. |
+
+## 0f. Phase 5 decisions (implemented, awaiting Phase 5 approval)
+
+| # | Decision |
+|---|---|
+| D-37 | **Demo prices.** The spec requires demo pricing ("Generate illustrative demo package names, descriptions, and prices where information is missing. Mark all illustrative prices and content as temporary. Do not imply that demo prices are final commercial commitments."). Section 5 already approved demo prices flagged `demo: true`. So the page shows **illustrative example prices** (not invented "real" prices):<br>• Every package has `demo: true`, and the data file header says the names, features, add-ons and prices are placeholders.<br>• While any package is `demo: true`, the page shows a **visible notice** under the intro: "The packages and prices on this page are temporary examples only, not a price offer." It disappears automatically once every package is `demo: false`.<br>• No timelines, guarantees, support periods, VAT statements or payment terms are stated. |
+| D-38 | **Packages page layout**:<br>• Page heading (h1) and intro, the demo notice, then a labelled list of package cards.<br>• Four demo packages, one per service category (the service's icon is shown on the card).<br>• Card, top to bottom: icon, name (h2), short explanation; "החל מ-" / "From" starting price (large) with the "במקום" / "Instead of" previous price smaller and crossed out (`<s>`) underneath; "Included in the starting price" check list (h3); "Optional add-ons" with each additional cost (h3); WhatsApp CTA (primary) and Contact CTA (secondary), kept at the bottom of the card.<br>• Cards alternate white / sand (as Services). 1 column on mobile; **2×2 on tablet and desktop**, because four columns would be too narrow for the feature lists and two buttons.<br>• No extra sections (no comparison table, FAQ or bottom CTA): they are not in the spec. |
+| D-39 | **Package data** (`src/content/packages.ts`): `packages` (required: id, demo, service, name, description, price, included; optional: previousPrice, addOns) plus `currency` ("ILS") and the page labels (`packagesContent`). Prices are stored as plain numbers and formatted per language with `Intl.NumberFormat` (`he-IL` / `en-IL`), e.g. "‏2,400 ₪" in Hebrew and "₪2,400" in English. The card markup lives in the route file, because only this page uses it (D-32). |
+| D-40 | **Package CTAs**: the WhatsApp button uses the existing `package` template with the package name, opens in a new tab and has an accessible name "Message on WhatsApp: <package> (opens in a new tab)". The Contact button links to `/<locale>/contact` with the accessible name "Contact us: <package>", so the four cards' buttons are distinguishable for screen-reader users. Both accessible names start with the visible text. The Contact page does not receive the package name; that would need Phase 6 form changes and is not in the spec. |
 
 ---
 
@@ -162,3 +171,4 @@ With the above, technical decisions T1–T12 below are treated as **Approved**.
 | 2026-12-02 | Accessibility Statement page added to Phase 7 scope, with footer link and strict no-unverified-claims rule (D-31) | User decision |
 | 2026-12-03 | Lean-architecture rule added as a standing rule (D-32) | User instruction |
 | 2026-12-03 | Phase 3 approved; Phase 4 implemented (D-33–D-36) | User review |
+| 2026-12-03 | Phase 4 approved (commit `ba359c7`); Phase 5 implemented (D-37–D-40) | User review |

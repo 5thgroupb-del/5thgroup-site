@@ -34,12 +34,14 @@ Requires Node.js 20.9+ (developed on Node 26).
 | Projects (**demo data — replace before publishing**): add/edit/remove a project; detail sections appear only for filled-in fields | `src/content/projects.ts` (`projects`) |
 | Projects page and project detail labels | `projectsContent` in `src/content/projects.ts` |
 | Project images and gallery images | `src/config/images.ts` + `docs/IMAGE_CREDITS.md` |
+| Packages and prices (**demo data — replace before publishing**): add/edit/remove a package, change prices, included features and add-ons | `src/content/packages.ts` (`packages`, `currency`) |
+| Packages page labels and the temporary-prices notice | `packagesContent` in `src/content/packages.ts` |
 | Contact form labels and messages | `contactForm` in `src/i18n/dictionaries/he.ts`, `en.ts` |
 | Accessibility panel behaviour / styles | `src/lib/accessibility.ts`, `src/styles/accessibility.css` |
 | Colors, typography, spacing, motion | `src/styles/tokens.css` |
 | Global base styles & utilities | `src/styles/globals.css` |
 
-Packages and SEO configuration are added in later phases and will be listed here.
+SEO configuration is added in a later phase and will be listed here.
 
 The contact form sends to `/api/contact`, which is added in Phase 6. Until then every submission shows the failure message. The form never shows success without a confirmed delivery.
 
@@ -58,7 +60,7 @@ src/
     motion/            Reveal (scroll reveal)
     ui/                Button, Card, IconBadge, SiteImage
   config/              site, business, brand, images, navigation, whatsapp
-  content/             page content data (home, services, projects; packages later)
+  content/             page content data (home, services, projects, packages)
   i18n/                locale config, server helper, dictionaries
   lib/                 accessibility settings logic
   styles/              tokens.css, globals.css
