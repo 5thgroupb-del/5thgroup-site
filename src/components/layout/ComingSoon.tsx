@@ -7,7 +7,7 @@ import { SectionHeading } from "./SectionHeading";
 
 /**
  * TEMPORARY — placeholder body for routes whose content is built in a later phase
- * (contact → 6, terms/privacy → 7).
+ * (terms/privacy → 7).
  * Delete this component once every page is implemented.
  */
 export function ComingSoon({ locale, dict, title }: { locale: Locale; dict: Dictionary; title: string }) {

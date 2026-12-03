@@ -15,16 +15,18 @@ import styles from "./ContactSection.module.css";
 
 /**
  * Two columns: contact details + call / WhatsApp buttons, and the shared form.
+ * Used by the homepage Contact section (level 2) and the Contact page (level 1).
  * All details come from src/config/business.ts (PLACEHOLDERS until replaced).
  */
-export function ContactSection({ locale, dict }: { locale: Locale; dict: Dictionary }) {
+export function ContactSection({ locale, dict, level = 2 }: { locale: Locale; dict: Dictionary; level?: 1 | 2 }) {
+  const FormTitle = level === 1 ? "h2" : "h3";
   const t = homeContent.contact;
 
   return (
     <Section id={homeSections.contact} tone="ivory" labelledBy="contact-title">
       <div className={styles.layout}>
         <div className={styles.info}>
-          <SectionHeading id="contact-title" eyebrow={t.eyebrow[locale]} title={t.title[locale]} intro={t.intro[locale]} className={styles.heading} />
+          <SectionHeading level={level} id="contact-title" eyebrow={t.eyebrow[locale]} title={t.title[locale]} intro={t.intro[locale]} className={styles.heading} />
 
           <dl className={styles.details}>
             <div className={styles.detail}>
@@ -78,7 +80,7 @@ export function ContactSection({ locale, dict }: { locale: Locale; dict: Diction
         </div>
 
         <Card tone="white" padding="lg" className={styles.formCard}>
-          <h3 className={`t-h3 ${styles.formTitle}`}>{t.formTitle[locale]}</h3>
+          <FormTitle className={`t-h3 ${styles.formTitle}`}>{t.formTitle[locale]}</FormTitle>
           <ContactForm locale={locale} labels={dict.contactForm} />
         </Card>
       </div>

@@ -1,16 +1,23 @@
-// TEMPORARY placeholder route — real page built in a later phase.
 import type { Metadata } from "next";
 import { getDictionary } from "@/i18n/dictionaries";
 import { getLocale } from "@/i18n/server";
-import { ComingSoon } from "@/components/layout/ComingSoon";
+import { homeContent } from "@/content/home";
+import { ContactSection } from "@/components/contact/ContactSection";
+
+/*
+ * Contact page: the same contact details and shared form as the homepage
+ * Contact section, with the heading as the page's h1.
+ */
 
 export async function generateMetadata(): Promise<Metadata> {
-  const dict = getDictionary(await getLocale());
-  return { title: dict.pages.contact, robots: { index: false, follow: true } };
+  const locale = await getLocale();
+  return {
+    title: getDictionary(locale).pages.contact,
+    description: homeContent.contact.pageDescription[locale],
+  };
 }
 
-export default async function Page() {
+export default async function ContactPage() {
   const locale = await getLocale();
-  const dict = getDictionary(locale);
-  return <ComingSoon locale={locale} dict={dict} title={dict.pages.contact} />;
+  return <ContactSection locale={locale} dict={getDictionary(locale)} level={1} />;
 }

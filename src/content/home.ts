@@ -172,5 +172,10 @@ export const homeContent = {
     call: { he: "התקשרו עכשיו", en: "Call now" },
     whatsapp: { he: "כתבו בוואטסאפ", en: "Message on WhatsApp" },
     formTitle: { he: "שליחת פנייה", en: "Send an enquiry" },
+    /** Contact page meta description (the page reuses this section's text). */
+    pageDescription: {
+      he: "צרו קשר עם 5THGROUP: טלפון, אימייל, וואטסאפ או טופס פנייה, לגבי אתר, חנות או פתרון דיגיטלי לעסק.",
+      en: "Contact 5THGROUP by phone, email, WhatsApp or the enquiry form about a website, store or digital solution for your business.",
+    },
   },
 };

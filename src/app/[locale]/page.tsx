@@ -7,7 +7,7 @@ import { Process } from "@/components/home/Process";
 import { ProjectsSection } from "@/components/home/ProjectsSection";
 import { Services } from "@/components/home/Services";
 import { About } from "@/components/home/About";
-import { ContactSection } from "@/components/home/ContactSection";
+import { ContactSection } from "@/components/contact/ContactSection";
 
 // Full per-page SEO (canonical, hreflang, Open Graph, schema) is added in Phase 7.
 export async function generateMetadata(): Promise<Metadata> {

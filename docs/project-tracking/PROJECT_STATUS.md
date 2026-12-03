@@ -1,14 +1,16 @@
 # 5THGROUP — Project Status
 
-_Last updated: 2026-12-03 (end of Phase 5)_
+_Last updated: 2026-12-03 (end of Phase 6)_
 
 ## Current phase
 
-**Phase 5 — Packages and pricing: COMPLETE. Waiting for user approval before Phase 6.**
+**Phase 6 — Contact and form integration: COMPLETE (code and configuration). Waiting for user approval before Phase 7.**
+
+Real email delivery is implemented but **not active**: it needs the Resend details listed under "Blockers". Until they are set, every form submission shows the failure message. This is honest; success is never shown without delivery.
 
 Git:
 - Local repository with no remote. Nothing has been pushed; pushing requires explicit approval.
-- Commits: `6148518` Phase 1, `9de5fc3` Phase 2, `5109245` Phase 3, `ba359c7` Phase 4, then the Phase 5 commit. Its hash is reported in the Phase 5 completion report and is visible with `git log`.
+- Commits: `6148518` Phase 1, `9de5fc3` Phase 2, `5109245` Phase 3, `ba359c7` Phase 4, `20b5ba7` Phase 5, then the Phase 6 commit. Its hash is reported in the Phase 6 completion report and is visible with `git log`.
 
 ## Overall completion
 
@@ -19,68 +21,83 @@ Git:
 | 2 | Global components and multilingual infrastructure | Completed · approved |
 | 3 | Homepage | Completed · approved 2026-12-03 |
 | 4 | Projects and dynamic project pages | Completed · approved 2026-12-03 (commit `ba359c7`) |
-| 5 | Packages and pricing | Completed · awaiting approval |
-| 6 | Contact and form integration | Not started |
+| 5 | Packages and pricing | Completed · accepted 2026-12-03: the user started Phase 6 (commit `20b5ba7`) |
+| 6 | Contact and form integration | Completed · awaiting approval (delivery needs Resend credentials) |
 | 7 | SEO, legal pages (incl. Accessibility Statement, D-31), final content | Not started |
 | 8 | Final polish and critical QA | Not started |
 
-## Completed in Phase 5
+## Completed in Phase 6
 
-1. **Packages & Pricing page** (`src/app/[locale]/packages/page.tsx` + `page.module.css`) replaces the placeholder.
-   - Page heading (h1) and intro, a visible notice that the packages and prices are temporary examples (shown while any package is `demo: true`, D-37), then a labelled list of package cards.
-   - Each card, per spec section 10: package title, short explanation, starting price with "החל מ-" / "From", the previous price with "במקום" / "Instead of" shown smaller and crossed out underneath, "Included in the starting price" list, "Optional add-ons" with their additional cost, a WhatsApp CTA and a Contact page CTA (D-38).
-   - Cards alternate white / sand and show the related service's icon. Layout: 1 column on mobile, 2×2 on tablet and desktop. The CTA buttons sit at the bottom of every card, so they line up across a row.
-   - WhatsApp CTA: the existing `package` template names the package; opens in a new tab with an accessible name that includes the package. Contact CTA → `/<locale>/contact`, accessible name includes the package (D-40).
-   - Page title and description per language; not `noindex`. Full SEO is Phase 7.
-2. **Package data** (`src/content/packages.ts`, D-39):
-   - 4 illustrative demo packages (Landing Page, Business Website, Online Store, Custom Solution), all `demo: true`.
-   - Required fields: id, demo, service, name, description, price, included. Optional: previousPrice, addOns.
-   - Prices are plain numbers in `currency` ("ILS"), formatted per language with `Intl.NumberFormat`.
-   - Page and card labels in `packagesContent`.
-   - Adding, editing or removing a package, or changing prices, features or add-ons, only touches this file.
-3. `ComingSoon.tsx` comment updated (packages removed from its list). README "where to edit" rows added.
+1. **Contact page** (`src/app/[locale]/contact/page.tsx`) replaces the placeholder (D-41).
+   - It reuses the homepage Contact section, now `src/components/contact/ContactSection.tsx`: eyebrow, main heading (**h1** on this page), supporting text, phone, email, address (hidden while `business.address` is `null`), "Call now" and WhatsApp buttons, and the **shared** contact form (form title h2).
+   - Page title and meta description per language; not `noindex`. Full SEO is Phase 7.
+   - The homepage section is unchanged (h2 heading, h3 form title).
+2. **Email delivery** (`src/app/api/contact/route.ts`, D-42):
+   - `POST /api/contact` validates the submission and sends a plain-text email through the Resend REST API (`fetch`, no new dependency), using `RESEND_API_KEY`, `CONTACT_TO_EMAIL` and `CONTACT_FROM_EMAIL` (server-only).
+   - Answers `{ ok: true }` **only** when Resend accepted the email (2xx with an email id). Otherwise it answers `{ ok: false, error }`: `invalid` 400/422, `rejected` 400 (honeypot), `too_large` 413, `not_configured` 503, `delivery_failed` 502. `GET` returns 405.
+   - Without configuration: 503 plus the server log line `[contact] NOT SENT — email delivery is not configured (missing: …)` (D-43). No simulate mode.
+   - The visitor's email, when given, becomes the email's reply-to address.
+3. **Validation and spam prevention** (`src/lib/contact.ts`, D-44): one set of rules for the form and the server, length limits (also `maxLength` on the inputs), honeypot, body-size limit, single-line name, plain-text email only.
+4. **Form** (`src/components/contact/ContactForm.tsx`): now uses the shared rules. States are unchanged (D-28): idle, validation error, submitting (button disabled, `aria-busy`, "sending" label, duplicate submissions ignored), success (only after `{ ok: true }`, then the form resets), failure (input kept, retry possible).
+5. **Configuration docs**: `.env.example` explains the three variables. README has a new "Contact form delivery (Resend)" section with the setup steps and updated "where to edit" rows.
 
-No new dependencies, components, hooks or utilities. The card markup lives in the route file because only this page uses it (D-32).
-
-### Files changed in Phase 5
+### Files changed in Phase 6
 
 Created:
-- `src/content/packages.ts`
-- `src/app/[locale]/packages/page.module.css`
+- `src/app/api/contact/route.ts`
+- `src/lib/contact.ts`
+
+Moved:
+- `src/components/home/ContactSection.tsx` + `.module.css` → `src/components/contact/` (+ `level` prop)
 
 Modified:
-- `src/app/[locale]/packages/page.tsx` (real page)
+- `src/app/[locale]/contact/page.tsx` (real page)
+- `src/app/[locale]/page.tsx` (import path)
+- `src/components/contact/ContactForm.tsx` (shared rules, `maxLength`)
+- `src/content/home.ts` (`contact.pageDescription`)
 - `src/components/layout/ComingSoon.tsx` (comment only)
-- `README.md`, the three tracking docs
+- `.env.example`, `README.md`, the three tracking docs
 
-## Verification performed (Phase 5)
+`src/` now has 83 files. No new npm dependencies.
+
+## Verification performed (Phase 6)
 
 | Check | Result |
 |---|---|
-| `tsc` / `eslint` / `next build` | Pass. `/he/packages` and `/en/packages` are prerendered as static pages |
-| HTTP statuses (production server) | `/he/packages`, `/en/packages`, `/he/contact` 200 · `/he/packages/` 308 (trailing slash) · `/he/packages/x` 404 |
-| Phase 5 browser checks (headless Chrome, DevTools protocol script) | **84/84 pass**. See the coverage list below |
-| Phase 4 regression (Projects page and detail pages) | **61/61 pass** |
-| Phase 3 regression (homepage) | **57/57 pass** |
-| Screenshots reviewed | Packages HE and EN desktop (full page), HE tablet, HE and EN mobile, HE mobile with every accessibility option at maximum |
-| Browser console | No JS errors |
+| `tsc` / `eslint` / `next build` | Pass. `/he/contact` and `/en/contact` are static; `/api/contact` is dynamic |
+| HTTP | `/he/contact`, `/en/contact` 200 · `/he/contact/x` 404 |
+| API (curl, no Resend settings) | GET 405 · invalid JSON 400 · JSON array 400 · honeypot 400 `rejected` · missing name / bad phone / bad email / newline in name / message over 5000 → 422 · body over 20,000 → 413 · valid → **503 `not_configured`** and the server log says "NOT SENT", naming the 3 missing variables |
+| API against the **real Resend API with a deliberately invalid key** (made-up test data) | Resend answered 401 "API key is invalid" → route 502 `delivery_failed`, logged "NOT SENT — Resend answered 401" |
+| Secrets in the browser bundle | None: no `RESEND_API_KEY`, `CONTACT_TO_EMAIL` or `api.resend.com` in `.next/static` |
+| Phase 6 browser checks (headless Chrome, DevTools protocol script) | **51/51 pass**. See the coverage list below |
+| Regressions | Phase 3 homepage **57/57**, Phase 4 projects **61/61**, Phase 5 packages **84/84** |
+| Screenshots reviewed | Contact HE and EN desktop, HE tablet, HE mobile, HE mobile with every accessibility option at maximum and validation errors shown |
 
-The Phase 5 browser checks cover, in Hebrew and English:
-- **Page**: one h1, title and description, indexable, `dir` correct, header "Packages" link marked current, demo notice visible, labelled list, heading order h1 → (h2, h3, h3) × 4.
-- **Every card (4 × 2 languages)**: title and explanation; "החל מ-" / "From" price; "במקום" / "Instead of" previous price crossed out and smaller than the starting price; included list (≥3) and add-ons with "+" costs; WhatsApp link (wa.me, message names the package in the page language, new tab, `noopener`, accessible name starts with the visible text and includes the package); Contact link to `/<locale>/contact` with the package in its accessible name.
-- **Layout**: desktop 2×2 with the first card on the reading-start side (right in Hebrew, left in English) and CTA buttons aligned across each row; tablet 2 columns; mobile single column with buttons inside the screen and ≥44px tall; no horizontal overflow at 390, 820 and 1440px.
-- **Interaction and navigation**: keyboard Tab reaches the package CTAs with a visible focus ring; the Contact CTA opens the Contact page; the language switcher points to the same page in the other language; the header nav and the homepage About CTA link to Packages.
-- **Accessibility settings**: every option at maximum, no overflow at 390, 820 and 1440px in both languages.
-- No JS errors.
+The Phase 6 browser checks cover:
+- **Page (HE and EN)**: one h1 and the form title h2; title, description, indexable, direction; phone link and call button (`tel:`), email (`mailto:`), WhatsApp link (contact message in the page language, new tab, labelled); address hidden; fields name\*, phone\*, email, reason (6 options), message\*; honeypot hidden and unfocusable; submit and reset; desktop two columns in reading order.
+- **Validation**: an empty submit marks name, phone and message, shows the summary alert and focuses the first field; errors are linked with `aria-describedby`; editing clears that field's error; invalid phone and email are flagged; nothing is sent while fields are invalid.
+- **Real route (not configured)**: failure message, never success; input kept; retry possible; focus moves to the message. English page shows the English failure text.
+- **Mocked responses in the browser (UI only, no delivery claimed)**:
+  - A slow `{ ok: true }` shows the loading state (disabled, `aria-busy`, "sending"); a second submit is ignored (1 request); then the success message, and the form resets.
+  - `200 { ok: false }`, `200` with a non-JSON body, `500` and a network error all show failure with the input kept.
+  - Retrying after a failure can succeed.
+- **Reset** clears values, errors and messages.
+- **Keyboard**: tab order name → phone → email → reason → message → submit → reset (honeypot skipped).
+- **Navigation**: header CTA and footer link go to the Contact page; the language switcher keeps the page; the homepage section keeps its h2/h3.
+- **Layouts**: tablet and mobile stack the form below the details, controls ≥44px, no overflow (HE and EN).
+- **Accessibility settings**: every option at maximum (with validation errors shown at 390px), no overflow at 390, 820 and 1440px.
+- No JS errors (the expected 503/500 network messages from the tests are excluded).
 
-Issues found and fixed during Phase 5:
-1. With every accessibility option at maximum, the English page overflowed by 20px at 390px. The one-column grid sized itself to the widest no-wrap button ("Message on WhatsApp"). The grid column is now `minmax(0, 1fr)` and card buttons may wrap.
-2. The English price read "From₪2,400" to assistive technology (the gap was only visual). There is now a real space in English; Hebrew keeps "החל מ-2,400" without a space.
+Issues found and fixed during Phase 6 (all in the test scripts, not the product):
+1. The honeypot check measured the input instead of its 1px clipped wrapper.
+2. After client-side navigation Next keeps the previous page hidden in the DOM, so the h1 check now counts visible headings only.
+3. The Phase 3 homepage check "button disabled while sending" sampled after 30ms. The real route now answers faster than that, so it now records whether the button was disabled at any point.
 
 Not verified:
-- Real mobile devices, Safari/iOS and Firefox, and screen readers.
-- A real WhatsApp chat (placeholder number).
-- The dev server (the production server was used).
+- **A real successful delivery to an inbox** (no Resend credentials; see Blockers).
+- Real mobile devices, Safari/iOS and Firefox, screen readers.
+- A real WhatsApp chat or phone call (placeholder number).
+- The dev server, and the deployed site on Vercel (not deployed).
 
 ## In progress
 
@@ -88,34 +105,40 @@ Not verified:
 
 ## Pending
 
-- User approval of Phase 5.
-- Phases 6–8. Phase 7 includes the Accessibility Statement (D-31). All work follows the lean-architecture rule (D-32).
+- User approval of Phase 6.
+- Enabling real delivery once the Resend details exist (configuration only, no code change).
+- Phases 7–8. Phase 7 includes the Accessibility Statement (D-31). All work follows the lean-architecture rule (D-32).
 
 ## Blockers
 
-None for starting Phase 6, but delivery cannot be completed without:
-- A Resend account and API key, a sending domain or address, and the recipient email.
+Not blocking Phase 7, but **required to turn on real email delivery**:
+1. A Resend account and an API key → `RESEND_API_KEY`.
+2. The business inbox that should receive enquiries → `CONTACT_TO_EMAIL`.
+3. A sending address on a domain verified in Resend (needs the production domain and access to its DNS) → `CONTACT_FROM_EMAIL`. For a first test only, `onboarding@resend.dev` works, but then Resend delivers only to the Resend account's own email address.
+4. The three variables set in `.env.local` (local) and in Vercel's environment variables (production), then one real test submission.
 
-Before launch, the real business details are needed: phone, WhatsApp, email, address, domain, logo, real packages and prices, real projects and images.
+Before launch, the real business details are also needed: phone, WhatsApp number, public email, address (optional), domain, logo, real packages and prices, real projects and images. They are placeholders in `src/config/business.ts` and the content files.
 
 ## Known issues / notes
 
-1. **Contact form delivery is not connected yet (Phase 6).** Every valid homepage form submission shows the failure message. This is intentional: success is never shown without delivery.
-2. **All packages and prices are illustrative demo content** (`demo: true`). The page says so visibly until every package is marked `demo: false`. Real packages, prices, included features and add-ons must replace them before publication (`src/content/packages.ts`).
-3. **All 12 projects and all 22 images are temporary demo content.** The projects are fictional. They must be replaced or removed before publication.
-4. The Contact, Terms and Privacy pages are still temporary placeholders (Phases 6–7). The package cards' "Contact us" buttons, the project detail CTA and the Projects empty state link to the placeholder Contact page until Phase 6. The Contact page does not know which package the visitor came from.
-5. **Phase 4 limitation (kept):** opening a filtered Projects link (`?type=`) briefly shows all projects before the filter applies, because the server always renders the full list (D-34).
-6. **Phase 4 limitation (kept):** the language switcher keeps the path and `#anchor` but not `?type=`, so switching language on a filtered Projects page resets the filter to All.
-7. The header "Projects" link is marked as the current page on project detail pages too. That is intended: it is the section the visitor is in.
-8. On 404 pages the browser also requests `/favicon.ico` (404). This is harmless; a `.ico` can be added with the final logo.
-9. On mobile, the floating WhatsApp and accessibility buttons can overlap the edges of the content (including package cards) while scrolling. They stay small and in the corners.
-10. There is no "next/previous project" navigation. The spec doesn't require it, so it wasn't added.
+1. **Real delivery is not active** until the Resend details above are set. Until then every valid submission (homepage and Contact page) shows the failure message, and the server logs "NOT SENT".
+2. No CAPTCHA and no rate limiting; spam prevention is the honeypot plus server validation and limits (D-44). If spam becomes a problem, Vercel's firewall rules or a CAPTCHA can be added.
+3. The email contact details shown on the site (`hello@example.com`, `050-000-0000`) are placeholders and do not work.
+4. **All packages and prices are illustrative demo content** (`demo: true`). The page says so visibly until every package is marked `demo: false`.
+5. **All 12 projects and all 22 images are temporary demo content.** The projects are fictional.
+6. Terms and Privacy are still temporary placeholders (Phase 7). The Contact page does not know which package or project the visitor came from.
+7. **Phase 4 limitation (kept):** opening a filtered Projects link (`?type=`) briefly shows all projects before the filter applies (D-34).
+8. **Phase 4 limitation (kept):** switching language on a filtered Projects page resets the filter to All.
+9. The header "Projects" link is marked current on project detail pages too (intended).
+10. On 404 pages the browser also requests `/favicon.ico` (404); harmless.
+11. On mobile, the floating WhatsApp and accessibility buttons can overlap the edges of the content while scrolling.
+12. There is no "next/previous project" navigation (not in the spec).
 
 ## Exact next recommended action
 
-The user reviews Phase 5:
-- Run `npm run dev` and open `/he/packages` and `/en/packages`.
-- Check the wording, the example prices and the add-ons, and try the WhatsApp and Contact buttons.
+The user reviews Phase 6:
+- Run `npm run dev`, open `/he/contact` and `/en/contact`, and try the validation and a submission (it will show the failure message until Resend is configured).
+- Optionally enable delivery now: follow README → "Contact form delivery (Resend)", set the three variables in `.env.local`, restart, and send one test enquiry.
 - Then approve.
 
-Then **Phase 6 — Contact and form integration**: the Contact page with the shared contact form, contact details from `business.ts`, and `/api/contact` delivery via Resend using environment variables. Without credentials it returns an explicit "not configured" error, so the form never shows a false success. Follow D-32.
+Then **Phase 7 — SEO, legal pages and final content**: per-page metadata, sitemap, robots, canonical and hreflang, Open Graph, Schema.org; Terms of Use, Privacy Policy and the Accessibility Statement (D-31, footer link, no unverified claims); final content pass with placeholders clearly marked. Follow D-32.

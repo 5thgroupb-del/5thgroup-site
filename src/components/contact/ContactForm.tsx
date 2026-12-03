@@ -4,43 +4,30 @@ import { useId, useRef, useState, type FormEvent, type ReactNode } from "react";
 import { AlertCircle, CheckCircle2 } from "lucide-react";
 import type { Locale } from "@/i18n/config";
 import type { Dictionary } from "@/i18n/dictionaries";
+import { CONTACT_MAX, CONTACT_REASONS, readContactValues, validateContact, type ContactField } from "@/lib/contact";
 import { Button } from "@/components/ui/Button";
 import styles from "./ContactForm.module.css";
 
 /**
- * Shared contact form (homepage Contact section; Contact page in Phase 6).
+ * Shared contact form (homepage Contact section and the Contact page).
  *
- * Delivery: POST /api/contact (server route added in Phase 6, Resend).
+ * Delivery: POST /api/contact (src/app/api/contact/route.ts → Resend).
+ * Validation rules are shared with the server route (src/lib/contact.ts).
  * SUCCESS IS SHOWN ONLY when the server answers 2xx with `{ ok: true }`.
  * Anything else — network error, missing route, 4xx/5xx, unexpected body —
  * shows the failure state and keeps everything the visitor typed.
  */
 
-type Field = "name" | "phone" | "email" | "message";
+type Field = ContactField;
 type Status = "idle" | "submitting" | "success" | "error";
 type Errors = Partial<Record<Field, string>>;
 type Labels = Dictionary["contactForm"];
 
-const REASONS = ["landing", "business", "store", "custom", "packages", "other"] as const;
 const FIELD_ORDER: Field[] = ["name", "phone", "email", "message"];
 
 function validate(data: FormData, t: Labels): Errors {
-  const value = (key: string) => String(data.get(key) ?? "").trim();
-  const errors: Errors = {};
-
-  if (value("name").length < 2) errors.name = t.errors.nameRequired;
-
-  const phone = value("phone");
-  const digits = phone.replace(/[\s\-().+]/g, "");
-  if (!phone) errors.phone = t.errors.phoneRequired;
-  else if (!/^[+\d\s\-().]+$/.test(phone) || !/^\d{9,15}$/.test(digits)) errors.phone = t.errors.phoneInvalid;
-
-  const email = value("email");
-  if (email && !/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(email)) errors.email = t.errors.emailInvalid;
-
-  if (!value("message")) errors.message = t.errors.messageRequired;
-
-  return errors;
+  const keys = validateContact(readContactValues((key) => data.get(key)));
+  return Object.fromEntries(Object.entries(keys).map(([field, key]) => [field, t.errors[key]]));
 }
 
 export function ContactForm({ locale, labels: t }: { locale: Locale; labels: Labels }) {
@@ -149,12 +136,12 @@ export function ContactForm({ locale, labels: t }: { locale: Locale; labels: Lab
       <div className={styles.row}>
         <div className={styles.field}>
           {label("name", t.name, true)}
-          <input {...fieldProps("name")} type="text" autoComplete="name" required />
+          <input {...fieldProps("name")} type="text" autoComplete="name" maxLength={CONTACT_MAX.name} required />
           {error("name")}
         </div>
         <div className={styles.field}>
           {label("phone", t.phone, true)}
-          <input {...fieldProps("phone")} type="tel" inputMode="tel" autoComplete="tel" dir="ltr" required />
+          <input {...fieldProps("phone")} type="tel" inputMode="tel" autoComplete="tel" dir="ltr" maxLength={CONTACT_MAX.phone} required />
           {error("phone")}
         </div>
       </div>
@@ -162,14 +149,14 @@ export function ContactForm({ locale, labels: t }: { locale: Locale; labels: Lab
       <div className={styles.row}>
         <div className={styles.field}>
           {label("email", t.email, false)}
-          <input {...fieldProps("email")} type="email" autoComplete="email" dir="ltr" />
+          <input {...fieldProps("email")} type="email" autoComplete="email" dir="ltr" maxLength={CONTACT_MAX.email} />
           {error("email")}
         </div>
         <div className={styles.field}>
           {label("reason", t.reason, false)}
           <select id={fieldId("reason")} name="reason" className={`${styles.control} ${styles.select}`} defaultValue="">
             <option value="">{t.reasonPlaceholder}</option>
-            {REASONS.map((reason) => (
+            {CONTACT_REASONS.map((reason) => (
               <option key={reason} value={reason}>
                 {t.reasons[reason]}
               </option>
@@ -180,7 +167,7 @@ export function ContactForm({ locale, labels: t }: { locale: Locale; labels: Lab
 
       <div className={styles.field}>
         {label("message", t.message, true)}
-        <textarea {...fieldProps("message")} rows={5} required />
+        <textarea {...fieldProps("message")} rows={5} maxLength={CONTACT_MAX.message} required />
         {error("message")}
       </div>
 
