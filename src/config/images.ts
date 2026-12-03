@@ -12,7 +12,7 @@ import type { Localized } from "@/i18n/config";
  *  re-confirmed before publication. Source and license are recorded in
  *  `credit` and summarised in docs/IMAGE_CREDITS.md.
  *
- *  Status: all images below are TEMPORARY Unsplash stock photos (Phase 3),
+ *  Status: all images below are TEMPORARY Unsplash stock photos (Phases 3–4),
  *  converted to WebP and stored in /public/images/. Project images belong to
  *  FICTIONAL demo projects (src/content/projects.ts).
  *  If `src` is null or a key is missing, <SiteImage> renders a neutral placeholder.
@@ -36,7 +36,7 @@ export type SiteImageAsset = {
   credit?: ImageCredit;
 };
 
-/** Credit helper for Unsplash photos (license confirmed on each photo page, 2026-12-02). */
+/** Credit helper for Unsplash photos (license confirmed on each photo page, 2026-12-02 / 2026-12-03). */
 const unsplash = (author: string, slug: string): ImageCredit => ({
   author,
   sourceUrl: `https://unsplash.com/photos/${slug}`,
@@ -155,6 +155,72 @@ export const images = {
     alt: { he: "דלפק בית קלייה עם מכונת אספרסו", en: "Coffee roastery counter with an espresso machine" },
     demo: true,
     credit: unsplash("Nafinia Putra", "black-kitchen-appliance-on-kitchen-island-with-pendant-lights-Kwdp-0pok-I"),
+  },
+
+  /* ---- Project galleries (Phase 4; license checked 2026-12-03) ---------- */
+  galleryCafeCup: {
+    src: "/images/projects/gallery/cafe-cup.webp",
+    width: 1051,
+    height: 1400,
+    alt: { he: "כוס קפוצ'ינו עם ציור חלב על שולחן עץ", en: "Cappuccino with latte art on a wooden table" },
+    demo: true,
+    credit: unsplash("tabitha turner", "white-ceramic-cup-with-saucer-on-brown-wooden-table-3n3mPoGko8g"),
+  },
+  galleryCafeLattes: {
+    src: "/images/projects/gallery/cafe-lattes.webp",
+    width: 933,
+    height: 1400,
+    alt: { he: "ארבע כוסות לאטה על שולחן עגול, במבט מלמעלה", en: "Four lattes on a round table, seen from above" },
+    demo: true,
+    credit: unsplash("Nathan Dumlao", "aerial-photography-of-cafe-latte-on-table-ikU3J1nr52w"),
+  },
+  galleryArchitectsDome: {
+    src: "/images/projects/gallery/architects-dome-model.webp",
+    width: 1400,
+    height: 934,
+    alt: { he: "מודל אדריכלי מעץ של מבנה עם כיפה", en: "Wooden architectural model of a domed building" },
+    demo: true,
+    credit: unsplash("Bobbi Wu", "architectural-model-of-domed-building-2I97rhkrquY"),
+  },
+  galleryArchitectsSite: {
+    src: "/images/projects/gallery/architects-site-model.webp",
+    width: 1400,
+    height: 934,
+    alt: { he: "מודל אדריכלי מקרטון של מתחם מבנים ועצים", en: "Cardboard architectural model of buildings and trees" },
+    demo: true,
+    credit: unsplash("Zhouxing Lu", "white-and-brown-building-miniature-Mb32AJpqd-g"),
+  },
+  galleryCeramicsBowls: {
+    src: "/images/projects/gallery/ceramics-bowls.webp",
+    width: 933,
+    height: 1400,
+    alt: { he: "קערות קרמיקה בגוונים שונים על משטח ורוד", en: "Ceramic bowls in assorted glazes on a pink surface" },
+    demo: true,
+    credit: unsplash("khloe arledge", "assorted-bowls-on-brown-surface-ypi0l7vP0Vw"),
+  },
+  galleryCeramicsStack: {
+    src: "/images/projects/gallery/ceramics-stack.webp",
+    width: 1400,
+    height: 1051,
+    alt: { he: "קערות קרמיקה לבנות מנוקדות על משטח לבן", en: "Speckled white ceramic bowls on a white surface" },
+    demo: true,
+    credit: unsplash("Tom Crew", "four-round-white-ceramic-bowls-on-white-surface-YA2E3d7a9Wo"),
+  },
+  galleryYogaMats: {
+    src: "/images/projects/gallery/yoga-mats.webp",
+    width: 933,
+    height: 1400,
+    alt: { he: "שני מזרני יוגה מגולגלים ליד קיר מואר", en: "Two rolled yoga mats against a sunlit wall" },
+    demo: true,
+    credit: unsplash("Tuaans", "two-rolled-yoga-mats-stand-against-a-wall-YmaOkRjoBVc"),
+  },
+  galleryYogaBasket: {
+    src: "/images/projects/gallery/yoga-basket.webp",
+    width: 933,
+    height: 1400,
+    alt: { he: "מזרני יוגה בסל קלוע לצד צמחים", en: "Yoga mats in a woven basket beside plants" },
+    demo: true,
+    credit: unsplash("Margaret Young", "rolled-yoga-mats-in-a-woven-basket-with-plants-ZySBZ2_XS2A"),
   },
 } satisfies Record<string, SiteImageAsset>;
 

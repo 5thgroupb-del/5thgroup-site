@@ -1,6 +1,6 @@
 # 5THGROUP — ChatGPT Handoff
 
-_Last updated: 2026-12-02 · Current state: Phase 3 complete, awaiting user approval before Phase 4_
+_Last updated: 2026-12-03 · Current state: Phase 4 complete, awaiting user approval before Phase 5_
 
 ## 1. Project overview
 
@@ -15,6 +15,12 @@ _Last updated: 2026-12-02 · Current state: Phase 3 complete, awaiting user appr
 - **Excluded**: any analytics or tracking, DB/CMS/auth, fabricated business facts, testimonials, clients, numbers, or domain.
 - Demo content is marked temporary; real details are placeholders in `src/config/business.ts`.
 - Minimal, purposeful testing. Local git only — **no push without explicit user approval**.
+- **Lean architecture (D-32)**:
+  - Keep the code proportional to a simple business site.
+  - No single-use components for trivial elements.
+  - No new abstractions, providers, hooks, utilities, libraries or state management without a concrete need.
+  - Centralize content and configuration.
+  - Split files only when it clearly helps.
 
 ## 3. What is implemented (verified)
 
@@ -22,16 +28,16 @@ _Last updated: 2026-12-02 · Current state: Phase 3 complete, awaiting user appr
 
 **Phase 2 (approved)**:
 - Typed dictionaries `src/i18n/dictionaries/{he,en}.ts` (en must match the he shape).
-- Routes: `/he`, `/en` + `/projects`, `/packages`, `/contact`, `/terms`, `/privacy` (**temporary placeholders**, `ComingSoon` component). Paths live in `src/config/navigation.ts`.
+- Routes: `/he`, `/en` + `/projects`, `/packages`, `/contact`, `/terms`, `/privacy` (placeholders using `ComingSoon`; Projects replaced in Phase 4, the others are still placeholders). Paths live in `src/config/navigation.ts`.
 - Layout `src/app/[locale]/layout.tsx`: skip link, Header, `<main id="main">`, Footer, floating WhatsApp, accessibility panel, pre-paint script.
 - Header: sticky floating bar, transparent → solid on scroll (no size change), active underline, hamburger below 1200px (focus trap, Escape, scroll lock), CTA → Contact.
 - Language switcher: same path in the other language, keeps `#anchor`, `NEXT_LOCALE` cookie; `/` redirects to the remembered language (default `/he`).
 - Footer: 4 columns, Forest Green, placeholder contact details, legal links, cached copyright year.
-- WhatsApp: `src/config/whatsapp.ts` (`whatsappUrl(locale, key, vars)`; templates `general`, `package` with `{package}`, `contact`).
+- WhatsApp: `src/config/whatsapp.ts` (`whatsappUrl(locale, key, vars)`; templates `general`, `package` with `{package}`, `project` with `{project}` (Phase 4), `contact`).
 - Accessibility panel: text size 87.5–137.5%, high contrast, highlight links, readable font, stop animations, reset; localStorage + `data-a11y-*` on `<html>`; CSS in `src/styles/accessibility.css`.
 - 404: localized `app/[locale]/not-found.tsx` + `[...rest]` catch-all; non-locale URLs rewritten to the Hebrew 404 (status 404).
 
-**Phase 3 (awaiting approval)**: real homepage at `src/app/[locale]/page.tsx`, sections in `src/components/home/`:
+**Phase 3 (approved 2026-12-03)**: real homepage at `src/app/[locale]/page.tsx`, sections in `src/components/home/`:
 - Hero: photo with an ivory wash, spec copy, CTAs to Contact and Projects, 4 feature cards (1 & 3 white, 2 & 4 forest); the photo is mirrored in English.
 - Process: horizontal timeline ≥1200px, vertical below.
 - Projects carousel: 10 random projects per session via sessionStorage; native scroll-snap, mouse drag, prev/next buttons; no autoplay.
@@ -40,21 +46,47 @@ _Last updated: 2026-12-02 · Current state: Phase 3 complete, awaiting user appr
 - Contact: details and Call/WhatsApp buttons from `business.ts`, plus the **shared form** `src/components/contact/ContactForm.tsx`.
 - Content lives in `src/content/home.ts`, `services.ts` (extended) and `projects.ts` (**12 fictional demo projects**). The 14 temporary Unsplash images are registered in `src/config/images.ts` and `docs/IMAGE_CREDITS.md`.
 - The form POSTs to `/api/contact` and shows success **only** on a 2xx response with `{ ok: true }`. The route does not exist until Phase 6, so a valid submission currently shows the failure message.
-- Temporary placeholder pages exist at `/[locale]/projects/[slug]`. Unknown slugs return a real 404 via a `next.config.ts` rewrite generated from the project list (D-29).
+- Unknown project slugs return a real 404 via a `next.config.ts` rewrite generated from the project list (D-29).
+
+**Phase 4 (awaiting approval)**:
+- **Projects page** `src/app/[locale]/projects/page.tsx`:
+  - Product-type filter (`src/components/projects/ProjectFilter.tsx`): All plus the 4 service categories, as toggle buttons with a live count.
+  - The selection is kept in the URL as `?type=`, applied client-side after hydration (D-34).
+  - Card grid: 3, 2 or 1 columns.
+  - Empty state with "Show all" and a contact link.
+- **Detail template** `src/app/[locale]/projects/[slug]/page.tsx` + `page.module.css` (D-33):
+  - Back link, intro and main visual.
+  - Story: About, Challenge, Goals, Solution.
+  - Details panel: industry, product type, technology tags.
+  - Optional gallery, and a contact CTA card (Contact + WhatsApp `project` template).
+  - Every section is optional and renders only if its data exists.
+- **Shared card** `src/components/projects/ProjectCard.tsx` (+ `projectCardData()`), used by the homepage carousel and the Projects page (D-35).
+- **Data** `src/content/projects.ts`:
+  - 12 fictional demo projects with optional detail fields; some are deliberately left out.
+  - Page/detail labels in `projectsContent`.
+  - **Type-only imports**, because `next.config.ts` loads this file.
+- **Images**: 8 temporary Unsplash gallery images (licenses checked), making **22 images** in total in `src/config/images.ts` and `docs/IMAGE_CREDITS.md`.
 
 ## 4. Not implemented
 
-- Projects page with filter + real detail template (4), Packages (5), Contact page and `/api/contact` delivery via Resend (6), SEO files, legal pages and the Accessibility Statement (7), final QA (8). Not deployed.
+- Packages (5), Contact page and `/api/contact` delivery via Resend (6), SEO files, legal pages and the Accessibility Statement (7), final QA (8). Not deployed.
 
 ## 5. Architecture and dependencies
 
 - Dependencies: `next` 16.5, `react` 19.3, `lucide-react` 1.86. Dev: `typescript`, `eslint`, `eslint-config-next`.
-- `src/app/[locale]/` routes · `src/components/{brand,layout,floating,motion,ui}` · `src/config/` (site, business, brand, images, navigation, whatsapp) · `src/content/` (services) · `src/i18n/` (config, server, dictionaries) · `src/lib/accessibility.ts` · `src/styles/`.
-- **Rules for new code**: every page/layout gets the locale via `getLocale()` (`src/i18n/server.ts`); pages must not render `<main>`; use `useId` for form field ids (Next keeps hidden routes in the DOM with Activity); avoid raw `new Date()`/`Math.random()` during server prerender (use `"use cache"` or client-only code); with Cache Components a `notFound()` after awaiting dynamic params streams a 200, so return real 404s by checking before render (rewrite, D-29); `<Image>` uses `preload`, not the deprecated `priority`; the global `ul[role="list"]` reset sets `padding: 0`, so list padding in modules needs higher specificity.
+- 79 files under `src/` (components with their CSS Modules, routes, config, content, i18n, styles).
+- `src/app/[locale]/` holds the routes.
+- `src/components/{brand,layout,floating,motion,ui,home,contact,projects}`
+- `src/config/` (site, business, brand, images, navigation, whatsapp)
+- `src/content/` (home, services, projects)
+- `src/i18n/` (config, server, dictionaries) · `src/lib/accessibility.ts` · `src/styles/`.
+- **Rules for new code**: every page/layout gets the locale via `getLocale()` (`src/i18n/server.ts`); pages must not render `<main>`; use `useId` for form field ids (Next keeps hidden routes in the DOM with Activity); avoid raw `new Date()`/`Math.random()` during server prerender (use `"use cache"` or client-only code); with Cache Components a `notFound()` after awaiting dynamic params streams a 200, so return real 404s by checking before render (rewrite, D-29); `<Image>` uses `preload`, not the deprecated `priority`; the global `ul[role="list"]` reset sets `padding: 0`, so list padding in modules needs higher specificity; `src/content/projects.ts` must keep type-only imports (`next.config.ts` loads it, D-35).
 
 ## 6. Key decisions
 
-See PROJECT_DECISIONS.md. Most relevant: T1–T12 (stack), D-1 (text shade, approved), D-10–D-20 (Phase 2 infrastructure), D-21–D-30 (Phase 3: images, hero, process, carousel randomness, demo projects, services, about, contact-form success rule, project 404s, `preload`), D-31 (Accessibility Statement in Phase 7).
+See PROJECT_DECISIONS.md. Most relevant: T1–T12 (stack), D-1 (text shade, approved), D-10–D-20 (Phase 2 infrastructure), D-21–D-30 (Phase 3: images, hero, process, carousel randomness, demo projects, services, about, contact-form success rule, project 404s, `preload`), D-31 (Accessibility Statement in Phase 7), D-32 (lean architecture, standing rule), D-33–D-36 (Phase 4: detail template, URL-backed filter and empty state, shared card / type-only imports, demo detail content and gallery images).
+
+Git: local only, no remote. Commits `6148518` (Phase 1), `9de5fc3` (Phase 2), `5109245` (Phase 3), then the Phase 4 commit (see `git log`). Nothing has been pushed.
 
 ## 7. Verification actually performed
 
@@ -65,26 +97,38 @@ See PROJECT_DECISIONS.md. Most relevant: T1–T12 (stack), D-1 (text shade, appr
   - **57/57** headless-Chrome checks pass: section order; hero; process layouts; carousel randomness per session, buttons, drag, links and RTL/LTR direction; services grid and shades; about; contact links; form validation, focus, loading, **failure-not-success without the endpoint**, values kept, honeypot, reset; no overflow at 390/820px; no JS errors.
   - All accessibility options were tested at maximum on the homepage, with no overflow.
   - Screenshots were reviewed for desktop HE/EN, tablet and mobile.
+- Phase 4:
+  - tsc, eslint and `next build` pass. HTTP: Projects pages and all 24 detail pages return 200; unknown or extra-segment slugs return 404.
+  - **61/61** headless-Chrome checks pass: filter, count and live region, URL state, deep link, invalid value, back-navigation keeps the filter, keyboard and focus; detail sections, headings, optional sections left out, gallery, CTA links, RTL/LTR layouts and arrows; homepage carousel links; tablet and mobile layouts; accessibility options at maximum with no overflow; no JS errors.
+  - **11/11** empty-state checks on a temporary build with an empty category (data restored and verified afterwards).
+  - Phase 3 regression **57/57**.
+  - Screenshots reviewed.
 - Not verified: real devices, Safari/Firefox, screen readers, real WhatsApp/phone, email delivery, dev server.
 
 ## 8. Known issues / open questions
 
 - The contact form shows the failure state for every valid submission until Phase 6 adds `/api/contact` (intended; never a false success).
-- All 12 projects (fictional) and 14 images are temporary demo content.
-- Projects/Packages/Contact/Terms/Privacy and project detail pages are still placeholders.
+- All 12 projects (fictional) and 22 images are temporary demo content.
+- Packages/Contact/Terms/Privacy are still placeholders. The project CTA's Contact link goes to the placeholder Contact page until Phase 6.
+- Opening a `?type=` link briefly shows All before the filter applies (static page). The language switcher does not keep `?type=`.
 - `/favicon.ico` 404 on 404 pages (harmless).
+- In progress: nothing.
+- Blockers for later phases:
+  - Phase 6 needs Resend credentials and the sender/recipient emails.
+  - Launch needs the real business details, logo, projects and images.
 
 ## 9. Remaining tasks
 
-Phases 4–8 (see PROJECT_STATUS.md).
+Phases 5–8 (see PROJECT_STATUS.md).
 
 ## 10. Exact next step
 
-After user approval: **Phase 4 — Projects and dynamic project pages**.
-- Build `/[locale]/projects` with a category filter (the 4 service ids) and an empty state.
-- Replace the placeholder `/[locale]/projects/[slug]/page.tsx` with the reusable detail template. Every detail field is optional: industry, hero visual, description, challenge, goals, solution, gallery, technologies, contact CTA.
-- Extend `src/content/projects.ts` with those fields for the 12 demo projects. Add gallery images to `src/config/images.ts` and `docs/IMAGE_CREDITS.md` if used.
-- Keep the slug-404 rewrite in `next.config.ts`.
+After user approval: **Phase 5 — Packages and pricing**.
+- Build `/[locale]/packages` to replace the placeholder.
+- Package data goes in one file in `src/content/` (bilingual). Every package and price is **demo/placeholder, clearly marked temporary**; nothing invented is presented as final pricing.
+- Package cards with a contact CTA and the existing WhatsApp `package` template (`{package}`).
+- Follow D-32: reuse Section, SectionHeading, Card and Button; no new dependencies.
+- At the end of Phase 5: verify (tsc, eslint, build, browser checks in HE/EN and responsive), update all three tracking docs, commit locally, report, and wait for approval.
 
 ## 11. Ready-to-copy prompt for a new ChatGPT conversation
 
@@ -93,9 +137,28 @@ I'm building the 5THGROUP business website: Next.js 16.5 App Router (Cache Compo
 
 Below are the three tracking documents (PROJECT_STATUS.md, PROJECT_DECISIONS.md, CHATGPT_HANDOFF.md). They are the source of truth for what is implemented, decided and next.
 
-Rules: follow approved decisions and never silently change them; don't invent business facts (use the placeholders in src/config/business.ts); no analytics of any kind; minimal dependencies; minimal, purposeful testing; the contact form must never show success unless delivery succeeded; accessibility settings change nothing until the visitor activates them; documentation must reflect actual, verified state. Every page/layout gets the locale via getLocale() from src/i18n/server.ts; pages don't render <main> (the layout does); interface strings go in src/i18n/dictionaries (he.ts defines the shape, en.ts must match).
+Rules:
+- Follow approved decisions and never change them silently.
+- Don't invent business facts; use the placeholders in src/config/business.ts.
+- No analytics or tracking of any kind.
+- Minimal dependencies; minimal, purposeful testing.
+- The contact form must never show success unless delivery succeeded.
+- Accessibility settings change nothing until the visitor activates them.
+- Documentation must reflect the actual, verified state.
+- Keep the architecture lean and proportional (D-32): no single-use components for trivial elements; no new abstractions, hooks, providers, utilities or libraries without a concrete need; keep content and configuration centralized; split files only when it clearly helps.
 
-Current state: Phases 0–2 approved; Phase 3 (homepage: hero, process, projects carousel, services, about, contact section with shared form UI) complete, awaiting approval. Next: Phase 4 — projects page and project detail pages.
+Code conventions:
+- Every page and layout gets the locale via getLocale() from src/i18n/server.ts.
+- Pages don't render <main>; the layout does.
+- Interface strings go in src/i18n/dictionaries (he.ts defines the shape; en.ts must match).
+- Page content goes in src/content/.
+
+Current state:
+- Phases 0–3 are approved.
+- Phase 4 (Projects page with the product-type filter and empty state, the reusable project detail template, and the 12 demo projects with optional detail fields) is complete and committed locally. It is awaiting my approval.
+- Nothing is in progress.
+
+Next, only after I approve Phase 4: Phase 5, the Packages page (demo package data marked temporary, package cards, the WhatsApp package message, and a contact CTA).
 
 [paste the three documents here]
 ```

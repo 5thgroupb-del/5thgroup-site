@@ -31,7 +31,9 @@ Requires Node.js 20.9+ (developed on Node 26).
 | WhatsApp message templates (number is in business.ts) | `src/config/whatsapp.ts` |
 | Homepage text (hero, process, about, contact) | `src/content/home.ts` |
 | Service categories (cards, footer, project types) | `src/content/services.ts` |
-| Projects (**demo data — replace before publishing**) | `src/content/projects.ts` |
+| Projects (**demo data — replace before publishing**): add/edit/remove a project; detail sections appear only for filled-in fields | `src/content/projects.ts` (`projects`) |
+| Projects page and project detail labels | `projectsContent` in `src/content/projects.ts` |
+| Project images and gallery images | `src/config/images.ts` + `docs/IMAGE_CREDITS.md` |
 | Contact form labels and messages | `contactForm` in `src/i18n/dictionaries/he.ts`, `en.ts` |
 | Accessibility panel behaviour / styles | `src/lib/accessibility.ts`, `src/styles/accessibility.css` |
 | Colors, typography, spacing, motion | `src/styles/tokens.css` |
@@ -51,6 +53,7 @@ src/
     contact/           ContactForm (shared by the homepage and, from Phase 6, the Contact page)
     floating/          WhatsApp button, accessibility panel
     home/              homepage sections (Hero, Process, Projects carousel, Services, About, Contact)
+    projects/          ProjectCard (shared by the carousel and the Projects page), ProjectFilter
     layout/            Header, Footer, LanguageSwitcher, Container, Section, SectionHeading
     motion/            Reveal (scroll reveal)
     ui/                Button, Card, IconBadge, SiteImage

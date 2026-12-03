@@ -1,16 +1,46 @@
-// TEMPORARY placeholder route — real page built in a later phase.
 import type { Metadata } from "next";
-import { getDictionary } from "@/i18n/dictionaries";
 import { getLocale } from "@/i18n/server";
-import { ComingSoon } from "@/components/layout/ComingSoon";
+import { href, routes } from "@/config/navigation";
+import { projects, projectsContent } from "@/content/projects";
+import { services } from "@/content/services";
+import { Section } from "@/components/layout/Section";
+import { SectionHeading } from "@/components/layout/SectionHeading";
+import { projectCardData } from "@/components/projects/ProjectCard";
+import { ProjectFilter } from "@/components/projects/ProjectFilter";
 
 export async function generateMetadata(): Promise<Metadata> {
-  const dict = getDictionary(await getLocale());
-  return { title: dict.pages.projects, robots: { index: false, follow: true } };
+  const locale = await getLocale();
+  return {
+    title: projectsContent.page.title[locale],
+    description: projectsContent.meta.description[locale],
+  };
 }
 
-export default async function Page() {
+export default async function ProjectsPage() {
   const locale = await getLocale();
-  const dict = getDictionary(locale);
-  return <ComingSoon locale={locale} dict={dict} title={dict.pages.projects} />;
+  const t = projectsContent.page;
+
+  return (
+    <Section spacing="default">
+      <SectionHeading level={1} eyebrow={t.eyebrow[locale]} title={t.title[locale]} intro={t.intro[locale]} />
+      <ProjectFilter
+        items={projects.map((project) => projectCardData(project, locale))}
+        categories={services.map((service) => ({ id: service.id, label: service.title[locale] }))}
+        locale={locale}
+        contactHref={href(locale, routes.contact)}
+        labels={{
+          filter: t.filterLabel[locale],
+          all: t.all[locale],
+          countOne: t.countOne[locale],
+          countMany: t.countMany[locale],
+          list: t.listLabel[locale],
+          viewProject: t.viewProject[locale],
+          emptyTitle: t.emptyTitle[locale],
+          emptyText: t.emptyText[locale],
+          emptyShowAll: t.emptyShowAll[locale],
+          emptyContact: t.emptyContact[locale],
+        }}
+      />
+    </Section>
+  );
 }

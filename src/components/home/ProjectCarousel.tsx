@@ -1,25 +1,13 @@
 "use client";
 
-import Link from "next/link";
 import { useEffect, useLayoutEffect, useMemo, useRef, useState, useSyncExternalStore, type PointerEvent } from "react";
 import { ArrowLeft, ArrowRight } from "lucide-react";
 import type { Locale } from "@/i18n/config";
-import type { SiteImageAsset } from "@/config/images";
-import { SiteImage } from "@/components/ui/SiteImage";
+import { ProjectCard, type ProjectCardData } from "@/components/projects/ProjectCard";
 import styles from "./ProjectCarousel.module.css";
 
-export type CarouselProject = {
-  slug: string;
-  href: string;
-  name: string;
-  /** Product type label, e.g. "Landing page". */
-  type: string;
-  summary: string;
-  image: SiteImageAsset | undefined;
-};
-
 type ProjectCarouselProps = {
-  items: CarouselProject[];
+  items: ProjectCardData[];
   count: number;
   locale: Locale;
   labels: { region: string; previous: string; next: string; viewProject: string };
@@ -104,7 +92,7 @@ export function ProjectCarousel({ items, count, locale, labels }: ProjectCarouse
   );
   const visible = order
     .map((slug) => items.find((item) => item.slug === slug))
-    .filter((item): item is CarouselProject => Boolean(item));
+    .filter((item): item is ProjectCardData => Boolean(item));
 
   const trackRef = useRef<HTMLUListElement>(null);
   const drag = useRef<{ x: number; left: number; moved: boolean } | null>(null);
@@ -215,25 +203,12 @@ export function ProjectCarousel({ items, count, locale, labels }: ProjectCarouse
       >
         {visible.map((project) => (
           <li key={project.slug} className={styles.slide}>
-            <Link href={project.href} className={`${styles.card} group-hover`}>
-              <SiteImage
-                image={project.image}
-                locale={locale}
-                ratio="4 / 5"
-                sizes="(max-width: 767px) 82vw, (max-width: 1199px) 42vw, 380px"
-                zoomOnHover
-                className={styles.image}
-              />
-              <div className={styles.body}>
-                <p className={styles.type}>{project.type}</p>
-                <h3 className={styles.name}>{project.name}</h3>
-                <p className={styles.summary}>{project.summary}</p>
-                <span className={styles.more}>
-                  {labels.viewProject}
-                  <ArrowRight className={`${styles.moreArrow} flip-rtl`} size={16} strokeWidth={1.75} aria-hidden="true" />
-                </span>
-              </div>
-            </Link>
+            <ProjectCard
+              project={project}
+              locale={locale}
+              viewLabel={labels.viewProject}
+              sizes="(max-width: 767px) 82vw, (max-width: 1199px) 42vw, 380px"
+            />
           </li>
         ))}
       </ul>

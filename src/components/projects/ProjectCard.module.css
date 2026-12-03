@@ -1,0 +1,70 @@
+/* Borderless, floating card: image + text (homepage carousel, Projects page). */
+.card {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-4);
+  block-size: 100%;
+  color: inherit;
+  text-decoration: none;
+  border-radius: var(--radius-card);
+}
+
+.card img {
+  -webkit-user-drag: none;
+}
+
+.image {
+  background: var(--color-bg-alt);
+}
+
+.body {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+}
+
+.type {
+  font-size: var(--text-caption);
+  font-weight: var(--fw-medium);
+  color: var(--color-text-muted);
+}
+
+.name {
+  font-size: var(--text-h3);
+  line-height: 1.3;
+}
+
+.summary {
+  font-size: var(--text-body);
+  color: var(--color-text-muted);
+  line-height: 1.6;
+}
+
+.more {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-2);
+  margin-block-start: var(--space-2);
+  font-weight: var(--fw-medium);
+  color: var(--color-brand);
+}
+
+.moreArrow {
+  transition: translate var(--duration-base) var(--ease-out);
+}
+
+.card:hover .moreArrow,
+.card:focus-visible .moreArrow {
+  translate: 3px 0;
+}
+
+[dir="rtl"] .card:hover .moreArrow,
+[dir="rtl"] .card:focus-visible .moreArrow {
+  translate: -3px 0;
+}
+
+.card:hover .name {
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 0.2em;
+}
