@@ -13,9 +13,10 @@
   grid-column: 1 / -1;
 }
 
-/* Subtle depth under the photo (frame keeps its size, crop and radius). */
+/* Same resting shadow as the site's cards and the contact form card
+   (frame keeps its size, crop and radius). */
 .image {
-  box-shadow: var(--shadow-media);
+  box-shadow: var(--shadow-card);
 }
 
 .copy {

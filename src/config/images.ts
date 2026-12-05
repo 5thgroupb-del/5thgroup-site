@@ -57,7 +57,7 @@ export const images = {
     width: 2400,
     height: 1600,
     alt: { he: "5th group סטודיו", en: "5thgroup studio" },
-    demo: true,
+    demo: false,
     credit: unsplash("Kimon Maritz", "worms-eye-view-photography-of-concrete-building-mQiZnKwGXW0"),
   },
   /** Default social-sharing (Open Graph) image: a 1200×630 JPG crop of the hero photo. */
@@ -66,7 +66,7 @@ export const images = {
     width: 1200,
     height: 630,
     alt: { he: "5th group סטודיו", en: "5thgroup studio" },
-    demo: true,
+    demo: false,
     credit: unsplash("Kimon Maritz", "worms-eye-view-photography-of-concrete-building-mQiZnKwGXW0"),
   },
   about: {
@@ -74,7 +74,7 @@ export const images = {
     width: 1600,
     height: 1067,
     alt: { he: "מחשב נייד פתוח על שולחן עבודה מעץ", en: "Open laptop on a wooden work desk" },
-    demo: true,
+    demo: false,
     credit: unsplash("Kari Shea", "macbook-pro-on-top-of-brown-table-1SAnrIxw5OY"),
   },
   //BALANCE - Landing page
@@ -83,7 +83,7 @@ export const images = {
     width: 1050,
     height: 1400,
     alt: { he: "בית קפה מואר עם דלפק מעוגל", en: "Bright coffee shop with a curved counter" },
-    demo: true,
+    demo: false,
     credit: unsplash("Keghan Crossland", "modern-coffee-shop-interior-with-curved-counter-ZZxmc66SjfM"),
   },
   projectBakery: {
@@ -132,7 +132,7 @@ export const images = {
     width: 1400,
     height: 934,
     alt: { he: "חדר טיפולים במרפאת שיניים", en: "Treatment room in a dental clinic" },
-    demo: true,
+    demo: false,
     credit: unsplash("Kari Bjorn Photography", "a-dental-room-with-a-desk-and-chairs-Fdku_oMrDvk"),
   },
   //Carmel.Vet Care - business
