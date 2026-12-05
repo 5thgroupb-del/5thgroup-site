@@ -62,7 +62,7 @@ export const images = {
   },
   /** Default social-sharing (Open Graph) image: a 1200×630 JPG crop of the hero photo. */
   ogDefault: {
-    src: "/images/og/default.jpg",
+    src: "/images/og/og.png",
     width: 1200,
     height: 630,
     alt: { he: "5th group סטודיו", en: "5thgroup studio" },
@@ -70,7 +70,7 @@ export const images = {
     credit: unsplash("Kimon Maritz", "worms-eye-view-photography-of-concrete-building-mQiZnKwGXW0"),
   },
   about: {
-    src: "/images/about/workspace.webp",
+    src: "/images/about/about.png",
     width: 1600,
     height: 1067,
     alt: { he: "מחשב נייד פתוח על שולחן עבודה מעץ", en: "Open laptop on a wooden work desk" },
