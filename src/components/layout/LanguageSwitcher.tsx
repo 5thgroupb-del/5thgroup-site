@@ -26,6 +26,8 @@ type Props = {
 /**
  * Switches to the same page in the other language (/he/projects ↔ /en/projects),
  * keeping any #section anchor, and remembers the choice in a cookie.
+ * Prefetch is off: the switch is rarely clicked, and prefetching the other
+ * language added background work during every page load.
  */
 export function LanguageSwitcher({ locale, labels, otherShort, className }: Props) {
   const pathname = usePathname() ?? `/${locale}`;
@@ -48,6 +50,7 @@ export function LanguageSwitcher({ locale, labels, otherShort, className }: Prop
   return (
     <Link
       href={target}
+      prefetch={false}
       hrefLang={other}
       lang={other}
       onClick={handleClick}
