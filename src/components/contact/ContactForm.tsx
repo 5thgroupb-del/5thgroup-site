@@ -1,6 +1,6 @@
 "use client";
 
-import { useId, useRef, useState, type FormEvent, type ReactNode } from "react";
+import { useId, useRef, useState, useSyncExternalStore, type FormEvent, type ReactNode } from "react";
 import { AlertCircle, CheckCircle2 } from "lucide-react";
 import type { Locale } from "@/i18n/config";
 import type { Dictionary } from "@/i18n/dictionaries";
@@ -11,7 +11,7 @@ import styles from "./ContactForm.module.css";
 /**
  * Shared contact form (homepage Contact section and the Contact page).
  *
- * Delivery: POST /api/contact (src/app/api/contact/route.ts → Resend).
+ * Delivery: POST /api/contact (src/app/api/contact/route.ts → Formspree).
  * Validation rules are shared with the server route (src/lib/contact.ts).
  * SUCCESS IS SHOWN ONLY when the server answers 2xx with `{ ok: true }`.
  * Anything else — network error, missing route, 4xx/5xx, unexpected body —
@@ -25,6 +25,19 @@ type Labels = Dictionary["contactForm"];
 
 const FIELD_ORDER: Field[] = ["name", "phone", "email", "message"];
 
+/**
+ * False in the server HTML and during hydration, true once React handles the
+ * form. Until then the submit button is disabled: the form has no action, so a
+ * native submission (click or Enter) would reload the page and lose the input.
+ */
+const subscribeNever = () => () => {};
+const useHydrated = () =>
+  useSyncExternalStore(
+    subscribeNever,
+    () => true,
+    () => false,
+  );
+
 function validate(data: FormData, t: Labels): Errors {
   const keys = validateContact(readContactValues((key) => data.get(key)));
   return Object.fromEntries(Object.entries(keys).map(([field, key]) => [field, t.errors[key]]));
@@ -35,13 +48,16 @@ export function ContactForm({ locale, labels: t }: { locale: Locale; labels: Lab
   const [status, setStatus] = useState<Status>("idle");
   const [errors, setErrors] = useState<Errors>({});
   const statusRef = useRef<HTMLDivElement>(null);
+  const hydrated = useHydrated();
+  // Set synchronously, so clicks arriving before React re-renders cannot send twice.
+  const sendingRef = useRef(false);
 
   const fieldId = (field: string) => `${id}-${field}`;
   const errorId = (field: Field) => `${id}-${field}-error`;
 
   const onSubmit = async (event: FormEvent<HTMLFormElement>) => {
     event.preventDefault();
-    if (status === "submitting") return; // no duplicate submissions
+    if (sendingRef.current) return; // no duplicate submissions
 
     const form = event.currentTarget;
     const data = new FormData(form);
@@ -55,6 +71,7 @@ export function ContactForm({ locale, labels: t }: { locale: Locale; labels: Lab
       return;
     }
 
+    sendingRef.current = true;
     setStatus("submitting");
     let delivered = false;
     try {
@@ -68,6 +85,7 @@ export function ContactForm({ locale, labels: t }: { locale: Locale; labels: Lab
     } catch {
       delivered = false;
     }
+    sendingRef.current = false;
 
     if (delivered) {
       form.reset(); // only after a confirmed delivery
@@ -206,7 +224,7 @@ export function ContactForm({ locale, labels: t }: { locale: Locale; labels: Lab
       </div>
 
       <div className={styles.actions}>
-        <Button type="submit" loading={submitting} fullWidthOnMobile>
+        <Button type="submit" loading={submitting} disabled={!hydrated} fullWidthOnMobile>
           {submitting ? t.submitting : t.submit}
         </Button>
         <Button type="reset" variant="secondary" disabled={submitting} fullWidthOnMobile>

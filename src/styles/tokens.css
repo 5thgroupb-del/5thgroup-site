@@ -15,6 +15,7 @@
   --palette-charcoal: #242722;   /* Primary text */
   --palette-warm-gray: #77786f;  /* Secondary text — large text / non-text only */
   --palette-stone: #e2e2d0;      /* Borders */
+  --palette-champagne: #eae5d9;  /* Warm sand — annual services section (Packages page) */
   --palette-white: #ffffff;
 
   /* Derived (not new hues): accessible shade of Warm Gray for small text.
@@ -78,6 +79,7 @@
 
   /* ---- Layout ---------------------------------------------------------- */
   --width-max: 1440px;
+  --frame-inset: 12px;         /* side inset of the hero frame and the header bar (they line up) */
   --width-content: 1200px;
   --gutter: 20px;              /* mobile   (≤767)   */
   --grid-gap: 16px;
@@ -104,6 +106,13 @@
   /* Cards: soft, low-opacity depth; hover deepens it only slightly. */
   --shadow-card: 0 1px 2px rgba(96, 96, 96, 0.674), 0 8px 24px -6px rgba(157, 157, 157, 0.52);
   --shadow-card-hover: 0 2px 4px rgba(36, 39, 34, 0.05), 0 14px 32px -8px rgba(136, 136, 136, 0.12);
+  /* Static (non-link) cards on pointer hover: same base, slightly deeper spread. */
+  --shadow-card-static-hover: 0 1px 2px rgba(96, 96, 96, 0.674), 0 12px 30px -8px rgba(157, 157, 157, 0.6);
+  /* Hero feature cards: forest-tinted, tight contact + soft drop; hover deepens it a little. */
+  --shadow-hero-card: 0 1px 2px rgba(36, 71, 53, 0.1), 0 10px 28px -10px rgba(36, 71, 53, 0.26);
+  --shadow-hero-card-hover: 0 2px 4px rgba(36, 71, 53, 0.12), 0 16px 36px -12px rgba(36, 71, 53, 0.32);
+  /* Content photos (About): low, wide and forest-tinted so it never competes with the image. */
+  --shadow-media: 0 2px 6px rgba(36, 71, 53, 0.06), 0 18px 40px -18px rgba(36, 71, 53, 0.3);
 
   /* ---- Motion ---------------------------------------------------------- */
   --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
@@ -111,10 +120,135 @@
   --duration-base: 350ms;
   --duration-slow: 650ms;
 
+  /* ---- Hero & header "Organic Premium" (tuning) ------------------------
+     Hero: three large, soft colour focuses on the hero SECTION background,
+     behind the photo frame — the photo is never tinted (Hero.module.css).
+     Focus position x / y and size (ellipse radii w / h) are % of the section,
+     measured as seen in Hebrew (copy on the right); English mirrors them. Each focus fades inner → outer → clear;
+     the % in "-inner-mix" / "-outer-mix" is that colour's strength.
+     Mobile values here; tablet/desktop (≥768) positions in the media block below. */
+  --hero-ivory: #f5f2ea;
+  --hero-sand: #eae5d9;
+  --hero-sage: #82977d;
+  --hero-olive: #b2ad79;
+  --hero-forest: #244735;
+
+  --hero-glow-opacity: 1;            /* all focuses: 0 = off … 1 = full */
+
+  /* Focus 1 — depth: forest core into sage (mobile: left side, by the buttons/cards) */
+  --hero-focus-1-inner: var(--hero-forest);
+  --hero-focus-1-inner-mix: 72%;
+  --hero-focus-1-outer: var(--hero-sage);
+  --hero-focus-1-outer-mix: 55%;
+  --hero-focus-1-x: 0%;
+  --hero-focus-1-y: 74%;
+  --hero-focus-1-w: 75%;
+  --hero-focus-1-h: 32%;
+
+  /* Focus 2 — warmth: olive into sand (mobile: bottom right, between the cards) */
+  --hero-focus-2-inner: var(--hero-olive);
+  --hero-focus-2-inner-mix: 65%;
+  --hero-focus-2-outer: var(--hero-sand);
+  --hero-focus-2-outer-mix: 60%;
+  --hero-focus-2-x: 100%;
+  --hero-focus-2-y: 100%;
+  --hero-focus-2-w: 75%;
+  --hero-focus-2-h: 32%;
+
+  /* Focus 3 — light: ivory behind the copy (keeps text contrast) */
+  --hero-focus-3-inner: var(--hero-ivory);
+  --hero-focus-3-inner-mix: 90%;
+  --hero-focus-3-outer: var(--hero-sand);
+  --hero-focus-3-outer-mix: 35%;
+  --hero-focus-3-x: 55%;
+  --hero-focus-3-y: 26%;
+  --hero-focus-3-w: 95%;
+  --hero-focus-3-h: 38%;
+
+  /* Ambient motion: slow drift / breathing of the focuses (content never moves).
+     Off: --hero-motion: paused. Always off with reduced motion. */
+  --hero-motion: running;            /* running | paused */
+  --hero-motion-depth: 38s;          /* cycle of focus 1; longer = slower */
+  --hero-motion-light: 53s;          /* cycle of focuses 2 + 3 */
+  --hero-motion-shift: 5%;           /* how far the focuses drift */
+  --hero-motion-grow: 1.12;          /* how much they widen (1 = no size change) */
+
+  /* Header bar: ivory with a touch of sage. Top of page → translucent;
+     after scrolling → nearly opaque. */
+  --header-bg-top: rgba(245, 242, 234, 0.45);
+  --header-bg-scrolled: rgba(245, 242, 234, 0.94);
+  --header-tint: rgba(130, 151, 125, 0.1);           /* sage wash across the bar */
+  --header-border-top: rgba(130, 151, 125, 0.18);
+  --header-border-scrolled: rgba(130, 151, 125, 0.3);
+
+  /* ---- Homepage section ambient backgrounds (tuning) -------------------
+     Static, soft colour fields painted over each section's own colour
+     (Section.module.css hook `--section-ambient`; Projects in its own CSS).
+     Sizes are capped lengths that shrink with the viewport; colour strength is
+     "palette colour at N% × --ambient-strength" (lower on mobile, see below).
+     `none` instead of a gradient list = no ambient for that section.
+     Horizontal positions follow the reading direction: --ambient-x-start is
+     the side where headings start (right in Hebrew), --ambient-x-end the far
+     side, so colour stays away from the text in both languages. */
+  --ambient-strength: 0.8;              /* mobile; 1 from 768px (media block below) */
+  --ambient-sage: #82977d;
+  --ambient-olive: #b2ad79;
+  --ambient-x-start: 100%;               /* Hebrew (RTL); swapped for English below */
+  --ambient-x-end: 0%;
+  /* Vertical centre of the Services / Contact sage field. Mobile: over the
+     stacked cards / form (shows in the gaps and side margins); ≥768px: below. */
+  --ambient-services-y: 45%;
+  --ambient-contact-y: 72%;
+
+  /* Process (ivory): sage at the top far edge, olive at the bottom start edge;
+     the centre of the timeline stays calm */
+  --ambient-process:
+    radial-gradient(min(900px, 100vw) min(620px, 80vw) at var(--ambient-x-end) 12%,
+      color-mix(in srgb, var(--ambient-sage) calc(var(--ambient-strength) * 32%), transparent), transparent 72%),
+    radial-gradient(min(760px, 85vw) min(520px, 65vw) at var(--ambient-x-start) 100%,
+      color-mix(in srgb, var(--ambient-olive) calc(var(--ambient-strength) * 30%), transparent), transparent 72%);
+
+  /* Projects (white): a longer ivory fade at the top and bottom, so the white
+     band blends into the ivory sections around it. It ends before the images
+     start; no colour behind the images. */
+  --ambient-projects: linear-gradient(to bottom, var(--color-bg), transparent min(300px, 30%),
+    transparent max(calc(100% - 220px), 78%), var(--color-bg));
+
+  /* Services (ivory): a broad sage field behind and between the cards (centred
+     low, so the heading stays calm), olive at the top far edge */
+  --ambient-services:
+    radial-gradient(min(1200px, 130vw) min(680px, 160vw) at 50% var(--ambient-services-y),
+      color-mix(in srgb, var(--ambient-sage) calc(var(--ambient-strength) * 38%), transparent), transparent 70%),
+    radial-gradient(min(680px, 85vw) min(460px, 60vw) at var(--ambient-x-end) 0%,
+      color-mix(in srgb, var(--ambient-olive) calc(var(--ambient-strength) * 24%), transparent), transparent 72%);
+
+  /* About (light gray): a stronger light from the top start corner (behind the
+     heading, lifts it) and a faint sage depth in the bottom far corner; the
+     section keeps its gray identity */
+  --ambient-about:
+    radial-gradient(min(1000px, 110vw) min(640px, 80vw) at var(--ambient-x-start) 0%,
+      rgb(255 255 255 / calc(var(--ambient-strength) * 70%)), transparent 70%),
+    radial-gradient(min(820px, 95vw) min(560px, 70vw) at var(--ambient-x-end) 100%,
+      color-mix(in srgb, var(--ambient-sage) calc(var(--ambient-strength) * 20%), transparent), transparent 72%);
+
+  /* Contact (ivory, homepage only): sage around the form (the form itself sits
+     on its opaque white card) and a soft olive field reaching the heading area */
+  --ambient-contact:
+    radial-gradient(min(1100px, 125vw) min(760px, 150vw) at var(--ambient-x-end) var(--ambient-contact-y),
+      color-mix(in srgb, var(--ambient-sage) calc(var(--ambient-strength) * 34%), transparent), transparent 70%),
+    radial-gradient(min(820px, 95vw) min(560px, 70vw) at var(--ambient-x-start) 100%,
+      color-mix(in srgb, var(--ambient-olive) calc(var(--ambient-strength) * 26%), transparent), transparent 72%);
+
   /* ---- Layering -------------------------------------------------------- */
   --z-header: 50;
   --z-floating: 60;
   --z-overlay: 80;
+}
+
+/* English (LTR): headings start on the left, so the ambient sides swap. */
+:root[dir="ltr"] {
+  --ambient-x-start: 0%;
+  --ambient-x-end: 100%;
 }
 
 /* Tablet (768–1199) */
@@ -123,6 +257,23 @@
     --gutter: 32px;
     --grid-gap: 20px;
     --section-space: 96px;
+    --ambient-strength: 1;               /* section ambient backgrounds, tablet/desktop */
+    --ambient-services-y: 68%;
+    --ambient-contact-y: 55%;
+    /* Hero focuses, tablet/desktop: depth low on the photo side, warmth at
+       the top of the photo side, light behind the copy. */
+    --hero-focus-1-x: 6%;
+    --hero-focus-1-y: 92%;
+    --hero-focus-1-w: 60%;
+    --hero-focus-1-h: 75%;
+    --hero-focus-2-x: 26%;
+    --hero-focus-2-y: 0%;
+    --hero-focus-2-w: 48%;
+    --hero-focus-2-h: 58%;
+    --hero-focus-3-x: 80%;
+    --hero-focus-3-y: 38%;
+    --hero-focus-3-w: 52%;
+    --hero-focus-3-h: 62%;
   }
 }
 

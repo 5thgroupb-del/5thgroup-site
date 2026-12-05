@@ -1,3 +1,8 @@
+/* Static ambient background for this homepage section (tokens.css). */
+.ambient {
+  --section-ambient: var(--ambient-about);
+}
+
 .layout {
   row-gap: var(--space-7);
   align-items: center;
@@ -6,6 +11,11 @@
 .media,
 .copy {
   grid-column: 1 / -1;
+}
+
+/* Subtle depth under the photo (frame keeps its size, crop and radius). */
+.image {
+  box-shadow: var(--shadow-media);
 }
 
 .copy {

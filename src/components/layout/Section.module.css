@@ -1,5 +1,8 @@
 .section {
   position: relative;
+  /* Optional static ambient layer over the tone colour (homepage sections set
+     --section-ambient; values in tokens.css). Default: nothing. */
+  background-image: var(--section-ambient, none);
 }
 
 .space-default {
@@ -15,19 +18,19 @@
 }
 
 .ivory {
-  background: var(--color-bg);
+  background-color: var(--color-bg);
 }
 
 .sand {
-  background: var(--color-bg-alt);
+  background-color: var(--color-bg-alt);
 }
 
 .white {
-  background: var(--color-surface);
+  background-color: var(--color-surface);
 }
 
 .forest {
-  background: var(--color-brand);
+  background-color: var(--color-brand);
   color: var(--color-on-brand);
 }
 

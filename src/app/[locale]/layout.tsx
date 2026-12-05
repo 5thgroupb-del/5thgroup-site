@@ -5,8 +5,8 @@ import { getDictionary } from "@/i18n/dictionaries";
 import { getLocale } from "@/i18n/server";
 import { siteConfig } from "@/config/site";
 import { seo } from "@/content/seo";
-import { prePaintScript } from "@/lib/accessibility";
 import { Header } from "@/components/layout/Header";
+import { PrePaintScript } from "@/components/layout/PrePaintScript";
 import { Footer } from "@/components/layout/Footer";
 import { WhatsappButton } from "@/components/floating/WhatsappButton";
 import { AccessibilityPanel } from "@/components/floating/AccessibilityPanel";
@@ -37,9 +37,6 @@ export async function generateMetadata(): Promise<Metadata> {
     metadataBase: new URL(siteConfig.url),
     title: { default: siteConfig.name, template: `%s | ${siteConfig.name}` },
     description: seo.home.description[locale],
-    // Until the production domain is confirmed (NEXT_PUBLIC_SITE_URL), canonical and
-    // hreflang URLs would point to a placeholder host, so nothing may be indexed.
-    robots: siteConfig.isDomainPlaceholder ? { index: false, follow: false } : undefined,
   };
 }
 
@@ -61,7 +58,7 @@ export default async function LocaleLayout({ children }: LayoutProps<"/[locale]"
       suppressHydrationWarning
     >
       <head>
-        <script dangerouslySetInnerHTML={{ __html: prePaintScript }} />
+        <PrePaintScript />
       </head>
       <body>
         <a href="#main" className="skip-link">

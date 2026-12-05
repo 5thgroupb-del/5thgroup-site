@@ -8,8 +8,7 @@ import type { Localized } from "@/i18n/config";
  *  homepage, whose title is used as is.
  *
  *  Canonical URLs, hreflang, Open Graph and robots rules are built from these
- *  by src/lib/seo.ts. The domain comes from NEXT_PUBLIC_SITE_URL
- *  (src/config/site.ts); until it is set, every page is `noindex`.
+ *  by src/lib/seo.ts on the production domain (src/config/site.ts).
  * ============================================================================
  */
 export type PageSeo = { title: Localized; description: Localized };

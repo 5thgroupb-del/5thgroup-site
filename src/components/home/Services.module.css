@@ -1,3 +1,8 @@
+/* Static ambient background for this homepage section (tokens.css). */
+.ambient {
+  --section-ambient: var(--ambient-services);
+}
+
 .grid {
   display: grid;
   gap: var(--grid-gap);

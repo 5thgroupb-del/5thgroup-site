@@ -8,7 +8,7 @@ import { siteConfig } from "@/config/site";
 /**
  * Builds a page's metadata: title, description, canonical URL, hreflang
  * alternates (+ x-default → Hebrew), Open Graph and Twitter card.
- * Relative URLs resolve against `metadataBase` (NEXT_PUBLIC_SITE_URL), set in
+ * Relative URLs resolve against `metadataBase` (siteConfig.url), set in
  * the [locale] layout. Page texts live in src/content/seo.ts.
  */
 type PageMetadataInput = {

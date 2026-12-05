@@ -14,6 +14,8 @@ type CardProps = {
   bordered?: boolean;
   /** Subtle hover: border darkens and the shadow deepens slightly (no lift). Use when the card is a link. */
   interactive?: boolean;
+  /** Pointer-only hover for static (non-link) cards: faint sage border + slightly deeper shadow. */
+  quietHover?: boolean;
   padding?: "none" | "md" | "lg";
   as?: ElementType;
   className?: string;
@@ -25,6 +27,7 @@ export function Card({
   tone = "white",
   bordered = tone !== "forest" && tone !== "sage",
   interactive = false,
+  quietHover = false,
   padding = "md",
   as: Tag = "div",
   className,
@@ -37,6 +40,7 @@ export function Card({
         styles[tone],
         bordered && styles.bordered,
         interactive && styles.interactive,
+        quietHover && !interactive && styles.quietHover,
         styles[`pad-${padding}`],
         className,
       ]

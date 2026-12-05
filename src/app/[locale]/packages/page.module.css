@@ -1,3 +1,132 @@
+/* ---- Hero ----------------------------------------------------------------
+   Same frame as the homepage hero (`--frame-inset` sides, 16px radius, at most
+   `--width-max`). The photo keeps its composition: laptop and floating UI on
+   the right, open wall on the left — so the heading sits on the left in both
+   languages (in Hebrew the block moves to the inline end, text stays RTL).
+   Phones: a short photo banner, heading below it on the page background, so
+   the text never covers the laptop. */
+.hero {
+  padding-inline: var(--frame-inset);
+}
+
+.heroFrame {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  max-inline-size: var(--width-max);
+  margin-inline: auto;
+  border-radius: 16px;
+}
+
+.heroMedia {
+  block-size: 200px;
+  border-radius: 16px;
+}
+
+/* Photo framing: keep the laptop and the UI cards in view. */
+.heroMedia img {
+  object-position: 68% 60%;
+}
+
+.heroShade {
+  display: none;
+}
+
+.heroContent {
+  padding-block: var(--space-6) 0;
+}
+
+.heroHeading {
+  margin-block-end: 0;
+}
+
+@media (min-width: 768px) {
+  .heroFrame {
+    display: flex;
+    align-items: center;
+    min-block-size: 300px;
+  }
+
+  .heroMedia {
+    position: absolute;
+    inset: 0;
+    z-index: -2;
+    block-size: 100%;
+    border-radius: 0;
+  }
+
+  .heroMedia img {
+    object-position: 70% 58%;
+  }
+
+  /* Subtle charcoal shade: deepest behind the text (left), light over the laptop. */
+  .heroShade {
+    display: block;
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    background: linear-gradient(
+      to right,
+      color-mix(in srgb, var(--palette-charcoal) 66%, transparent) 0%,
+      color-mix(in srgb, var(--palette-charcoal) 58%, transparent) 40%,
+      color-mix(in srgb, var(--palette-charcoal) 22%, transparent) 64%,
+      color-mix(in srgb, var(--palette-charcoal) 10%, transparent) 100%
+    );
+  }
+
+  .heroContent {
+    inline-size: 100%;
+    padding-block: var(--space-7);
+  }
+
+  .heroHeading {
+    max-inline-size: min(52%, 560px);
+    gap: var(--space-3);
+  }
+
+  [dir="rtl"] .heroHeading {
+    margin-inline-start: auto; /* to the photo's open (left) side */
+  }
+
+  .heroHeading :is(h1, p) {
+    color: var(--color-on-brand);
+  }
+
+  .heroHeading :global(.t-eyebrow) {
+    color: var(--color-on-brand);
+  }
+
+  .heroHeading :global(.t-display) {
+    font-size: clamp(2.5rem, 1.6rem + 2vw, 3.5rem);
+  }
+}
+
+@media (min-width: 1200px) {
+  .heroFrame {
+    min-block-size: clamp(320px, 24vw, 350px);
+  }
+
+  .heroMedia img {
+    object-position: 72% 60%;
+  }
+
+  /* Wide frames show the whole photo width: keep the text left of the UI cards. */
+  .heroHeading {
+    max-inline-size: min(40%, 520px);
+  }
+}
+
+/* The packages follow the hero: a lighter top gap than a full section. */
+.afterHero.afterHero {
+  padding-block-start: var(--space-7);
+}
+
+@media (min-width: 1200px) {
+  .afterHero.afterHero {
+    padding-block-start: var(--space-8);
+  }
+}
+
 /* ---- Demo notice ------------------------------------------------------- */
 .notice {
   display: flex;
@@ -186,4 +315,99 @@
 .action {
   flex: 1 1 auto;
   white-space: normal; /* long labels wrap at large text sizes instead of overflowing */
+}
+
+/* ---- Annual website services (separate section below the packages) ------ */
+/* Warm champagne band, set apart from the packages by a hairline. The doubled
+   class outranks the Section tone without touching Section itself. */
+.annual.annual {
+  background-color: var(--palette-champagne);
+  border-block-start: var(--border-hairline);
+}
+
+/* Two equal columns from tablet up, stacked on mobile. Each card spans three
+   subgrid rows (head / price / list), so headings and price areas line up
+   across both cards whatever the text length. */
+.annualGrid.annualGrid {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--grid-gap);
+}
+
+@media (min-width: 768px) {
+  .annualGrid.annualGrid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    column-gap: var(--space-6);
+  }
+}
+
+/* Doubled classes: outrank Card's own border rules whatever the CSS order. */
+.annualCard.annualCard {
+  display: grid;
+  grid-row: span 3;
+  grid-template-rows: subgrid;
+  row-gap: var(--space-5);
+  align-content: start;
+  color: var(--color-text);
+  border-block-start: 3px solid var(--color-border); /* same weight on both; Premium tints it */
+}
+
+@media (min-width: 1200px) {
+  .annualGrid .annualCard {
+    padding: var(--space-7);
+  }
+}
+
+.annualAccent.annualAccent,
+.annualAccent.annualAccent:hover {
+  border-block-start-color: var(--palette-olive);
+}
+
+.annualHead {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+}
+
+.annualName {
+  color: var(--color-text);
+  text-align: start;
+}
+
+[dir="rtl"] .annualName {
+  /* Latin plan name inside RTL: keep it at the inline start of the card. */
+  text-align: right;
+}
+
+.annualSubtitle {
+  color: var(--color-text);
+}
+
+.annualPricing {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-1);
+  padding-block: var(--space-4);
+  border-block: var(--border-hairline);
+}
+
+.annualPriceLabel,
+.annualBilling {
+  font-size: var(--text-caption);
+  color: var(--color-text-muted);
+}
+
+.annualPending {
+  font-size: var(--text-h4);
+  font-weight: var(--fw-medium);
+  color: var(--color-text);
+}
+
+.annualPrice {
+  color: var(--color-text);
+}
+
+.annualPer {
+  font-size: var(--text-body);
+  color: var(--color-text-muted);
 }

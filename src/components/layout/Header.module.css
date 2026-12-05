@@ -1,7 +1,10 @@
 /* --------------------------------------------------------------------------
    Sticky header: a slightly rounded floating bar.
-   Top of page → transparent. After scrolling → solid ivory + hairline border.
+   Top of page → translucent ivory with a sage touch. After scrolling → nearly
+   opaque ivory + blur + sage hairline border.
    Only colors change; size never changes (no layout shift).
+   Width: the same as the hero photo frame (src/components/home/Hero.module.css)
+   — `--frame-inset` on each side, at most `--width-max` — on every page.
    -------------------------------------------------------------------------- */
 
 .header {
@@ -13,10 +16,9 @@
 
 .inner {
   inline-size: 100%;
-  max-inline-size: calc(var(--width-content) + 2 * var(--gutter));
+  max-inline-size: calc(var(--width-max) + 2 * var(--frame-inset));
   margin-inline: auto;
-  /* Bar sits slightly outside the content edge so its contents align with it. */
-  padding-inline: calc(var(--gutter) - 16px);
+  padding-inline: var(--frame-inset);
 }
 
 .bar {
@@ -26,9 +28,12 @@
   gap: var(--space-4);
   block-size: 64px;
   padding-inline: 16px;
-  border: 1px solid transparent;
+  /* Colours: tokens.css ("Hero & header Organic Premium"). The sage tint is a
+     fixed image layer; only the colour under it changes on scroll (animatable). */
+  border: 1px solid var(--header-border-top);
   border-radius: 12px;
-  background: transparent;
+  background-color: var(--header-bg-top);
+  background-image: linear-gradient(to right, var(--header-tint), transparent 70%);
   transition:
     background-color var(--duration-base) var(--ease-out),
     border-color var(--duration-base) var(--ease-out),
@@ -36,8 +41,8 @@
 }
 
 .header[data-scrolled] .bar {
-  background: rgba(245, 242, 234, 0.94);
-  border-color: var(--color-border);
+  background-color: var(--header-bg-scrolled);
+  border-color: var(--header-border-scrolled);
   backdrop-filter: blur(10px);
   -webkit-backdrop-filter: blur(10px);
 }
@@ -198,10 +203,6 @@
     grid-template-columns: 1fr auto 1fr;
     block-size: 72px;
     padding-inline: 20px;
-  }
-
-  .inner {
-    padding-inline: calc(var(--gutter) - 20px);
   }
 
   .desktopNav {

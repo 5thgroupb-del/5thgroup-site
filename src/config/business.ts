@@ -26,7 +26,7 @@ export const business = {
   whatsappNumber: "972522512546",
 
   /** PLACEHOLDER — Public business email. */
-  email: "support@5thgroup.co.il",
+  email: "5thgroupb@gmail.com",
 
   /** PLACEHOLDER — Optional physical address. `null` hides it everywhere. */
   address: null as Localized | null,
@@ -34,7 +34,7 @@ export const business = {
   /** PLACEHOLDER — Social profiles. Leave a value empty ("") to hide it. */
   social: {
     instagram: "",
-    facebook: "",
+    facebook: "https://www.facebook.com/profile.php?id=61597179542171",
     linkedin: "",
   },
 

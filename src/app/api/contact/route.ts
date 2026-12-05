@@ -2,21 +2,24 @@ import { getDictionary } from "@/i18n/dictionaries";
 import { CONTACT_REASONS, readContactValues, validateContact, type ContactReason } from "@/lib/contact";
 
 /**
- * POST /api/contact — delivers a contact form submission by email via Resend.
+ * POST /api/contact — forwards a validated contact form submission to Formspree.
  *
- * Configuration (server-only environment variables, never exposed to the browser):
- *   RESEND_API_KEY      Resend API key (re_…)
- *   CONTACT_TO_EMAIL    business inbox that receives the enquiries
- *   CONTACT_FROM_EMAIL  sender on a domain verified in Resend, e.g. "5THGROUP <website@your-domain>"
+ * Configuration (server-only environment variable, never exposed to the browser):
+ *   FORMSPREE_ENDPOINT  the form's endpoint from the Formspree dashboard,
+ *                       e.g. https://formspree.io/f/xxxxxxxx
  * See README → "Contact form delivery".
  *
- * Responses: { ok: true } (200) ONLY after Resend accepted the email.
+ * Request to Formspree (documented AJAX submission): POST, form-encoded fields,
+ * `Accept: application/json`. Formspree answers 2xx on acceptance; errors carry
+ * `{ errors: [{ message }] }`, and 429 means its rate limit was hit.
+ *
+ * Responses: { ok: true } (200) ONLY after Formspree accepted the submission.
  * Everything else is { ok: false, error } with a 4xx/5xx status, and the form
  * shows its failure state. There is no "simulate success" mode.
  */
 
-const RESEND_URL = "https://api.resend.com/emails";
 const MAX_BODY = 20_000; // characters; the form's own limits stay well below this
+const FORMSPREE_PREFIX = "https://formspree.io/f/";
 
 const fail = (status: number, error: string) => Response.json({ ok: false, error }, { status });
 
@@ -33,7 +36,7 @@ export async function POST(request: Request) {
     return fail(400, "invalid");
   }
 
-  // Honeypot: people never see this field. Rejected honestly (no fake success).
+  // Honeypot: people never see this field. Rejected honestly (no fake success), never forwarded.
   if (typeof body.website === "string" && body.website.trim() !== "") return fail(400, "rejected");
 
   const values = readContactValues((key) => body[key]);
@@ -42,52 +45,41 @@ export async function POST(request: Request) {
   const locale = body.locale === "en" ? "en" : "he";
 
   // ---- Configuration ----------------------------------------------------
-  const apiKey = process.env.RESEND_API_KEY;
-  const to = process.env.CONTACT_TO_EMAIL;
-  const from = process.env.CONTACT_FROM_EMAIL;
-  if (!apiKey || !to || !from) {
-    const missing = [!apiKey && "RESEND_API_KEY", !to && "CONTACT_TO_EMAIL", !from && "CONTACT_FROM_EMAIL"].filter(Boolean);
-    console.warn(`[contact] NOT SENT — email delivery is not configured (missing: ${missing.join(", ")}).`);
+  const endpoint = process.env.FORMSPREE_ENDPOINT?.trim();
+  if (!endpoint || !endpoint.startsWith(FORMSPREE_PREFIX)) {
+    console.warn(
+      `[contact] NOT SENT — FORMSPREE_ENDPOINT is ${endpoint ? `not a ${FORMSPREE_PREFIX}… URL` : "not set"}.`,
+    );
     return fail(503, "not_configured");
   }
 
-  // ---- Compose (plain text only, so nothing the visitor types is rendered as HTML) ----
-  const reasons = getDictionary("he").contactForm.reasons;
-  const text = [
-    "פנייה חדשה מהאתר / New website enquiry",
-    "",
-    `שם / Name: ${values.name}`,
-    `טלפון / Phone: ${values.phone}`,
-    `אימייל / Email: ${values.email || "—"}`,
-    `נושא / Reason: ${reason ? reasons[reason] : "—"}`,
-    `שפת האתר / Site language: ${locale}`,
-    "",
-    "הודעה / Message:",
-    values.message,
-  ].join("\n");
+  // ---- Compose (only the validated, trimmed fields are forwarded) ---------
+  const fields = new URLSearchParams({
+    name: values.name,
+    phone: values.phone,
+    ...(values.email ? { email: values.email } : {}),
+    reason: reason ? getDictionary("he").contactForm.reasons[reason] : "—",
+    message: values.message,
+    language: locale,
+  });
 
   // ---- Send ---------------------------------------------------------------
   try {
-    const response = await fetch(RESEND_URL, {
+    const response = await fetch(endpoint, {
       method: "POST",
-      headers: { Authorization: `Bearer ${apiKey}`, "Content-Type": "application/json" },
-      body: JSON.stringify({
-        from,
-        to: [to],
-        subject: `פנייה חדשה מהאתר / New enquiry: ${values.name}`,
-        text,
-        ...(values.email ? { reply_to: values.email } : {}),
-      }),
+      headers: { Accept: "application/json" },
+      body: fields,
       signal: AbortSignal.timeout(10_000),
     });
-    const result = (await response.json().catch(() => null)) as { id?: unknown; name?: unknown; message?: unknown } | null;
 
-    if (response.ok && typeof result?.id === "string") return Response.json({ ok: true });
+    if (response.ok) return Response.json({ ok: true });
 
-    console.error(`[contact] NOT SENT — Resend answered ${response.status}: ${String(result?.name ?? "")} ${String(result?.message ?? "")}`.trim());
-    return fail(502, "delivery_failed");
+    const result = (await response.json().catch(() => null)) as { errors?: { message?: unknown }[] } | null;
+    const detail = Array.isArray(result?.errors) ? result.errors.map((e) => String(e?.message ?? "")).join("; ") : "";
+    console.error(`[contact] NOT SENT — Formspree answered ${response.status}${detail ? `: ${detail}` : ""}`);
+    return response.status === 429 ? fail(429, "rate_limited") : fail(502, "delivery_failed");
   } catch (error) {
-    console.error("[contact] NOT SENT — request to Resend failed:", error instanceof Error ? error.name : error);
+    console.error("[contact] NOT SENT — request to Formspree failed:", error instanceof Error ? error.name : error);
     return fail(502, "delivery_failed");
   }
 }

@@ -77,8 +77,9 @@ export const images = {
     demo: true,
     credit: unsplash("Kari Shea", "macbook-pro-on-top-of-brown-table-1SAnrIxw5OY"),
   },
-  projectCafe: {
-    src: "/images/projects/cafe.webp",
+  //BALANCE - Landing page
+  projectBalance: {
+    src: "/images/projects/Balance.webp",
     width: 1050,
     height: 1400,
     alt: { he: "בית קפה מואר עם דלפק מעוגל", en: "Bright coffee shop with a curved counter" },
@@ -125,6 +126,7 @@ export const images = {
     demo: true,
     credit: unsplash("eran design", "modern-yoga-studio-with-minimalist-decor-and-artwork-5Io0sH2XEdk"),
   },
+  //ARZEM WOOD PROJECT - business
   projectarzem: {
     src: "/images/projects/arzemwood.webp",
     width: 1400,
@@ -133,12 +135,13 @@ export const images = {
     demo: true,
     credit: unsplash("Kari Bjorn Photography", "a-dental-room-with-a-desk-and-chairs-Fdku_oMrDvk"),
   },
-  projectArchitects: {
-    src: "/images/projects/architects.webp",
+  //Carmel.Vet Care - business
+  projectCarmelVet: {
+    src: "/images/projects/carmelvet.webp",
     width: 945,
     height: 1400,
     alt: { he: "שולחן שרטוט עם מנורה צהובה בסטודיו", en: "Drafting table with a yellow lamp in a studio" },
-    demo: true,
+    demo: false,
     credit: unsplash("Brecht Corbeel", "a-drafting-table-with-a-transparent-stool-and-yellow-lamp-IpRs2nl065A"),
   },
   projectPlants: {
@@ -149,12 +152,13 @@ export const images = {
     demo: true,
     credit: unsplash("Ceyda Çiftci", "potted-plants-in-sunlit-shop-window-dDVU6D_6T80"),
   },
-  projectInteriors: {
-    src: "/images/projects/interiors.webp",
+  //AM Hvac - business
+  projectamhvac: {
+    src: "/images/projects/amhvac.webp",
     width: 933,
     height: 1400,
     alt: { he: "חלל מגורים לבן עם קשת וספה כהה", en: "White living space with an arch and a dark sofa" },
-    demo: true,
+    demo: false,
     credit: unsplash("Inside Weather", "black-and-brown-leather-padded-tub-sofa-Uxqlfigh6oE"),
   },
   projectAdvisory: {

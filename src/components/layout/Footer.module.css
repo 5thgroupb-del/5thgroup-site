@@ -76,7 +76,25 @@ a.contactLink:hover {
 .socials {
   display: flex;
   flex-wrap: wrap;
+  align-items: center;
   gap: var(--space-4);
+}
+
+/* Logo-only social link: 44px tap target, same colours as the footer links */
+.socialIcon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  inline-size: 44px;
+  block-size: 44px;
+  margin-inline-start: -11px;
+  border-radius: 50%;
+  color: var(--color-on-brand-muted);
+  transition: color var(--duration-fast) var(--ease-out);
+}
+
+.socialIcon:hover {
+  color: var(--palette-ivory);
 }
 
 /* Bottom row — subtle separator */

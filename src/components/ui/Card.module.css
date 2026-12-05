@@ -73,3 +73,12 @@
 .interactive:focus-within {
   border-color: var(--color-brand);
 }
+
+/* Static (non-link) cards: on pointer hover only, a faint sage border and a
+   slightly deeper shadow — no lift, no cursor change. */
+@media (hover: hover) {
+  .quietHover:hover {
+    border-color: color-mix(in srgb, var(--palette-sage) 55%, var(--color-border));
+    box-shadow: var(--shadow-card-static-hover);
+  }
+}

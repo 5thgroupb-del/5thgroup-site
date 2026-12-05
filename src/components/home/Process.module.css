@@ -1,3 +1,8 @@
+/* Static ambient background for this homepage section (tokens.css). */
+.ambient {
+  --section-ambient: var(--ambient-process);
+}
+
 /* Mobile / tablet: vertical timeline — number and a hairline on the
    inline-start side, content beside it. */
 .timeline {

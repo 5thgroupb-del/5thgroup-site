@@ -186,3 +186,91 @@ export const packagesContent = {
     contact: { he: "צרו קשר", en: "Contact us" },
   },
 };
+
+/**
+ * ============================================================================
+ *  ANNUAL WEBSITE SERVICES — ongoing yearly plans after launch (Packages page)
+ * ============================================================================
+ *  Shown in their own section below the development packages. Informational:
+ *  no purchase flow.
+ *
+ *  `price`: the yearly price, a whole number in `currency` (e.g. 1200).
+ *  Leave it `null` until the real price is set — the card then shows
+ *  "price coming soon" instead of a number. Never put example prices here.
+ * ============================================================================
+ */
+export type AnnualPlan = {
+  id: string;
+  name: Localized;
+  subtitle: Localized;
+  /** Yearly price in `currency`, or null until it is decided. */
+  price: number | null;
+  /** Optional line above the list (e.g. "Includes everything in Basic, plus:"). */
+  listIntro?: Localized;
+  included: Localized[];
+  /** Subtle accent for the extended plan. */
+  accent?: boolean;
+};
+
+export const annualPlans: AnnualPlan[] = [
+  {
+    id: "annual-basic",
+    name: { he: "Basic", en: "Basic" },
+    subtitle: {
+      he: "כל מה שצריך כדי שהאתר ימשיך לעבוד בצורה מקצועית.",
+      en: "Everything your website needs to keep running professionally.",
+    },
+    price: null,
+    included: [
+      {
+        // \u2066…\u2069 keep ".co.il" / ".com" left-to-right inside the Hebrew sentence.
+        he: "רישום דומיין חדש בסיומת \u2066.co.il\u2069 או \u2066.com\u2069, או חיבור דומיין קיים.",
+        en: "Registering a new .co.il or .com domain, or connecting an existing one.",
+      },
+      { he: "אחסון האתר ותשתית אירוח בענן.", en: "Website hosting on cloud infrastructure." },
+      { he: "תעודת SSL והצפנת תקשורת מאובטחת (HTTPS).", en: "An SSL certificate and secure, encrypted connections (HTTPS)." },
+      { he: "הגנות אבטחה לאתר.", en: "Website security protection." },
+      { he: "תמיכה טכנית וטיפול בתקלות.", en: "Technical support and issue handling." },
+      { he: "חיבור ל-Google Analytics למעקב וניתוח נתוני גלישה.", en: "Google Analytics setup for tracking and analysing visits." },
+      {
+        he: "הגדרות SEO בסיסיות לשיפור הנראות של האתר במנועי החיפוש.",
+        en: "Basic SEO settings to improve your visibility in search engines.",
+      },
+    ],
+  },
+  {
+    id: "annual-premium",
+    name: { he: "Premium", en: "Premium" },
+    subtitle: {
+      he: "פתרון מורחב לאתרים שזקוקים לגמישות ולניהול תוכן עצמאי.",
+      en: "An extended plan for websites that need flexibility and self-managed content.",
+    },
+    price: null,
+    accent: true,
+    listIntro: {
+      he: "כולל את כל השירותים במסלול Basic, ובנוסף:",
+      en: "Includes everything in the Basic plan, plus:",
+    },
+    included: [
+      { he: "מערכת CMS לניהול ועדכון עצמאי של תוכן האתר.", en: "A CMS for managing and updating your website content yourself." },
+      { he: "מסד נתונים לניהול ושמירת מידע.", en: "A database for managing and storing information." },
+      { he: "מערכת אחסון מורחבת לקבצים ולמדיה.", en: "Extended storage for files and media." },
+      { he: "נפח אחסון ומשאבים מורחבים בהתאם לצורכי האתר.", en: "Extended storage space and resources to suit the website's needs." },
+    ],
+  },
+];
+
+export const annualContent = {
+  title: { he: "שירותים שנתיים לאתר", en: "Annual Website Services" },
+  intro: {
+    he: "אחרי שהאתר עולה לאוויר, המסלולים השנתיים מכסים את האחסון, התחזוקה והניהול השוטפים שלו.",
+    en: "Once your website is live, the annual plans cover its ongoing hosting, maintenance and management.",
+  },
+  listLabel: { he: "מסלולי השירות השנתי", en: "Annual service plans" },
+  priceLabel: { he: "מחיר שנתי", en: "Annual price" },
+  /** Shown while `price` is null. */
+  pricePending: { he: "המחיר יעודכן בקרוב", en: "Price coming soon" },
+  perYear: { he: "לשנה", en: "per year" },
+  billing: { he: "התשלום מתבצע פעם בשנה", en: "Billed once a year" },
+  included: { he: "השירותים הכלולים", en: "Included services" },
+};

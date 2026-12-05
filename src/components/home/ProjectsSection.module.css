@@ -1,6 +1,8 @@
 .section {
   padding-block: var(--section-space);
   background: var(--color-surface);
+  /* Ambient transition into the ivory sections around it (tokens.css). */
+  background-image: var(--ambient-projects);
 }
 
 .footer {

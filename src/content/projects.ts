@@ -54,18 +54,18 @@ export type Project = {
 export const projects: Project[] = [
   /* ---- Landing pages ---------------------------------------------------- */
   {
-    slug: "harbor-cafe",
-    demo: true,
+    slug: "services",
+    demo: false,
     category: "landing",
     status: "conceptual",
-    name: { he: "קפה הנמל", en: "Harbor Café" },
-    industry: { he: "בית קפה", en: "Café" },
+    name: { he: "BALANCE", en: "BALANCE" },
+    industry: { he: "אילוף כלבים", en: "Dog Training" },
     summary: {
-      he: "דף נחיתה להשקת סניף חדש, עם תפריט, שעות פתיחה והזמנת מקום.",
-      en: "A landing page for a new branch opening, with menu, opening hours and table booking.",
+      he: "BALANCE הוא אתר נחיתה רספונסיבי ומודרני למאלף כלבים, הכולל עיצוב מוקפד, גלריה אינטראקטיבית, שירותים, המלצות, שאלות נפוצות וטופס יצירת קשר פעיל.",
+      en: "BALANCE is a modern, responsive landing page for a dog training business, featuring refined design, an interactive gallery, services, testimonials, FAQs, and a functional contact form.",
     },
-    image: "projectCafe",
-    websiteUrl: "https://5thgroup.co.il",
+    image: "projectBalance",
+    websiteUrl: "https://balance-wine-one.vercel.app/#services",
     description: {
       he: "בית קפה שכונתי שפותח סניף שני ליד הנמל, ורצה עמוד אחד שמספר על הסניף החדש ומזמין לבוא.",
       en: "A neighbourhood café opening a second branch by the harbour, looking for one page that introduces the new branch and invites people in.",
@@ -154,13 +154,14 @@ export const projects: Project[] = [
   },
 
   /* ---- Business websites ------------------------------------------------ */
+  //La Patsiar - business
   {
     slug: "menu",
     demo: false,
     category: "business",
     status: "live",
-    name: { he: "La Pastria", en: "Lumen Dental" },
-    industry: { he: "בעת קפה", en: "Dental clinic" },
+    name: { he: "לה פטסייר", en: "La Patsiar" },
+    industry: { he: "בית קפה", en: "Coffe Shop" },
     summary: {
       he: "אתר תדמית רגוע וברור, עם פירוט טיפולים, צוות ודרכי הגעה.",
       en: "A calm, clear clinic website with treatments, team and directions.",
@@ -191,6 +192,7 @@ export const projects: Project[] = [
       { he: "כפתורי התקשרות ווואטסאפ", en: "Call and WhatsApp buttons" },
     ],
   },
+  //Arzem wood - business
   {
     slug: "projects",
     demo: false,
@@ -228,19 +230,20 @@ export const projects: Project[] = [
       { he: "כפתורי התקשרות ווואטסאפ", en: "Call and WhatsApp buttons" },
     ],
   },
+  //Carmel Vet care - business
   {
-    slug: "line-architects",
+    slug: "why-us",
     demo: true,
     category: "business",
     status: "conceptual",
-    name: { he: "קו אדריכלים", en: "Line Architects" },
-    industry: { he: "אדריכלות", en: "Architecture" },
+    name: { he: "כרמל ויטרנריה", en: "Carmel vet care" },
+    industry: { he: "ויטרנריה", en: "vet care" },
     summary: {
-      he: "אתר תדמית שנותן לעבודות לדבר, עם גלריית פרויקטים גדולה.",
-      en: "A business website that lets the work speak, with a large project gallery.",
+      he: "אתר תדמית למרפאה וטרינריתת להצגת הקליניקה",
+      en: "A business website that lets the work speak.",
     },
-    image: "projectArchitects",
-    websiteUrl: "https://5thgroup.co.il",
+    image: "projectCarmelVet",
+    websiteUrl: "https://carmelvet.vercel.app/",
     description: {
       he: "משרד אדריכלים קטן שרצה אתר שקט, שבו העבודות הן מרכז העניין.",
       en: "A small architecture practice wanting a quiet website where the work is the focus.",
@@ -265,19 +268,20 @@ export const projects: Project[] = [
       { he: "אתר דו-לשוני", en: "Bilingual website" },
     ],
   },
+  //AMHVAC - business
   {
-    slug: "arch-interiors",
-    demo: true,
+    slug: "contact",
+    demo: false,
     category: "business",
     status: "conceptual",
-    name: { he: "קשת עיצוב פנים", en: "Arch Interiors" },
-    industry: { he: "עיצוב פנים", en: "Interior design" },
+    name: { he: "א.מ. מיזוג אוויר", en: "AM Air Conditioning" },
+    industry: { he: "מיזוג אוויר", en: "hvac" },
     summary: {
-      he: "אתר תדמית לסטודיו לעיצוב פנים, עם תהליך עבודה ותיק עבודות.",
+      he: "אתר תדמית לטכנאי מיזוג אוויר שמציג את תחומי העבודה ידרכי יצירת קשר",
       en: "A website for an interior design studio, with its process and portfolio.",
     },
-    image: "projectInteriors",
-    websiteUrl: "https://5thgroup.co.il",
+    image: "projectamhvac",
+    websiteUrl: "am-hvac.vercel.app",
     description: {
       he: "סטודיו לעיצוב פנים שרצה להסביר ללקוחות חדשים איך נראה תהליך העבודה, עוד לפני הפגישה הראשונה.",
       en: "An interior design studio wanting to show new clients what working together looks like, before the first meeting.",
@@ -287,13 +291,13 @@ export const projects: Project[] = [
       { he: "להציג תיק עבודות שקל לעדכן", en: "Present an easy-to-update portfolio" },
     ],
     solution: {
-      he: "אתר תדמית עם עמוד תהליך, תיק עבודות לפי סוג חלל וטופס פנייה קצר.",
-      en: "A business website with a process page, a portfolio grouped by type of space, and a short enquiry form.",
+      he: "",
+      en: "",
     },
     technologies: [
-      { he: "תיק עבודות", en: "Portfolio" },
-      { he: "טופס פנייה", en: "Enquiry form" },
-      { he: "עיצוב מותאם לכל מסך", en: "Responsive design" },
+      { he: "", en: "" },
+      { he: "", en: "" },
+      { he: "", en: "" },
     ],
   },
 

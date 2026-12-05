@@ -1,8 +1,11 @@
 /* The hero sits under the sticky header (88px mobile / 96px desktop, incl. its
-   12px outer spacing) and uses the same 12px side inset, so the bar and the
-   photo frame line up. */
+   12px outer spacing). Its frame width — `--frame-inset` on each side, at most
+   `--width-max` — is shared with the header bar, so both always line up. */
 .hero {
-  padding-inline: 12px;
+  position: relative;
+  isolation: isolate;
+  overflow: clip; /* keeps the oversized colour layers inside the section */
+  padding-inline: var(--frame-inset);
   padding-block-end: 12px;
 }
 
@@ -37,6 +40,99 @@
   inset: 0;
   z-index: -1;
   background: rgba(245, 242, 234, 0.84);
+}
+
+/* ---- Organic colour focuses ------------------------------------------- */
+/* Every value is tuned in tokens.css ("Hero & header Organic Premium").
+   Section background only: two layers on `.hero`, BEHIND the photo frame, so
+   the photo itself is never tinted (they show around the frame and, on screens
+   wider than the frame, beside it). ::before = depth focus, ::after = warmth +
+   light. They are as tall as the section and fade out at its top and bottom
+   (mask), so the colour never stops at a hard line; sideways they extend 30%
+   past each edge so drifting never shows an edge (x / width map onto that
+   wider box: ÷ 1.6 = 100% + 2 × 30%). Only `transform` animates, so the
+   gradients are painted once. */
+.hero::before,
+.hero::after {
+  content: "";
+  position: absolute;
+  inset-block: 0;
+  inset-inline: -30%;
+  z-index: -1;
+  pointer-events: none;
+  opacity: var(--hero-glow-opacity);
+  mask-image: linear-gradient(to bottom, transparent, #000 20%, #000 78%, transparent);
+  animation: heroDrift var(--hero-motion-depth) ease-in-out infinite alternate both;
+  animation-play-state: var(--hero-motion);
+}
+
+.hero::before {
+  background: radial-gradient(
+    calc(var(--hero-focus-1-w) / 1.6) var(--hero-focus-1-h)
+      at calc((var(--hero-focus-1-x) + 30%) / 1.6) var(--hero-focus-1-y),
+    color-mix(in srgb, var(--hero-focus-1-inner) var(--hero-focus-1-inner-mix), transparent),
+    color-mix(in srgb, var(--hero-focus-1-outer) var(--hero-focus-1-outer-mix), transparent) 45%,
+    transparent
+  );
+}
+
+.hero::after {
+  background:
+    radial-gradient(
+      calc(var(--hero-focus-3-w) / 1.6) var(--hero-focus-3-h)
+        at calc((var(--hero-focus-3-x) + 30%) / 1.6) var(--hero-focus-3-y),
+      color-mix(in srgb, var(--hero-focus-3-inner) var(--hero-focus-3-inner-mix), transparent),
+      color-mix(in srgb, var(--hero-focus-3-outer) var(--hero-focus-3-outer-mix), transparent) 50%,
+      transparent
+    ),
+    radial-gradient(
+      calc(var(--hero-focus-2-w) / 1.6) var(--hero-focus-2-h)
+        at calc((var(--hero-focus-2-x) + 30%) / 1.6) var(--hero-focus-2-y),
+      color-mix(in srgb, var(--hero-focus-2-inner) var(--hero-focus-2-inner-mix), transparent),
+      color-mix(in srgb, var(--hero-focus-2-outer) var(--hero-focus-2-outer-mix), transparent) 45%,
+      transparent
+    );
+  animation-duration: var(--hero-motion-light);
+  animation-direction: alternate-reverse;
+}
+
+/* Positions are set for Hebrew; mirror them with the English layout. */
+[dir="ltr"] .hero::before,
+[dir="ltr"] .hero::after {
+  scale: -1 1;
+}
+
+/* Slow, uneven drift + widening swell: mostly sideways (translate % = of the layer,
+   1.6 × the section wide); vertical movement is kept small so the top/bottom
+   fade always reaches the section edges. */
+@keyframes heroDrift {
+  0% {
+    transform: translate(0, 0) scale(1);
+  }
+  35% {
+    transform: translate(var(--hero-motion-shift), calc(var(--hero-motion-shift) * -0.2))
+      scale(calc((1 + var(--hero-motion-grow)) / 2), 1);
+  }
+  70% {
+    transform: translate(calc(var(--hero-motion-shift) * -0.5), calc(var(--hero-motion-shift) * 0.2))
+      scale(var(--hero-motion-grow), 1);
+  }
+  100% {
+    transform: translate(calc(var(--hero-motion-shift) * 0.3), calc(var(--hero-motion-shift) * 0.1))
+      scale(calc((1 + var(--hero-motion-grow)) / 2), 1);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .hero::before,
+  .hero::after {
+    animation: none;
+  }
+}
+
+:global(:root[data-a11y-motion="reduce"]) .hero::before,
+:global(:root[data-a11y-motion="reduce"]) .hero::after {
+  animation: none;
 }
 
 /* ---- Content ---------------------------------------------------------- */
@@ -96,7 +192,19 @@
   padding: var(--space-4);
   border-radius: var(--radius-card);
   border: 1px solid transparent;
-  box-shadow: var(--shadow-card);
+  box-shadow: var(--shadow-hero-card);
+}
+
+/* Static cards (not links): pointer hover only deepens the shadow — no lift,
+   no cursor change. Touch screens keep the resting state. */
+@media (hover: hover) {
+  .feature {
+    transition: box-shadow var(--duration-base) var(--ease-out);
+  }
+
+  .feature:hover {
+    box-shadow: var(--shadow-hero-card-hover);
+  }
 }
 
 /* Cards 1 & 3 */

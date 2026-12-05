@@ -15,7 +15,7 @@ export function About({ locale }: { locale: Locale }) {
   const t = homeContent.about;
 
   return (
-    <Section id={homeSections.about} tone="sand" labelledBy="about-title">
+    <Section id={homeSections.about} tone="sand" labelledBy="about-title" className={styles.ambient}>
       <div className={`grid-12 ${styles.layout}`}>
         <Reveal variant="fade" className={styles.media}>
           <SiteImage
@@ -23,6 +23,7 @@ export function About({ locale }: { locale: Locale }) {
             locale={locale}
             ratio="5 / 4"
             sizes="(max-width: 767px) 100vw, (max-width: 1199px) 40vw, 600px"
+            className={styles.image}
           />
         </Reveal>
 

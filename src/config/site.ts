@@ -1,13 +1,14 @@
 /**
  * Site-level technical settings.
  *
- * PRODUCTION DOMAIN: not confirmed yet. Set `NEXT_PUBLIC_SITE_URL` in the
- * environment (e.g. in Vercel project settings) once the domain is known.
- * Do not hard-code a guessed domain here.
+ * PRODUCTION DOMAIN: https://5thgroup.co.il (confirmed). It is the base of
+ * every canonical URL, hreflang alternate, sitemap entry, Open Graph URL and
+ * structured-data URL. `NEXT_PUBLIC_SITE_URL` may override it (e.g. for a
+ * test build); leave it unset in production.
  */
+const PRODUCTION_URL = "https://5thgroup.co.il";
+
 export const siteConfig = {
   name: "5THGROUP",
-  url: (process.env.NEXT_PUBLIC_SITE_URL ?? "http://localhost:3000").replace(/\/$/, ""),
-  /** True until NEXT_PUBLIC_SITE_URL is set — used later to keep SEO tags honest. */
-  isDomainPlaceholder: !process.env.NEXT_PUBLIC_SITE_URL,
+  url: (process.env.NEXT_PUBLIC_SITE_URL || PRODUCTION_URL).replace(/\/$/, ""),
 } as const;

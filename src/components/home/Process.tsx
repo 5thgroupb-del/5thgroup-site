@@ -12,7 +12,7 @@ export function Process({ locale }: { locale: Locale }) {
   const t = homeContent.process;
 
   return (
-    <Section id={homeSections.process} tone="ivory" labelledBy="process-title">
+    <Section id={homeSections.process} tone="ivory" labelledBy="process-title" className={styles.ambient}>
       <Reveal>
         <SectionHeading
           id="process-title"

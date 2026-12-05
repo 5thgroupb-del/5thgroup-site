@@ -14,7 +14,7 @@ export function Services({ locale }: { locale: Locale }) {
   const t = homeContent.services;
 
   return (
-    <Section id={homeSections.services} tone="ivory" labelledBy="services-title">
+    <Section id={homeSections.services} tone="ivory" labelledBy="services-title" className={styles.ambient}>
       <Reveal>
         <SectionHeading id="services-title" eyebrow={t.eyebrow[locale]} title={t.title[locale]} intro={t.intro[locale]} />
       </Reveal>
@@ -22,7 +22,7 @@ export function Services({ locale }: { locale: Locale }) {
       <ul role="list" className={styles.grid}>
         {services.map((service, index) => (
           <Reveal as="li" key={service.id} delay={index * 80} className={styles.item}>
-            <Card tone={index % 2 === 0 ? "white" : "sand"} padding="md" className={styles.card}>
+            <Card tone={index % 2 === 0 ? "white" : "sand"} padding="md" quietHover className={styles.card}>
               <IconBadge icon={service.icon} tone={index % 2 === 0 ? "soft" : "outline"} />
               <h3 className="t-h3">{service.title[locale]}</h3>
               <p className={styles.description}>{service.description[locale]}</p>

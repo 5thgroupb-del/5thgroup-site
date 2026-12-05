@@ -25,7 +25,7 @@ Requires Node.js 20.9+ (developed on Node 26).
 | Business details (phone, WhatsApp, email, address, socials) — **placeholders** | `src/config/business.ts` |
 | Logo | `src/config/brand.ts` (+ file in `public/brand/`) |
 | Images (paths, alt text, credits). Any size or orientation: each component crops to its own frame and serves resized copies | `src/config/images.ts` · credits in `docs/IMAGE_CREDITS.md` |
-| Production domain (canonical, hreflang, sitemap, Open Graph). **Until it is set, every page is `noindex` and robots.txt blocks crawling** | env `NEXT_PUBLIC_SITE_URL` (see `.env.example`) |
+| Production domain `https://5thgroup.co.il` (canonical, hreflang, sitemap, Open Graph, structured data) | `src/config/site.ts` (optional override: env `NEXT_PUBLIC_SITE_URL`) |
 | Languages / text direction | `src/i18n/config.ts` |
 | Interface text (Hebrew / English) | `src/i18n/dictionaries/he.ts`, `en.ts` |
 | Navigation links and page paths | `src/config/navigation.ts` |
@@ -56,21 +56,20 @@ Everything below is a placeholder or demo content and is marked as such in code:
 - `src/config/business.ts`: phone, WhatsApp number, email, address, social links; then set `isPlaceholder: false` (this also enables contact details in the Schema.org data).
 - `src/config/brand.ts` + `src/app/icon.svg` + `src/app/favicon.ico`: final logo and favicon (both icon files are a placeholder "5" mark).
 - `public/images/og/default.jpg`: social-sharing image (currently a crop of the temporary hero photo).
-- `NEXT_PUBLIC_SITE_URL`: the confirmed production domain (enables indexing).
-- Resend variables: see "Contact form delivery" below.
+- `FORMSPREE_ENDPOINT`: see "Contact form delivery" below.
 - `src/content/projects.ts`: 12 fictional demo projects (`demo: true`).
 - `src/content/packages.ts`: 4 illustrative packages and prices (`demo: true`; the page shows a "temporary examples" notice until all are `false`).
 - `src/config/images.ts`: all 23 images are temporary stock photos (`demo: true`; credits in `docs/IMAGE_CREDITS.md`).
 - `src/content/legal.ts`: complete every "[להשלמה: …]" / "[To be completed: …]", have the three documents reviewed, then set `legalContent.draft: false`.
 
-Until the Resend variables are set, every valid contact-form submission shows the failure message. The form never shows success without a confirmed delivery.
+Until `FORMSPREE_ENDPOINT` is set, every valid contact-form submission shows the failure message. The form never shows success without a confirmed delivery.
 
 ## Project structure
 
 ```
 src/
   app/[locale]/        routes (/he, /en) — root layout lives here
-  app/api/contact/     POST /api/contact — sends form submissions by email (Resend)
+  app/api/contact/     POST /api/contact — forwards form submissions to Formspree
   app/sitemap.ts, robots.ts
   components/
     brand/             Logo
@@ -90,31 +89,32 @@ src/
 docs/project-tracking/ PROJECT_STATUS, PROJECT_DECISIONS, CHATGPT_HANDOFF
 ```
 
-## Contact form delivery (Resend)
+## Contact form delivery (Formspree)
 
-The form posts to `/api/contact`, which sends a plain-text email through the
-[Resend](https://resend.com) API. **The visitor sees "sent" only when Resend has
-accepted the email.** Until it is configured, every submission shows the failure
-message (with the visitor's input kept) and the server logs `[contact] NOT SENT`.
+The form posts to `/api/contact`. The server validates the submission and forwards
+it to the site's [Formspree](https://formspree.io) form, which emails it to the
+addresses set in the Formspree dashboard. **The visitor sees "sent" only when
+Formspree has accepted the submission.** Until it is configured, every submission
+shows the failure message (with the visitor's input kept) and the server logs
+`[contact] NOT SENT`.
 
 To enable delivery:
 
-1. Create a Resend account and an API key (https://resend.com/api-keys).
-2. Verify the sending domain in Resend (https://resend.com/domains): add the DNS
-   records Resend shows at your domain provider.
-3. Set three environment variables: locally in `.env.local` (copy `.env.example`),
-   and on Vercel under Project → Settings → Environment Variables:
-   - `RESEND_API_KEY`: the API key (`re_…`)
-   - `CONTACT_TO_EMAIL`: the inbox that receives enquiries
-   - `CONTACT_FROM_EMAIL`: a sender on the verified domain, e.g. `5THGROUP <website@your-domain>`
-4. Restart the dev server or redeploy, then send a test enquiry from `/he/contact`.
+1. In the Formspree dashboard, open the 5THGROUP form → Integration and copy its
+   endpoint (`https://formspree.io/f/…`).
+2. Set `FORMSPREE_ENDPOINT` to that URL: locally in `.env.local` (copy `.env.example`),
+   and on Vercel under Project → Settings → Environment Variables.
+3. Restart the dev server or redeploy, then send one test enquiry from `/he/contact`
+   and check that it appears in the Formspree dashboard.
 
-For a first test before the domain is verified, `CONTACT_FROM_EMAIL=onboarding@resend.dev`
-works, but Resend then delivers only to the email address of your own Resend account.
-The variables are read on the server only; never prefix them with `NEXT_PUBLIC_`.
+The endpoint is read on the server only and never reaches the browser; never prefix
+it with `NEXT_PUBLIC_`. Submissions reach Formspree from the server, so the form's
+"Restrict to domain" setting (which checks the browser's Referer) must stay off.
 
-Spam prevention: a hidden honeypot field (filled-in submissions are rejected),
-server-side validation with length limits, and plain-text email only.
+Spam prevention: a hidden honeypot field (filled-in submissions are rejected and
+never forwarded), server-side validation with length limits, a 20 KB request limit,
+and Formspree's own spam filtering. Formspree limits each form to 20 submissions
+per minute; the free plan allows 50 submissions per month.
 
 ## Deployment
 
@@ -127,9 +127,7 @@ To publish:
 2. Push the repository to a Git host (GitHub) and import it in Vercel
    (framework preset: Next.js; build command `npm run build`; no other settings needed).
 3. In Vercel → Project → Settings → Environment Variables, set:
-   - `NEXT_PUBLIC_SITE_URL` = the production domain, e.g. `https://www.your-domain.example`. **Until this is set, every page is `noindex` and robots.txt
-     blocks all crawling.** It is read at build time, so redeploy after changing it.
-   - `RESEND_API_KEY`, `CONTACT_TO_EMAIL`, `CONTACT_FROM_EMAIL` (see "Contact form delivery").
+   - `FORMSPREE_ENDPOINT` (see "Contact form delivery").
 4. Connect the domain in Vercel → Project → Settings → Domains, then redeploy.
 5. After deployment, check: `/robots.txt` allows crawling and lists the sitemap;
    `/sitemap.xml` uses the real domain; send one test enquiry from `/he/contact` and

@@ -7,6 +7,7 @@ import { footerNav, homeSections, href, routes } from "@/config/navigation";
 import { whatsappUrl } from "@/config/whatsapp";
 import { services } from "@/content/services";
 import { Logo } from "@/components/brand/Logo";
+import { FacebookIcon } from "@/components/ui/FacebookIcon";
 import { WhatsappIcon } from "@/components/ui/WhatsappIcon";
 import { Container } from "./Container";
 import styles from "./Footer.module.css";
@@ -23,6 +24,11 @@ async function getYear() {
 }
 
 const socialLabels = { instagram: "Instagram", facebook: "Facebook", linkedin: "LinkedIn" } as const;
+
+/** Networks shown as a logo (the name stays as screen-reader text); the rest show their name. */
+const socialIcons: Partial<Record<keyof typeof socialLabels, typeof FacebookIcon>> = {
+  facebook: FacebookIcon,
+};
 
 export async function Footer({ locale, dict }: FooterProps) {
   const t = dict.footer;
@@ -113,13 +119,23 @@ export async function Footer({ locale, dict }: FooterProps) {
 
             {socials.length > 0 ? (
               <ul role="list" className={styles.socials} aria-label={t.social}>
-                {socials.map(([key, url]) => (
-                  <li key={key}>
-                    <a href={url} target="_blank" rel="noopener noreferrer" className={styles.link}>
-                      {socialLabels[key]} <span className="sr-only">{dict.a11y.opensInNewTab}</span>
-                    </a>
-                  </li>
-                ))}
+                {socials.map(([key, url]) => {
+                  const Icon = socialIcons[key];
+                  return (
+                    <li key={key}>
+                      <a
+                        href={url}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className={Icon ? styles.socialIcon : styles.link}
+                      >
+                        {Icon ? <Icon size={22} /> : null}
+                        <span className={Icon ? "sr-only" : undefined}>{socialLabels[key]}</span>{" "}
+                        <span className="sr-only">{dict.a11y.opensInNewTab}</span>
+                      </a>
+                    </li>
+                  );
+                })}
               </ul>
             ) : null}
           </div>

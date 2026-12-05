@@ -6,7 +6,7 @@ import { siteConfig } from "@/config/site";
 /**
  * /sitemap.xml — every page in both languages, with hreflang alternates.
  * No `lastModified`: there are no real modification dates to report.
- * URLs use NEXT_PUBLIC_SITE_URL; until it is set, robots.txt blocks crawling.
+ * URLs use the production domain (src/config/site.ts).
  */
 export default function sitemap(): MetadataRoute.Sitemap {
   const paths = [

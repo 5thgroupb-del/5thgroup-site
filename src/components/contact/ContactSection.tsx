@@ -23,7 +23,13 @@ export function ContactSection({ locale, dict, level = 2 }: { locale: Locale; di
   const t = homeContent.contact;
 
   return (
-    <Section id={homeSections.contact} tone="ivory" labelledBy="contact-title">
+    <Section
+      id={homeSections.contact}
+      tone="ivory"
+      labelledBy="contact-title"
+      // Ambient background on the homepage only (level 2), not on the Contact page.
+      className={level === 2 ? styles.ambient : undefined}
+    >
       <div className={styles.layout}>
         <div className={styles.info}>
           <SectionHeading level={level} id="contact-title" eyebrow={t.eyebrow[locale]} title={t.title[locale]} intro={t.intro[locale]} className={styles.heading} />

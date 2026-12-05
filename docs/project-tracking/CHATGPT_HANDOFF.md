@@ -1,20 +1,21 @@
 # 5THGROUP — ChatGPT Handoff
 
-_Last updated: 2026-12-03 · Current state: Phase 8 complete (all phases implemented), awaiting user review. Not published._
+_Last updated: 2026-12-04 · Current state: phases 0–8 implemented; post-Phase-8 change requests in progress. Current item: hero/header "Organic Premium" (D-58), awaiting the user's visual review. Not published._
 
 ## 1. Project overview
 
-5THGROUP is a **one-person** business offering website development and digital solutions (landing pages, business sites, online stores, CMS/CRM, databases, booking, hosting, custom integrations) for small and medium businesses. Positioning: **"Creative Technology"**. The deliverable is a premium, bilingual (Hebrew RTL default + English LTR), responsive marketing website, built in phases 0–8 with user approval between each phase.
+5THGROUP is a **one-person** business offering website development and digital solutions (landing pages, business sites, online stores, CMS/CRM, databases, booking, hosting, custom integrations) for small and medium businesses. Positioning: **"Creative Technology"**. The deliverable is a premium, bilingual (Hebrew RTL default + English LTR), responsive marketing website, built in phases 0–8 with user approval between each phase, now followed by smaller user change requests.
 
 ## 2. Key requirements and constraints
 
-- Pages: Home, Projects (filter + dynamic detail pages), Packages, Contact, Terms, Privacy, and an Accessibility Statement (Phase 7, approved D-31: footer link; based only on implemented features; no WCAG/conformance/testing claims unless independently verified). "About" is a homepage section only.
+- Pages: Home, Projects (filter; cards link to each project's own website — detail pages removed, D-52), Packages, Contact, Terms, Privacy, and an Accessibility Statement (Phase 7, approved D-31: footer link; based only on implemented features; no WCAG/conformance/testing claims unless independently verified). "About" is a homepage section only.
 - Homepage order: Hero → Process → Projects carousel (10 random, drag/scroll, autoplay every 4 s, D-53) → Services (4 cards) → About → Contact → Footer.
-- Design: "Natural Premium / Modern Editorial". Palette: Ivory #F5F2EA, Sand #EAE5D9, Forest #244735, Sage #82977D, Olive #B2AD79, Charcoal #242722, Warm Gray #77786F (large/decorative only), **#64655D for small secondary text (approved D-1)**, Stone #D8D4C9, White. Fonts: Heebo (HE), DM Sans (EN).
-- Contact form: Resend via the server route `/api/contact` (Phase 6). **Never show success unless delivery actually succeeded.**
+- Design: "Natural Premium / Modern Editorial". Palette: Ivory #F5F2EA, Sand #EAE5D9, Forest #244735, Sage #82977D, Olive #B2AD79, Charcoal #242722, Warm Gray #77786F (large/decorative only), **#64655D for small secondary text (approved D-1)**, Stone #D8D4C9, White. Fonts: Heebo (HE), DM Sans (EN). Note: the implemented global tokens use sand #eeeeee, forest #4d7761 and sage #91a18d; the hero/header "Organic Premium" layer (D-58) uses its own hero-only palette (Sand #EAE5D9, Sage #82977D, Forest #244735, Olive #B2AD79, Ivory #F5F2EA).
+- Contact form: Formspree via the server route `/api/contact` (D-60; was Resend in Phase 6). **Never show success unless delivery actually succeeded.**
 - **Excluded**: any analytics or tracking, DB/CMS/auth, fabricated business facts, testimonials, clients, numbers, or domain.
 - Demo content is marked temporary; real details are placeholders in `src/config/business.ts`.
-- Minimal, purposeful testing. Local git only — **no push without explicit user approval**.
+- Minimal, purposeful testing. GitHub remote `origin` exists — **no commit or push without explicit approval for that specific task** (approval does not carry over). Never touch the user's own uncommitted edits.
+- Don't add libraries; don't invent business facts; no WCAG/compliance claims; don't change unrelated files or design.
 - **Lean architecture (D-32)**:
   - Keep the code proportional to a simple business site.
   - No single-use components for trivial elements.
@@ -30,7 +31,7 @@ _Last updated: 2026-12-03 · Current state: Phase 8 complete (all phases impleme
 - Typed dictionaries `src/i18n/dictionaries/{he,en}.ts` (en must match the he shape).
 - Routes: `/he`, `/en` + `/projects`, `/packages`, `/contact`, `/terms`, `/privacy` (placeholders at first; all replaced by real pages in Phases 4–7, `ComingSoon` deleted; `/accessibility` added in Phase 7). Paths live in `src/config/navigation.ts`.
 - Layout `src/app/[locale]/layout.tsx`: skip link, Header, `<main id="main">`, Footer, floating WhatsApp, accessibility panel, pre-paint script.
-- Header: sticky floating bar, transparent → solid on scroll (no size change), active underline, hamburger below 1200px (focus trap, Escape, scroll lock), CTA → Contact.
+- Header: sticky floating bar, translucent → nearly opaque on scroll (no size change; colours and width updated in D-55/D-58, uncommitted), active underline, hamburger below 1200px (focus trap, Escape, scroll lock), CTA → Contact.
 - Language switcher: same path in the other language, keeps `#anchor`, `NEXT_LOCALE` cookie; `/` redirects to the remembered language (default `/he`).
 - Footer: 4 columns, Forest Green, placeholder contact details, legal links, cached copyright year.
 - WhatsApp: `src/config/whatsapp.ts` (`whatsappUrl(locale, key, vars)`; templates `general`, `package` with `{package}`, `project` with `{project}` (Phase 4), `contact`).
@@ -48,7 +49,7 @@ _Last updated: 2026-12-03 · Current state: Phase 8 complete (all phases impleme
 - The form POSTs to `/api/contact` and shows success **only** on a 2xx response with `{ ok: true }` (route added in Phase 6).
 - Unknown project slugs return a real 404 via a `next.config.ts` rewrite generated from the project list (D-29).
 
-**Phase 4 (approved 2026-12-03, commit `ba359c7`)**:
+**Phase 4 (approved 2026-12-03, commit `ba359c7`; the detail pages below were later removed, D-52)**:
 - **Projects page** `src/app/[locale]/projects/page.tsx`:
   - Product-type filter (`src/components/projects/ProjectFilter.tsx`): All plus the 4 service categories, as toggle buttons with a live count.
   - The selection is kept in the URL as `?type=`, applied client-side after hydration (D-34).
@@ -85,13 +86,14 @@ _Last updated: 2026-12-03 · Current state: Phase 8 complete (all phases impleme
 - **Shared rules** `src/lib/contact.ts` (D-44): one validation for form and server, length limits, reasons list; honeypot rejected honestly (400).
 - Setup steps: README → "Contact form delivery (Resend)" and `.env.example`.
 - **Real delivery is not active yet**: the Resend account/API key, recipient inbox and a verified sending domain/address are still needed.
+- _Superseded 2026-12-05: delivery now goes to Formspree (D-60); see "Post-Phase-8" below._
 
 **Phase 7 (approved 2026-12-03, commit `7120c6a`)**:
 - **SEO** (D-45–D-47):
   - Titles and descriptions for every page and language in `src/content/seo.ts`. Project pages use the name and summary.
   - `pageMetadata()` in `src/lib/seo.ts` adds canonical, hreflang (he-IL/en/x-default→he), Open Graph (1200×630 `public/images/og/default.jpg`) and a Twitter card.
   - `src/app/sitemap.ts` (38 URLs, hreflang, no fake dates) and `src/app/robots.ts`.
-  - **Until `NEXT_PUBLIC_SITE_URL` is set: every page noindex + robots `Disallow: /`.**
+  - **Until `NEXT_PUBLIC_SITE_URL` is set: every page noindex + robots `Disallow: /`.** _Superseded 2026-12-05 by D-59: the domain `https://5thgroup.co.il` is built in and the site is indexable._
   - Homepage JSON-LD (Organization + WebSite) with contact, logo and socials only when real.
 - **Legal pages** (D-48): `/terms`, `/privacy`, `/accessibility`.
   - Content in `src/content/legal.ts`, rendered by `src/components/legal/LegalDocument.tsx`.
@@ -100,21 +102,36 @@ _Last updated: 2026-12-03 · Current state: Phase 8 complete (all phases impleme
   - Footer legal links: Terms, Privacy, Accessibility Statement.
 - **Cleanup** (D-49): `ComingSoon` and the unused dictionary keys removed; content reviewed in both languages; README "Before publication" checklist.
 
-**Phase 8 (awaiting review)**: a systematic review of the whole site. The one product issue it found was fixed:
+**Phase 8 (implemented; not formally approved — the user moved on to change requests)**: a systematic review of the whole site. The one product issue it found was fixed:
 - **Problem:** 404 pages requested `/favicon.ico`, which returned 404.
 - **Fix:** `src/app/favicon.ico` generated from the placeholder mark (D-50). No other code changes (D-51).
 - **README:** stale text fixed and exact publishing steps added under "Deployment".
 
+**Post-Phase-8 change requests (committed `bbdb835`, `8ee5cb6`, pushed to `origin/main`)**:
+- D-52: no project detail pages; cards open `websiteUrl` in a new tab; main category (filter) + status label ("אתר באוויר" / "אתר קונספטואלי").
+- D-53: homepage carousel uses the Projects-page card (3:2); autoplay every 4 s with pauses, reduced-motion handling and a pause/play button.
+- D-54: responsive images — change the path in `src/config/images.ts`; quality 90 everywhere; `fit` option; correct `sizes`; hero preloaded with high priority.
+- Packages: yearly price fields and a "Popular" label. Official logo in the header (`public/brand/`). Softer card shadows.
+
+**Post-Phase-8, NOT committed (2026-12-04)**:
+- D-55: header bar width = hero frame width via the `--frame-inset` token (tokens.css, Hero.module.css, Header.module.css). Verified 16/16. Awaiting approval to commit.
+- D-56: project-card `contain` tried and reverted; the user crops project images to 3:2 manually.
+- D-57: hero glow + grain background tried and fully removed (grain/noise excluded).
+- D-58 (**current item**): hero colour focuses on the **section background behind the photo frame** (photo never tinted), soft top/bottom fade, `transform`-only ambient motion (38 s / 53 s; off with reduced motion and the accessibility menu), header ivory/sage tint. All tuning in tokens.css → "Hero & header Organic Premium". Limitation: at ≤ 1464px only the 12px margin around the frame shows colour.
+- D-59 (2026-12-05): production domain `https://5thgroup.co.il` in `src/config/site.ts`; noindex and robots blocking removed. Verified on a production build.
+- D-60 (2026-12-05): contact delivery via Formspree (`FORMSPREE_ENDPOINT`, server-only); Resend removed from code and docs. Verified against a simulated Formspree; a real test submission is pending the endpoint.
+- `.env.local` (git-ignored) still holds the three obsolete Resend variables; the user removes them and adds `FORMSPREE_ENDPOINT`. Never print or commit its values.
+- The user's own uncommitted edits: `src/config/business.ts` (real email), `src/config/images.ts` and `src/content/projects.ts` (real projects), two replaced project images.
+
 ## 4. Not implemented
 
-- Not deployed; no Git remote.
-- Real email delivery is configured but inactive until the Resend details exist.
-- Indexing is off until the production domain is set (by design, D-45).
+- Not deployed. GitHub remote exists; last pushed commit `8ee5cb6`.
+- Real delivery is inactive until `FORMSPREE_ENDPOINT` is set (locally and on Vercel).
 
 ## 5. Architecture and dependencies
 
-- Dependencies: `next` 16.5, `react` 19.3, `lucide-react` 1.86. Dev: `typescript`, `eslint`, `eslint-config-next`. No `resend` package (REST API via `fetch`, D-42).
-- 91 files under `src/` (components with their CSS Modules, routes, config, content, i18n, styles).
+- Dependencies: `next` 16.5, `react` 19.3, `lucide-react` 1.86. Dev: `typescript`, `eslint`, `eslint-config-next`. No form-provider package: Formspree is called with `fetch` (D-60).
+- 89 files under `src/` (components with their CSS Modules, routes, config, content, i18n, styles).
 - `src/app/[locale]/` holds the routes; `src/app/api/contact/route.ts` is the form endpoint.
 - `src/components/{brand,layout,floating,motion,ui,home,contact,projects,legal}`
 - `src/config/` (site, business, brand, images, navigation, whatsapp)
@@ -127,7 +144,9 @@ _Last updated: 2026-12-03 · Current state: Phase 8 complete (all phases impleme
 
 See PROJECT_DECISIONS.md. Most relevant: T1–T12 (stack), D-1 (text shade, approved), D-10–D-20 (Phase 2 infrastructure), D-21–D-30 (Phase 3: images, hero, process, carousel randomness, demo projects, services, about, contact-form success rule, project 404s, `preload`), D-31 (Accessibility Statement in Phase 7), D-32 (lean architecture, standing rule), D-33–D-36 (Phase 4: detail template, URL-backed filter and empty state, shared card / type-only imports, demo detail content and gallery images), D-37–D-40 (Phase 5: visibly marked demo prices, packages layout, package data and price formatting, package CTAs), D-41–D-44 (Phase 6: Contact page reuses the section, Resend via fetch, no simulate mode, shared validation and spam prevention), D-45–D-49 (Phase 7: no indexing until the domain is set, centralized SEO, homepage-only structured data without placeholders, draft legal pages and Accessibility Statement, cleanup), D-50–D-51 (Phase 8: `app/favicon.ico` for 404 pages; critical fixes only).
 
-Git: local only, no remote. Commits `6148518` (Phase 1), `9de5fc3` (Phase 2), `5109245` (Phase 3), `ba359c7` (Phase 4), `20b5ba7` (Phase 5), `30d7da5` (Phase 6), `4a7333e` (docs-only handoff review), `7120c6a` (Phase 7), then the Phase 8 commit (see `git log`). Nothing has been pushed.
+Post-Phase-8: D-52–D-54 (committed), D-55–D-58 (uncommitted; D-58 under review).
+
+Git: remote `origin` (`https://github.com/5thgroupb-del/5thgroup-site.git`, branch `main`). Commits `6148518` (Phase 1), `9de5fc3` (Phase 2), `5109245` (Phase 3), `ba359c7` (Phase 4), `20b5ba7` (Phase 5), `30d7da5` (Phase 6), `4a7333e` (docs-only handoff review), `7120c6a` (Phase 7), the Phase 8 commit, `fd56aee`, `bbdb835` (D-54), `8ee5cb6` (D-52/D-53) — all pushed; local `main` = `origin/main`. The working tree has uncommitted changes (PROJECT_STATUS.md → Git).
 
 Sources: the original "5THGROUP — Master Development Prompt" is **not stored in the repository**; sections 1–2 of PROJECT_DECISIONS.md summarize it, and its Phase 8 list is copied in section 10 below. The browser check scripts used for verification are not in the repository either (minimal-testing rule); section 7 records their results.
 
@@ -179,66 +198,68 @@ Sources: the original "5THGROUP — Master Development Prompt" is **not stored i
   - Regressions: Phase 3 **57/57**, Phase 4 **61/61**, Phase 5 **84/84**, Phase 6 **51/51**, Phase 7 **230/230**. The Phase 3–6 suites were first corrected for an outdated selector and for the domain-dependent noindex.
   - Dev server: key pages 200, 404s, and a form POST → 503 `not_configured`.
   - Screenshots of all pages were reviewed.
+- Post-Phase-8 (production build, headless Chrome; full details in PROJECT_STATUS.md):
+  - tsc, eslint, build pass after every change.
+  - D-55: 16/16 (header = hero frame width, 2560 → 320px, HE/EN, before/after scroll).
+  - D-58: photo frame pixels 0% changed by the effect (on vs off, across the motion cycle); with the layers removed the frame equals a pre-effect reference (0%); colour visible outside the frame (mean Δ 12–22/255); no hard edge at the section's top/bottom; 2 animations, 0 under reduced motion / "stop animations"; header width and height unchanged; no overflow; no console errors.
+  - The Phase 8 crawl and the Phase 3–7 suites were **not re-run** after D-52–D-58.
 - Not verified: Google Rich Results / social preview debuggers (need a public URL), legal correctness of the drafts, a real successful email delivery (no credentials), real devices, Safari/Firefox, screen readers, real WhatsApp/phone, Vercel deployment.
 
 ## 8. Known issues / open questions
 
-- Real email delivery is inactive until `RESEND_API_KEY`, `CONTACT_TO_EMAIL` and `CONTACT_FROM_EMAIL` (verified domain) are set; until then every valid submission shows the failure state (intended; never a false success). No CAPTCHA or rate limiting (D-44).
-- All packages and prices (illustrative, visibly marked on the page), all 12 projects (fictional) and 23 images (including the share image) are temporary demo content. The logo, favicon files and share image are placeholders.
-- Legal pages are drafts (visible notice, 12 highlighted gaps per language) and need a qualified review. Nothing is indexable until the domain is set (D-45). The Contact page does not know which package or project the visitor came from.
-- Opening a `?type=` link briefly shows All before the filter applies (static page). The language switcher does not keep `?type=`.
-- On mobile, the floating WhatsApp and accessibility buttons can cover content edges while scrolling.
-- In progress: nothing.
+- **Broken project link (user's uncommitted edit):** AM Air Conditioning in `src/content/projects.ts` has `websiteUrl: "am-hvac.vercel.app"`, without `https://`, so it resolves as a relative path.
+- Several current project images are not 3:2 (some portrait) and are centre-cropped until the user replaces them (D-56).
+- **D-58 open question:** at ≤ 1464px the hero photo fills the section, so the colour shows only in the 12px margin around the frame. The user chooses: accept, tune, revert, or give it room (a wider margin around the frame / colour behind the header area / focuses repositioned for the side areas on wide screens). Any of these changes dimensions or scope and needs approval.
+- With the D-58 animated layers present, Chrome anti-aliases the hero text edges slightly differently. There is no visible difference.
+- The hero eyebrow's contrast is about 3.9–4.0 (below 4.5 for small text). This predates D-58.
+- Real delivery needs `FORMSPREE_ENDPOINT` (`.env.local` locally, Vercel env vars in production); until then the form honestly fails (503 `not_configured`). No CAPTCHA and no own rate limiting; Formspree limits each form to 20 submissions per minute and filters spam (D-60).
+- The Privacy Policy (`src/content/legal.ts`) still names Resend; the user updates the legal text.
+- Demo content: 10 of 13 projects are `demo: true`; packages and prices are illustrative (visibly marked); stock images; the favicon and the share image are placeholders. The header logo is real.
+- Legal pages are drafts (12 highlighted gaps per language). The site is indexable on `https://5thgroup.co.il` (D-59).
+- A `?type=` link briefly shows All before the filter applies; the language switcher does not keep `?type=`. On mobile, the floating buttons can cover content edges.
+- The Phase 8 crawl and the regression suites were not re-run after D-52–D-58.
 
-## 9. Remaining tasks (launch prerequisites; external input, never invented)
+## 9. Remaining tasks
 
-1. Production domain → `NEXT_PUBLIC_SITE_URL` (enables indexing).
-2. Real business details in `src/config/business.ts`, then `isPlaceholder: false`.
-3. Final logo (`src/config/brand.ts`, `public/brand/`) and favicon (`src/app/icon.svg`, `src/app/favicon.ico`).
-4. Resend: `RESEND_API_KEY`, `CONTACT_TO_EMAIL`, `CONTACT_FROM_EMAIL` on a verified domain.
-5. Real projects, packages, prices and images (or confirmation to keep specific stock images).
-6. Legal review of the three documents, gaps filled, then `legalContent.draft: false`.
-7. Approval to push and deploy; then follow README → "Deployment".
+1. User review of D-58 and a decision (see §8).
+2. Explicit approval to commit (and separately to push) D-55 + D-58, and the user's own edits.
+3. Fix the AM Air Conditioning `websiteUrl` (add `https://`). This needs the user's go-ahead, because it is the user's edit.
+4. Launch prerequisites (external input, never invented): remaining business details in `src/config/business.ts`, then `isPlaceholder: false`; final favicon (`src/app/icon.svg`, `src/app/favicon.ico`); Formspree endpoint (`FORMSPREE_ENDPOINT`) and one real test submission; Privacy Policy text updated for Formspree; real projects, packages, prices and images; legal review, then `legalContent.draft: false`; approval to deploy (README → "Deployment").
 
 ## 10. Exact next step
 
-The user reviews Phase 8. After that, there is no further development phase. Remaining work is supplying the launch prerequisites (section 9) and publishing per README → "Deployment", only with explicit approval to push and deploy. Any new feature needs a new, explicitly approved scope.
+**The user reviews the D-58 "Organic Premium" hero/header in the browser** (`npm run dev`, `/he` and `/en`, desktop and mobile). Then the user either tunes it via `src/styles/tokens.css` → "Hero & header Organic Premium", picks a visibility option, or asks for a revert. Nothing is committed or pushed until the user explicitly approves.
 
 ## 11. Ready-to-copy prompt for a new ChatGPT conversation
 
 ```
-I'm building the 5THGROUP business website: Next.js 16.5 App Router (Cache Components enabled) + TypeScript + CSS Modules, bilingual Hebrew RTL (default, /he) and English LTR (/en). Work proceeds in approved phases (0–8); I approve each phase before the next. Hosting: Vercel. Email: Resend (Phase 6). Local git only — no pushing without my approval.
+I'm building the 5THGROUP business website: Next.js 16.5 App Router (Cache Components enabled) + TypeScript + CSS Modules, bilingual Hebrew RTL (default, /he) and English LTR (/en). Phases 0–8 are implemented; I now give smaller change requests one at a time. Hosting: Vercel (not deployed yet). Contact form: Formspree via /api/contact (server-side forwarding). Production domain: https://5thgroup.co.il. GitHub remote: origin/main (last pushed commit 8ee5cb6).
 
-Below are the three tracking documents (PROJECT_STATUS.md, PROJECT_DECISIONS.md, CHATGPT_HANDOFF.md). They are the source of truth for what is implemented, decided and next. The original Master Development Prompt is not in the repository; the documents summarize it (I may paste it separately).
+Below are the three tracking documents (PROJECT_STATUS.md, PROJECT_DECISIONS.md, CHATGPT_HANDOFF.md). They are the source of truth for what is implemented, decided and next. The original Master Development Prompt is not in the repository; the documents summarize it.
 
 Rules:
-- Follow approved decisions and never change them silently.
-- Don't invent business facts; use the placeholders in src/config/business.ts.
-- No analytics or tracking of any kind.
-- Minimal dependencies; minimal, purposeful testing.
-- The contact form must never show success unless delivery succeeded.
-- Accessibility settings change nothing until the visitor activates them.
-- Demo content (projects, packages, prices, images) stays clearly marked temporary; #64655D for small secondary text, #77786F only for large/decorative (D-1).
-- The Accessibility Statement (Phase 7) makes no WCAG, conformance or testing claims (D-31).
-- Each phase ends with: tsc, eslint, build and browser checks in HE/EN and responsive; update all three docs; a local commit; a report; then wait for my approval.
-- Documentation must reflect the actual, verified state.
-- Keep the architecture lean and proportional (D-32): no single-use components for trivial elements; no new abstractions, hooks, providers, utilities or libraries without a concrete need; keep content and configuration centralized; split files only when it clearly helps.
+- No commit or push unless I explicitly approve it for that specific task (approval never carries over). Never touch my own uncommitted edits.
+- Follow approved decisions and never change them silently. Don't change unrelated files or design.
+- Don't invent business facts. No analytics or tracking. No new libraries or dependencies.
+- The contact form must never show success unless delivery succeeded. Never print or commit secrets (.env.local is git-ignored).
+- No WCAG, conformance or testing claims (D-31). Accessibility settings change nothing until the visitor activates them.
+- Keep the architecture lean (D-32); keep content and configuration centralized; tuning values for visual effects live in src/styles/tokens.css.
+- Verify for real: tsc, eslint, next build, and browser checks in HE/EN at desktop and mobile widths, including visual checks, not just code. Report actual results, and update the three docs when asked.
+- Respect reduced motion (OS setting and the site's accessibility menu, data-a11y-motion).
 
 Code conventions:
-- Every page and layout gets the locale via getLocale() from src/i18n/server.ts.
-- Pages don't render <main>; the layout does.
-- Interface strings go in src/i18n/dictionaries (he.ts defines the shape; en.ts must match).
-- Page content goes in src/content/.
-- src/content/projects.ts keeps type-only imports (next.config.ts loads it); unknown project slugs get real 404s via a next.config.ts rewrite.
-- Contact form rules live in src/lib/contact.ts (shared by the form and /api/contact); Resend settings are server-only environment variables.
-- Page titles/descriptions live in src/content/seo.ts and every page builds metadata with pageMetadata() from src/lib/seo.ts; legal texts live in src/content/legal.ts.
+- Every page and layout gets the locale via getLocale() from src/i18n/server.ts; pages don't render <main>.
+- Interface strings in src/i18n/dictionaries (he.ts defines the shape); page content in src/content/.
+- src/content/projects.ts keeps type-only imports (next.config.ts loads it). There are no project detail pages (D-52); cards open websiteUrl in a new tab.
+- Images: change the path in src/config/images.ts; <SiteImage> uses next/image with fill in a fixed-ratio frame, quality 90 (D-54). Project images are prepared by me at 3:2 (D-56).
+- Contact rules in src/lib/contact.ts; FORMSPREE_ENDPOINT is a server-only environment variable. Metadata via pageMetadata() from src/lib/seo.ts.
 
-Current state:
-- Phases 0–7 are approved (real email delivery may stay inactive until the Resend details exist). Nothing is indexable until NEXT_PUBLIC_SITE_URL is set.
-- Phase 8 (final polish and critical QA) is complete and committed locally. Its only code change is src/app/favicon.ico, so 404 pages no longer request a missing favicon. It is awaiting my review.
-- Nothing is in progress. The site is not deployed and the repository has no remote.
+Current state (2026-12-04):
+- Uncommitted: D-55 (header width = hero frame, verified), D-58 (hero colour focuses on the section background behind the photo frame, so the photo is never tinted, plus slow transform-only motion and a header ivory/sage tint; verified), plus my own edits (real email, real projects and images).
+- D-58 is waiting for my visual review. Its limitation: at ≤ 1464px only the 12px margin around the frame shows colour.
+- Known bug: the AM Air Conditioning websiteUrl lacks https:// (my edit).
 
-Next: I supply the launch prerequisites (domain, business details, logo/favicon, Resend credentials, real projects/packages/prices/images, legal review). Then publish per README → "Deployment", only after I explicitly approve pushing and deploying. Any new feature needs a new scope that I approve.
+Next: I review D-58 locally and decide whether to tune it (tokens.css → "Hero & header Organic Premium"), give it more room, or revert it. Then I decide what to commit and push.
 
 [paste the three documents here]
 ```
