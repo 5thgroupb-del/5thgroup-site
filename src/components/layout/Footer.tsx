@@ -17,9 +17,8 @@ type FooterProps = {
   dict: Dictionary;
 };
 
-/** Year of the current render, cached (Cache Components forbids raw `new Date()` in prerender). */
+/** Year of the current render (prerendered pages: the build year). */
 async function getYear() {
-  "use cache";
   return new Date().getFullYear();
 }
 

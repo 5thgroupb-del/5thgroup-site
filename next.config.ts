@@ -1,8 +1,11 @@
 import type { NextConfig } from "next";
 
 const nextConfig: NextConfig = {
-  cacheComponents: true,
-  partialPrefetching: true,
+  // Off for Cloudflare Workers: the OpenNext adapter does not fully support
+  // Cache Components yet (pages hung in the Workers runtime). partialPrefetching
+  // requires cacheComponents, so it is off too.
+  cacheComponents: false,
+  partialPrefetching: false,
 
   images: {
     // Serve AVIF first, WebP as fallback.
