@@ -18,7 +18,7 @@ export const business = {
   name: "5THGROUP",
 
   /** PLACEHOLDER — Display format of the phone number. */
-  phoneDisplay: "052-251-2546",
+  phoneDisplay: "055-291-5228",
   /** PLACEHOLDER — E.164 format used for `tel:` links. */
   phoneE164: "+972552915228",
 
