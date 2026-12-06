@@ -20,10 +20,10 @@ export const business = {
   /** PLACEHOLDER — Display format of the phone number. */
   phoneDisplay: "052-251-2546",
   /** PLACEHOLDER — E.164 format used for `tel:` links. */
-  phoneE164: "+972522512546",
+  phoneE164: "+972552915228",
 
   /** PLACEHOLDER — WhatsApp number in international format, digits only (no +, no spaces). */
-  whatsappNumber: "972522512546",
+  whatsappNumber: "972552915228",
 
   /** PLACEHOLDER — Public business email. */
   email: "5thgroupb@gmail.com",
